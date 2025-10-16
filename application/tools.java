@@ -9,7 +9,7 @@ public class tools {
         String res = type;
 
         InetAddress ip = InetAddress.getLocalHost();
-        String addresse = ip.getHostAddress();
+        String addresse = ip.getHostName();
         String port = param.tcp_port;
 
         return res + ":"+ param.name + ":" + addresse + ":" + port;
