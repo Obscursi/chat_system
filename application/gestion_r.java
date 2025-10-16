@@ -38,18 +38,18 @@ public class gestion_r {
         if (tab[1].equals(param.name)) {
             try {
                 String m = tools.gen_message("Reject");
+                udp.sendMessage(m);
             } catch (Exception e) {
                 
             }
-            //send(m)
+            
         }else{
             try {
                 String m = tools.gen_message("Ack");
+                udp.sendMessage(m);
             } catch (Exception e) {
 
             }  
-            
-            //send(m)
         }
     }
 
@@ -57,10 +57,10 @@ public class gestion_r {
         param.contact.put(tab[1], tab[2] + ":" + tab[3]);
         try {
             String m = tools.gen_message("Ack");
+            udp.sendMessage(m);
         } catch (Exception e) {
                 
         }
-        //send(m)
     }
 
     private void Reject() {
@@ -68,10 +68,10 @@ public class gestion_r {
         
         try {
             String m = tools.gen_message("Connect");
+            udp.sendMessage(m);
         } catch (Exception e) {
                 
         }
-        //send(m)
     }
 
     private void Disconnect() {

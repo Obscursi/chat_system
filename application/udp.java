@@ -33,6 +33,8 @@ public class udp {
                 InetAddress senderAddress = inPacket.getAddress();
                 String received = new String(inPacket.getData(), 0, inPacket.getLength());
                 System.out.println("Nous sommes connectés avec : " + received + " et son adresse IP est : " + senderAddress.toString());
+                gestion_r message = new gestion_r(received);
+                message.analyse();
             }
             socket.close();
         }
@@ -87,11 +89,11 @@ public class udp {
         Thread serverThread = new Thread(new Listener());
         serverThread.start(); //normalement threadserver est un nouveau thread créé et pas le current avec .start
         
-
-
-        sendMessage("moi");
-
-
+        try {
+            sendMessage(tools.gen_message("Connect"));
+        } catch (Exception e) {
+                
+        }
 
     }
 }
