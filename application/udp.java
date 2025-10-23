@@ -1,6 +1,5 @@
 package application;
 
-
 import java.io.IOException;
 import java.net.*;
 import java.nio.charset.StandardCharsets;
@@ -33,7 +32,7 @@ public class udp {
                 InetAddress senderAddress = inPacket.getAddress();
                 String received = new String(inPacket.getData(), 0, inPacket.getLength());
                 System.out.println("Nous sommes connectés avec : " + received + " et son adresse IP est : " + senderAddress.toString());
-                gestion_r message = new gestion_r(received);
+                application.gestion_r message = new application.gestion_r(received);
                 message.analyse();
             }
             socket.close();
