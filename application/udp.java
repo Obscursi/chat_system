@@ -93,6 +93,9 @@ public class udp {
         try {
             param.name = changeName.askForName();
             sendMessage(tools.gen_message("Connect"));
+            Thread.currentThread().sleep(1000);
+            param.name=changeName.askForName();
+            sendMessage(tools.gen_message("Connect"));
         } catch (Exception e) {
                 
         }
