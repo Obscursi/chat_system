@@ -51,6 +51,9 @@ public class gestion_r {
             try {
                 String m = tools.gen_message("Ack");
                 udp.sendMessage(m);
+                param.contact.put(tab[1], tab[2] + ":" + tab[3]);
+                System.out.println("On est co");
+                System.out.println(param.contact);
             } catch (Exception e) {
 
             }  
@@ -65,6 +68,7 @@ public class gestion_r {
         } catch (Exception e) {
                 
         }*/
+        param.contact.put(tab[1], tab[2] + ":" + tab[3]);
         System.out.println("On est co");
         System.out.println(param.contact);
     }
