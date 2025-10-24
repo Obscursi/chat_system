@@ -77,6 +77,8 @@ public class gestion_r {
         //param.name = "Bonjour";
         
         try {
+            System.out.println("Ce Nom est pris, veuillez changez");
+            param.name = changeName.askForName();
             String m = tools.gen_message("Connect");
             udp.sendMessage(m);
         } catch (Exception e) {
