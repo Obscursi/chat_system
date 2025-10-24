@@ -11,10 +11,7 @@ public class gestion_r {
 
     public void analyse() {
 
-        System.out.println("Salut");
-
         if (tab[2].equals(tools.address)) {
-            System.out.println("Salut2");
             return;
         }
 
@@ -61,13 +58,15 @@ public class gestion_r {
     }
 
     private void Ack() {
-        param.contact.put(tab[1], tab[2] + ":" + tab[3]);
+        /*param.contact.put(tab[1], tab[2] + ":" + tab[3]);
         try {
             String m = tools.gen_message("Ack");
             udp.sendMessage(m);
         } catch (Exception e) {
                 
-        }
+        }*/
+        System.out.println("On est co");
+        System.out.println(param.contact);
     }
 
     private void Reject() {
