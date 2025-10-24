@@ -49,6 +49,8 @@ public class udp {
         }
         
         String texte = name;
+        
+        
         byte[] buf = texte.getBytes(StandardCharsets.UTF_8);
             
         //InterfaceAddress receiverInterfaceAddress =null; // nous avons besoin d'une adresse interface pour récupérer l'adresse qu'on transformera ensuite en InetAdress

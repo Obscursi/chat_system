@@ -1,18 +1,32 @@
 package application;
 
 
-import java.net.InetAddress;
+import java.net.InetSocketAddress;
+import java.net.Socket;
 
 public class tools {
+
+    public static String address;
     
     public static String gen_message(String type) throws Exception{
         String res = type;
 
-        InetAddress ip = InetAddress.getLocalHost();
-        String addresse = ip.getHostAddress();
+
+
+        Socket socket1 = new Socket();
+
+        socket1.connect(new InetSocketAddress("google.com", 80));
+        String addresse = socket1.getLocalAddress().getHostAddress();
         String port = param.tcp_port;
 
+        address = addresse;
+
+        socket1.close();
+
         return res + ":"+ param.name + ":" + addresse + ":" + port;
+            
+        
+
     }
 
 }

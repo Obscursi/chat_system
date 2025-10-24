@@ -11,6 +11,13 @@ public class gestion_r {
 
     public void analyse() {
 
+        System.out.println("Salut");
+
+        if (tab[2].equals(tools.address)) {
+            System.out.println("Salut2");
+            return;
+        }
+
         switch (tab[0]) {
             case "Connect" -> {
                 Connect();
@@ -64,7 +71,7 @@ public class gestion_r {
     }
 
     private void Reject() {
-        param.name = "Test";
+        //param.name = "Bonjour";
         
         try {
             String m = tools.gen_message("Connect");
