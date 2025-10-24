@@ -29,4 +29,15 @@ public class tools {
 
     }
 
+    public static void ajoutContact(String[] parseM) {
+        String ip = parseM[2] + ":" + parseM[3];
+
+        if (param.contact.containsKey(ip)){
+            param.contact.replace(ip, parseM[1]);
+        }else{
+            param.contact.put(ip, parseM[1]);
+        }
+
+    }
+
 }
