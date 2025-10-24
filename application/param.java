@@ -11,5 +11,5 @@ public class param {
     public static Map<String,String> contact = new HashMap<>();
 
     
-    public static String name = changeName.askForName();
+    public static String name;
 }

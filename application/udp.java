@@ -91,6 +91,7 @@ public class udp {
         serverThread.start(); //normalement threadserver est un nouveau thread créé et pas le current avec .start
         
         try {
+            param.name = changeName.askForName();
             sendMessage(tools.gen_message("Connect"));
         } catch (Exception e) {
                 
