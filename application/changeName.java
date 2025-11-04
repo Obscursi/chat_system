@@ -21,7 +21,7 @@ public class changeName {
                 System.out.println("pas de ligne à lire");
             }
 
-             if (!name.equals("")){
+             if (!name.equals("")){ //on pourrait gérer ici d'autres noms incorrects
                 incorrectName=false;
              }else {
                 System.out.println("Il faut un nom !");
