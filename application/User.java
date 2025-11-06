@@ -38,10 +38,3 @@ public class User {
         this.tcp_port = tcp_port;
     }
 }
-
-
-
-
-//public static Map<String,String> contact = new HashMap<>();
-//import java.util.HashMap;
-//import java.util.Map;
