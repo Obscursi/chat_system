@@ -75,6 +75,8 @@ public class gestion_r {
         Contact.emptyHashmap(); //on vide la hashmap pare qu'un reject => l'user n'est pas connecté il doit donc renvoyer sa demande de connexion, il remplira
                                 //sa table de contact à ce moment là en recevant les ack de connexion
 
+        user.setIsConnected(false);
+
         try {
             System.out.println("Ce Nom est pris, veuillez changez");
             user.setName();
