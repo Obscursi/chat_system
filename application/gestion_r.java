@@ -39,7 +39,7 @@ public class gestion_r {
 
     private void Connect(User user) {
         
-        if (tab[1].equals(user.getName()) && Contact.isIn(tab[1])) {
+        if (tab[1].equals(user.getName()) || Contact.isIn(tab[1])) {
             try {
                 String m = tools.gen_message("Reject", user);
                 udp.sendMessage(m);
