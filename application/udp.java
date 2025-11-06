@@ -8,6 +8,17 @@ import java.nio.charset.StandardCharsets;
 public class udp {
 
     private static class Listener extends Thread implements Runnable{
+        private User user;
+
+        public Listener (User u){
+            this.user = u;
+        }
+
+        public User getUser() {
+            return user;
+        }
+
+
         @Override
         public void run() {
             DatagramSocket socket=null;
@@ -33,7 +44,7 @@ public class udp {
                 String received = new String(inPacket.getData(), 0, inPacket.getLength());
                 System.out.println("Nous sommes connectés avec : " + received + " et son adresse IP est : " + senderAddress.toString());
                 application.gestion_r message = new application.gestion_r(received);
-                message.analyse();
+                message.analyse(this.getUser());
             }
             socket.close();
         }
@@ -87,15 +98,17 @@ public class udp {
 
 
     public static void main(String[] args) throws IOException {
-        Thread serverThread = new Thread(new Listener());
+        User moi = new User();
+        Listener serverThread = new Listener(moi);
+        
         serverThread.start(); //normalement threadserver est un nouveau thread créé et pas le current avec .start
         
         try {
-            param.name = changeName.askForName();
-            sendMessage(tools.gen_message("Connect"));
+            
+            sendMessage(tools.gen_message("Connect", moi));
             Thread.currentThread().sleep(1000);
-            param.name=changeName.askForName();
-            sendMessage(tools.gen_message("Connect"));
+            moi.setName();
+            sendMessage(tools.gen_message("Connect", moi));
         } catch (Exception e) {
                 
         }

@@ -9,7 +9,7 @@ public class gestion_r {
         tab = message.split(":");
     }
 
-    public void analyse() {
+    public void analyse(User user) {
 
         if (tab[2].equals(tools.address)) {
             return;
@@ -17,19 +17,19 @@ public class gestion_r {
 
         switch (tab[0]) {
             case "Connect" -> {
-                Connect();
+                Connect(user);
             }
             
             case "Ack" -> {
-                Ack();
+                Ack(user);
             }
             
             case "Reject" -> {
-                Reject();
+                Reject(user);
             }
             
             case "Disconnect" -> {
-                Disconnect();
+                Disconnect(user);
             }
 
             default -> throw new AssertionError();
@@ -37,11 +37,11 @@ public class gestion_r {
 
     }
 
-    private void Connect() {
+    private void Connect(User user) {
         
-        if (tab[1].equals(param.name)) {
+        if (tab[1].equals(user.getName())) {
             try {
-                String m = tools.gen_message("Reject");
+                String m = tools.gen_message("Reject", user);
                 udp.sendMessage(m);
             } catch (Exception e) {
                 
@@ -49,45 +49,39 @@ public class gestion_r {
             
         }else{
             try {
-                String m = tools.gen_message("Ack");
+                String m = tools.gen_message("Ack", user);
                 udp.sendMessage(m);
-                tools.ajoutContact(tab);
+                //tools.ajoutContact(tab);
                 System.out.println("On est co");
-                System.out.println(param.contact);
+                //System.out.println(User.contact);
             } catch (Exception e) {
 
             }  
         }
     }
 
-    private void Ack() {
-        /*param.contact.put(tab[1], tab[2] + ":" + tab[3]);
-        try {
-            String m = tools.gen_message("Ack");
-            udp.sendMessage(m);
-        } catch (Exception e) {
-                
-        }*/
-        tools.ajoutContact(tab);
+    private void Ack(User user) {
+        user.setIsConnected(true);
+        //tools.ajoutContact(tab);
         System.out.println("On est co");
-        System.out.println(param.contact);
+        //System.out.println(User.contact);
     }
 
-    private void Reject() {
-        //param.name = "Bonjour";
+    private void Reject(User user) {
+        //User.name = "Bonjour";
         
         try {
             System.out.println("Ce Nom est pris, veuillez changez");
-            param.name = changeName.askForName();
-            String m = tools.gen_message("Connect");
+            user.setName();
+            String m = tools.gen_message("Connect", user);
             udp.sendMessage(m);
         } catch (Exception e) {
                 
         }
     }
 
-    private void Disconnect() {
-        param.contact.remove(tab[1]);
+    private void Disconnect(User user) {
+        //User.contact.remove(tab[1]);
     }
 
 }

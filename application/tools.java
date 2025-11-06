@@ -8,7 +8,7 @@ public class tools {
 
     public static String address;
     
-    public static String gen_message(String type) throws Exception{
+    public static String gen_message(String type, User user) throws Exception{
         String res = type;
 
 
@@ -17,33 +17,15 @@ public class tools {
 
         socket1.connect(new InetSocketAddress("google.com", 80));
         String addresse = socket1.getLocalAddress().getHostAddress();
-        String port = param.tcp_port;
+        String port = user.getTcp_port();
 
         address = addresse;
 
         socket1.close();
 
-        return res + ":"+ param.name + ":" + addresse + ":" + port;
+        return res + ":"+ user.getName() + ":" + addresse + ":" + port;
             
         
 
-    }
-
-    public static void ajoutContact(String[] parseM) {
-        String ip = parseM[2] + ":" + parseM[3];
-
-        if (param.contact.containsKey(ip)){
-            if (!(param.contact.get(ip).equals(parseM[1]))) {
-                param.contact.put(ip, parseM[1]);
-        
-                String name = param.contact.get(ip);
-
-                param.contact.replace(ip, parseM[1]);
-
-                System.out.println("Changement de Nom !!!! : " + name + " ----> " + parseM[1]);
-            }
-        }else{
-            param.contact.put(ip, parseM[1]);
-        }
     }
 }
