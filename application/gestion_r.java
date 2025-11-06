@@ -51,9 +51,9 @@ public class gestion_r {
             try {
                 String m = tools.gen_message("Ack", user);
                 udp.sendMessage(m);
-                //tools.ajoutContact(tab);
+                Contact.addContact(tab);
                 System.out.println("On est co");
-                //System.out.println(User.contact);
+                Contact.viewContact();
             } catch (Exception e) {
 
             }  
@@ -63,8 +63,9 @@ public class gestion_r {
     private void Ack(User user) {
         user.setIsConnected(true);
         //tools.ajoutContact(tab);
+        Contact.addContact(tab);
         System.out.println("On est co");
-        //System.out.println(User.contact);
+        Contact.viewContact();
     }
 
     private void Reject(User user) {
