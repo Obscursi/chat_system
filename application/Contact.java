@@ -14,13 +14,10 @@ public class Contact {
 
         if (contact.containsKey(ip)){
             if (!(contact.get(ip).equals(parseM[1]))) {
-                contact.put(ip, parseM[1]);
-        
                 String name = contact.get(ip);
 
-                contact.replace(ip, parseM[1]);
-
                 System.out.println("Changement de Nom !!!! : " + name + " ----> " + parseM[1]);
+                contact.replace(ip, parseM[1]);
             }
         }else{
             contact.put(ip, parseM[1]);
