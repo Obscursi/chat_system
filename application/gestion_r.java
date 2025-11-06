@@ -38,6 +38,8 @@ public class gestion_r {
     }
 
     private void Connect(User user) {
+
+        System.out.println(Contact.isIn(tab[1]));
         
         if (tab[1].equals(user.getName()) || Contact.isIn(tab[1])) {
             try {
