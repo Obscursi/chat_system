@@ -42,7 +42,9 @@ public class udp {
 
                 InetAddress senderAddress = inPacket.getAddress();
                 String received = new String(inPacket.getData(), 0, inPacket.getLength());
-                System.out.println("Nous sommes connectés avec : " + received + " et son adresse IP est : " + senderAddress.toString());
+                if ((senderAddress.toString()).equals(received.split(":")[1])){
+                    System.out.println("Nous sommes connectés avec : " + received + " et son adresse IP est : " + senderAddress.toString());
+                }
                 application.gestion_r message = new application.gestion_r(received);
                 message.analyse(this.getUser());
             }
