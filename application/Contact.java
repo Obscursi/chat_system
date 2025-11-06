@@ -43,6 +43,10 @@ public class Contact {
         }
     }
 
+    public static boolean isIn(String v){
+        return contact.containsValue(v);
+    }
+
 
 
 
