@@ -47,7 +47,9 @@ public class Contact {
         return contact.containsValue(v);
     }
 
-
+    public static void emptyHashmap(){
+        contact = new HashMap<>();
+    }
 
 
 
