@@ -70,7 +70,7 @@ public class udp {
 
     }
 
-    public static void sendMessage(String name) {
+    public static void sendMessage(String name, String IP) {
         DatagramSocket socket=null;
         try {
             socket = new DatagramSocket(12346);
@@ -89,7 +89,7 @@ public class udp {
         InetAddress receiverInetAddress = null; // l'adresse IP qu'on mettra dans outPacket
 
         try {
-            receiverInetAddress= InetAddress.getByName("255.255.255.255");
+            receiverInetAddress= InetAddress.getByName(IP);
         } catch (UnknownHostException e) {
             System.out.println("UnknownHostException catched !");
         }        
@@ -124,10 +124,10 @@ public class udp {
         
         try {
             
-            sendMessage(tools.gen_message("Connect", moi));
+            sendMessage(tools.gen_message("Connect", moi), "255.255.255.255");
             Thread.currentThread().sleep(1000);
             moi.setName();
-            sendMessage(tools.gen_message("Connect", moi));
+            sendMessage(tools.gen_message("Connect", moi), "255.255.255.255");
         } catch (Exception e) {
                 
         }

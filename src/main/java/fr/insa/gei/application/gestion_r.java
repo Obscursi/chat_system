@@ -44,7 +44,7 @@ public class gestion_r {
         if (tab[1].equals(user.getName()) || Contact.isIn(tab[1])) {
             try {
                 String m = tools.gen_message("Reject", user);
-                udp.sendMessage(m);
+                udp.sendMessage(m, tab[2]);
             } catch (Exception e) {
                 
             }
@@ -52,7 +52,7 @@ public class gestion_r {
         }else{
             try {
                 String m = tools.gen_message("Ack", user);
-                udp.sendMessage(m);
+                udp.sendMessage(m, tab[2]);
                 Contact.addContact(tab);
                 System.out.println("On est co");
                 Contact.viewContact();
@@ -81,7 +81,7 @@ public class gestion_r {
             System.out.println("Ce Nom est pris, veuillez changez");
             user.setName();
             String m = tools.gen_message("Connect", user);
-            udp.sendMessage(m);
+            udp.sendMessage(m, "255.255.255.255");
         } catch (Exception e) {
                 
         }
