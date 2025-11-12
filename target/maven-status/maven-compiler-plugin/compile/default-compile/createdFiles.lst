@@ -1,9 +1,0 @@
-fr/insa/gei/application/User.class
-fr/insa/gei/application/gestion_r.class
-fr/insa/gei/application/changeName.class
-fr/insa/gei/application/udp.class
-fr/insa/gei/application/Contact.class
-fr/insa/gei/application/udp$Listener.class
-fr/insa/gei/application/Server.class
-fr/insa/gei/application/Server$EchoClientHandler.class
-fr/insa/gei/application/tools.class
