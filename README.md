@@ -24,6 +24,8 @@ git clone https://github.com/insa-4ir-chatsystem/chatsystem-2526-sc-boutie-sabbe
 
 # Compile and Execution
 
+These commands will compile and exec your code
+
 ```bash
 mvn clean compile
 mvn exec:java -Dexec.mainClass="application.udp"
