@@ -20,7 +20,7 @@ public class udp {
 
 
         @Override
-        public void run() {
+        public void run(){
             DatagramSocket socket=null;
                 try {
                    socket = new DatagramSocket(12345);
@@ -42,11 +42,22 @@ public class udp {
 
                 InetAddress senderAddress = inPacket.getAddress();
                 String received = new String(inPacket.getData(), 0, inPacket.getLength());
-                if ((senderAddress.toString()).equals(received.split(":")[1])){
-                    System.out.println("Nous sommes connectés avec : " + received + " et son adresse IP est : " + senderAddress.toString());
-                }
-                application.gestion_r message = new application.gestion_r(received);
-                message.analyse(this.getUser());
+
+                Socket socket1 = new Socket();
+
+                try {
+
+                    socket1.connect(new InetSocketAddress("google.com", 80));
+                    String addresse = socket1.getLocalAddress().getHostAddress();
+                    socket1.close();
+
+                    if (!((senderAddress.toString()).equals("/" + addresse))){ // Slash parce que senderAddresse met un slash avant les adresse avec le if pour pas afficher nos propres messages
+                        System.out.println("Nous sommes connectés avec : " + received + " et son adresse IP est : " + senderAddress.toString());
+                    }
+                    application.gestion_r message = new application.gestion_r(received);
+                    message.analyse(this.getUser());
+                }catch (Exception e){}
+
             }
             socket.close();
         }
