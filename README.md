@@ -1,26 +1,70 @@
-# ~~Burn~~ Replace with your own after reading
+# Cat-System Axel BOUTIE - Matteo SABBEN  
 
-This private repository is created for you so that your teachers have access to it.
+Hi !!! Welcome in this **wonderful** world, of a chat (cat in french) - system. This student's project is an application that let you communicate with all the people on your network with the same application.  The application is free from any server and works with UDP and TCP protocol. This project is program with java and maven manages all the dependencies. With this README, you'll get a tour of the project, how it works and how to install it.
 
-## Identify yourself
 
-Before anything, **complete the `metadata.yml` with your own information.** 
+**Enjoy !!!**
 
-This is the file that we will use to identify the teacher responsible for the repository and assign the grades to the participating students.
 
-## Take ownership
+# Features
 
-As long as you make sure to keep the `metadata.yml` file at the root of this repository, you are free to do anything. Our suggestion would be to have it organized into something like the following:
+ - [x] Contact discovery using UDP protocol broadcast
+ - [x] Choose of a unique name across the network
+ - [x] Change your name when you want
+ - [ ] Private Message Sending to users of your choice using TCP protocol
+ - [ ] History of all your message
 
-    .gitignore
-    metadata.yml
-    pom.xml
-    README.md
-    src/
-      main/
-      test/
-    doc/
-      uml/
-      report.pdf
 
-In particular, you will soon have to replace this README with something that describes your own project.
+# Installation
+
+To install this project you can use the following command
+```bash 
+git clone https://github.com/insa-4ir-chatsystem/chatsystem-2526-sc-boutie-sabben.git
+```
+
+# Compile and Execution
+
+```bash
+mvn clean compile
+mvn exec:java -Dexec.mainClass="application.udp"
+```
+
+
+
+# Packaging
+
+## Creation of the package
+
+To create the .jar of the project that will be placed under ./target
+
+```bash
+mvn clean package
+```
+
+## Execution of the package
+```bash
+java -jar target/projet_chatsystem-1.0-SNAPSHOT.jar
+```
+
+
+# Project structure
+
+ - `src/`
+    - `main/java/fr/insa/gei`
+      - `changeName.java`
+      - `Contact.java`
+      - `gestion_r.java`
+      - `Server.java`
+      - `tools.java`
+      - `udp.java`
+      - `User.java`
+ 
+
+
+# Acknowledgment
+Big thanks to all the teachers from the GEI department at INSA Toulouse for the creation of this project and for all the helps and documentations that were created. 
+
+
+# Authors
+- Axel BOUTIE
+- Matteo SABBEN
