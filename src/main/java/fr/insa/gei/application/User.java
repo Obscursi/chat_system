@@ -1,4 +1,4 @@
-package application;
+package fr.insa.gei.application;
 
 public class User {
     private String tcp_port = "8888"; //à mettre en int

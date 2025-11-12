@@ -1,7 +1,13 @@
-package application;
+package fr.insa.gei.application;
 
 import java.io.IOException;
-import java.net.*;
+import java.net.DatagramPacket;
+import java.net.DatagramSocket;
+import java.net.InetAddress;
+import java.net.InetSocketAddress;
+import java.net.Socket;
+import java.net.SocketException;
+import java.net.UnknownHostException;
 import java.nio.charset.StandardCharsets;
 
 
@@ -54,7 +60,7 @@ public class udp {
                     if (!((senderAddress.toString()).equals("/" + addresse))){ // Slash parce que senderAddresse met un slash avant les adresse avec le if pour pas afficher nos propres messages
                         System.out.println("Nous sommes connectés avec : " + received + " et son adresse IP est : " + senderAddress.toString());
                     }
-                    application.gestion_r message = new application.gestion_r(received);
+                    gestion_r message = new gestion_r(received);
                     message.analyse(this.getUser());
                 }catch (Exception e){}
 

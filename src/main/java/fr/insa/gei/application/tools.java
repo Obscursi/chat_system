@@ -1,4 +1,4 @@
-package application;
+package fr.insa.gei.application;
 
 
 import java.net.InetSocketAddress;

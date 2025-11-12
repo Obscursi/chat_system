@@ -1,4 +1,4 @@
-package application;
+package fr.insa.gei.application;
 
 public class gestion_r {
     public String message;
