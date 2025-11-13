@@ -1,35 +1,79 @@
 package fr.insa.gei.application;
 
+import fr.insa.gei.application.People_Manager.Contact_Manager.Contact;
+import fr.insa.gei.application.People_Manager.User_Manager.user;
+import fr.insa.gei.application.network.Contact_Discorvery.udp;
+
+/**
+ * Incoming message handler that parses and processes discovery/connection messages.
+ *
+ * <p>Messages are expected to follow a colon-separated format:
+ * command:name:address:port (at least indices 0..2 are used by this class).
+ * Typical commands handled: "Connect", "Ack", "Reject", "Disconnect".</p>
+ *
+ * <p>This class splits the raw message on construction and exposes an
+ * analyse(user) method that dispatches to specific handlers.</p>
+ *
+ * @since 1.0
+ */
 public class gestion_r {
+    /**
+     * Raw message received from the network.
+     *
+     * <p>Example: "Connect:Alice:192.168.1.10:12345"</p>
+     */
     public String message;
+
+    /**
+     * Tokenized message produced by splitting {@link #message} on ':'.
+     * Indices used:
+     * 0 = command, 1 = name, 2 = ip (or sender address), 3 = port (optional).
+     */
     private final String[] tab;
 
+    /**
+     * Construct a handler for the given raw message.
+     *
+     * @param m the raw colon-separated message (must not be null)
+     */
     public gestion_r(String m) {
         message = m;
         tab = message.split(":");
     }
 
-    public void analyse(User user) {
+    /**
+     * Analyse the parsed message and perform the appropriate action for the given user.
+     *
+     * <p>If the message appears to originate from the local address (tools.address)
+     * it is ignored. Otherwise the command token at {@code tab[0]} is used to
+     * dispatch to the Connect/Ack/Reject/Disconnect handlers.</p>
+     *
+     * @param us the local user performing actions in response to the message
+     * @throws AssertionError if an unknown command is received (indicates protocol mismatch)
+     */
+    public void analyse(user us) {
 
+        // Ignore messages that originate from this machine to avoid processing our own broadcasts.
         if (tab[2].equals(tools.address)) {
             return;
         }
 
+        // Dispatch based on the command token.
         switch (tab[0]) {
             case "Connect" -> {
-                Connect(user);
+                Connect(us);
             }
-            
+
             case "Ack" -> {
-                Ack(user);
+                Ack(us);
             }
-            
+
             case "Reject" -> {
-                Reject(user);
+                Reject(us);
             }
-            
+
             case "Disconnect" -> {
-                Disconnect(user);
+                Disconnect(us);
             }
 
             default -> throw new AssertionError();
@@ -37,58 +81,103 @@ public class gestion_r {
 
     }
 
-    private void Connect(User user) {
+    /**
+     * Handle a Connect request from a remote peer.
+     *
+     * <p>Behaviour:
+     * - If the requested name equals the local user's name or the name already
+     *   exists in the contact list, reply with "Reject" to the sender.
+     * - Otherwise reply with "Ack", add the sender to contacts and print the contact list.</p>
+     *
+     * @param user the local user instance
+     */
+    private void Connect(user user) {
 
+        // Debug: print whether the requested name is already known.
         System.out.println(Contact.isIn(tab[1]));
-        
+
+        // If the name is ours or already present in contacts, refuse the connection.
         if (tab[1].equals(user.getName()) || Contact.isIn(tab[1])) {
             try {
                 String m = tools.gen_message("Reject", user);
+                // Send rejection to the sender IP (tab[2]).
                 udp.sendMessage(m, tab[2]);
             } catch (Exception e) {
-                
+                // Intentionally silent: networking failures are not escalated here.
             }
-            
-        }else{
+
+        } else {
             try {
+                // Accept the connection and notify the sender with an Ack.
                 String m = tools.gen_message("Ack", user);
                 udp.sendMessage(m, tab[2]);
+
+                // Update local contact list with the sender's info and print it.
                 Contact.addContact(tab);
                 System.out.println("On est co");
                 Contact.viewContact();
             } catch (Exception e) {
-
-            }  
+                // Silent failure handling for network operations.
+            }
         }
     }
 
-    private void Ack(User user) {
+    /**
+     * Handle an Ack response from a remote peer.
+     *
+     * <p>When receiving an Ack we mark the local user as connected, add the
+     * sender to the contact list and print the contacts.</p>
+     *
+     * @param user the local user instance
+     */
+    private void Ack(user user) {
         user.setIsConnected(true);
         Contact.addContact(tab);
         System.out.println("On est co");
         Contact.viewContact();
     }
 
-    private void Reject(User user) {
-        //User.name = "Bonjour";
-        
-        Contact.emptyHashmap(); //on vide la hashmap pare qu'un reject => l'user n'est pas connecté il doit donc renvoyer sa demande de connexion, il remplira
-                                //sa table de contact à ce moment là en recevant les ack de connexion
+    /**
+     * Handle a Reject response from a remote peer.
+     *
+     * <p>When receiving a Reject we clear current contacts (expecting to rebuild
+     * them after a new connection attempt), mark the user as disconnected and
+     * request the local user to choose a new name. Then a new broadcast Connect
+     * message is sent to the network broadcast address.</p>
+     *
+     * @param user the local user instance
+     */
+    private void Reject(user user) {
+        // Clear contacts because the remote rejected our name: we will rebuild after reconnect.
+        Contact.emptyHashmap();
 
+        // Mark as disconnected so UI/logic knows we are not connected.
         user.setIsConnected(false);
 
         try {
             System.out.println("Ce Nom est pris, veuillez changez");
+            // Ask the user to pick a new name (implementation may prompt input).
             user.setName();
+
+            // Broadcast a new Connect request with the updated name.
             String m = tools.gen_message("Connect", user);
             udp.sendMessage(m, "255.255.255.255");
         } catch (Exception e) {
-                
+            // Silent: input/network exceptions are not propagated here.
         }
     }
 
-    private void Disconnect(User user) {
-        //User.contact.remove(tab[1]);
+    /**
+     * Handle a Disconnect notification from a remote peer.
+     *
+     * <p>Currently this method is a placeholder. Intended behaviour: remove
+     * the disconnecting peer from local contact list when implemented.</p>
+     *
+     * @param user the local user instance (not used yet)
+     */
+    private void Disconnect(user user) {
+        // TODO: remove the peer from contacts based on parsed message tokens.
+        // Example: Contact.removeContact(tab);
     }
 
 }

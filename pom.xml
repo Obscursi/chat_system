@@ -93,7 +93,7 @@
             <archive>
               <manifest>
                 <addClasspath>true</addClasspath>
-                <mainClass>fr.insa.gei.application.udp</mainClass> <!-- à changer quand on aura un main propre-->
+                <mainClass>fr.insa.gei.application.main</mainClass> <!-- à changer quand on aura un main propre-->
               </manifest>
             </archive>
           </configuration>
@@ -101,10 +101,6 @@
 
       </plugins>
     </pluginManagement>
-
-
-
-
 
   </build>
 </project>
