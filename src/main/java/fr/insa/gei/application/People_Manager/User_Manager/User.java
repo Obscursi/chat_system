@@ -12,10 +12,9 @@ import java.util.Scanner;
  *
  * @since 1.0
  */
-public class user {
+public class User {
     /**
      * TCP listening port for this user, represented as a string for simplicity.
-     * Consider using an int for stronger typing and validation.
      */
     private String tcp_port = "8888"; //à mettre en int
 
@@ -40,8 +39,8 @@ public class user {
     /**
      * Default constructor. Prompts the user for a name via console.
      */
-    public user (){
-        this.name = user.askForName(); 
+    public User (){
+        this.name = User.askForName(); 
     }
 
     /**
@@ -49,8 +48,8 @@ public class user {
      *
      * @param tcp_port string representation of the TCP port to use
      */
-    public user (String tcp_port){
-        this.name = user.askForName();
+    public User (String tcp_port){
+        this.name = User.askForName();
         this.tcp_port=tcp_port;
     }
 
@@ -70,7 +69,7 @@ public class user {
      * non-empty response.</p>
      */
     public void setName() {
-        this.name = user.askForName();
+        this.name = User.askForName();
     }
 
     /**
@@ -125,7 +124,7 @@ public class user {
 
         
         while (incorrectName){
-            System.out.print("Entrez votre nom : ");
+            System.out.print("Entrez votre nom entre 3 et 20 caractères : ");
             try {
                 name = scanner.nextLine(); // Read user input line
             }catch (NoSuchElementException e) {
@@ -133,10 +132,14 @@ public class user {
                 System.out.println("pas de ligne à lire");
             }
 
-             if (!name.equals("")){ 
-                incorrectName=false;
-             }else {
+             if (name.equals("")){ 
                 System.out.println("Il faut un nom !");
+             }else if (name.length()<3) {
+                System.out.println("Nom trop court (3 caractères minimum)");
+             }else if (name.length()>20){
+                System.out.println("Nom trop long (20 caractères maximum)");
+             }else { //the name is considered correct we can get out of the loop
+                incorrectName=false;
              }
 
         }

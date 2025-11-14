@@ -1,8 +1,8 @@
 package fr.insa.gei.application;
 
 import fr.insa.gei.application.People_Manager.Contact_Manager.Contact;
-import fr.insa.gei.application.People_Manager.User_Manager.user;
-import fr.insa.gei.application.network.Contact_Discorvery.udp;
+import fr.insa.gei.application.People_Manager.User_Manager.User;
+import fr.insa.gei.application.network.Contact_Discovery.Udp;
 
 /**
  * Incoming message handler that parses and processes discovery/connection messages.
@@ -16,7 +16,7 @@ import fr.insa.gei.application.network.Contact_Discorvery.udp;
  *
  * @since 1.0
  */
-public class gestion_r {
+public class Gestion_r {
     /**
      * Raw message received from the network.
      *
@@ -36,7 +36,7 @@ public class gestion_r {
      *
      * @param m the raw colon-separated message (must not be null)
      */
-    public gestion_r(String m) {
+    public Gestion_r(String m) {
         message = m;
         tab = message.split(":");
     }
@@ -51,10 +51,10 @@ public class gestion_r {
      * @param us the local user performing actions in response to the message
      * @throws AssertionError if an unknown command is received (indicates protocol mismatch)
      */
-    public void analyse(user us) {
+    public void analyse(User us) {
 
         // Ignore messages that originate from this machine to avoid processing our own broadcasts.
-        if (tab[2].equals(tools.address)) {
+        if (tab[2].equals(Tools.address)) {
             return;
         }
 
@@ -91,7 +91,7 @@ public class gestion_r {
      *
      * @param user the local user instance
      */
-    private void Connect(user user) {
+    private void Connect(User user) {
 
         // Debug: print whether the requested name is already known.
         System.out.println(Contact.isIn(tab[1]));
@@ -99,9 +99,9 @@ public class gestion_r {
         // If the name is ours or already present in contacts, refuse the connection.
         if (tab[1].equals(user.getName()) || Contact.isIn(tab[1])) {
             try {
-                String m = tools.gen_message("Reject", user);
+                String m = Tools.gen_message("Reject", user);
                 // Send rejection to the sender IP (tab[2]).
-                udp.sendMessage(m, tab[2]);
+                Udp.sendMessage(m, tab[2]);
             } catch (Exception e) {
                 // Intentionally silent: networking failures are not escalated here.
             }
@@ -109,8 +109,8 @@ public class gestion_r {
         } else {
             try {
                 // Accept the connection and notify the sender with an Ack.
-                String m = tools.gen_message("Ack", user);
-                udp.sendMessage(m, tab[2]);
+                String m = Tools.gen_message("Ack", user);
+                Udp.sendMessage(m, tab[2]);
 
                 // Update local contact list with the sender's info and print it.
                 Contact.addContact(tab);
@@ -130,7 +130,7 @@ public class gestion_r {
      *
      * @param user the local user instance
      */
-    private void Ack(user user) {
+    private void Ack(User user) {
         user.setIsConnected(true);
         Contact.addContact(tab);
         System.out.println("On est co");
@@ -147,7 +147,7 @@ public class gestion_r {
      *
      * @param user the local user instance
      */
-    private void Reject(user user) {
+    private void Reject(User user) {
         // Clear contacts because the remote rejected our name: we will rebuild after reconnect.
         Contact.emptyHashmap();
 
@@ -160,8 +160,8 @@ public class gestion_r {
             user.setName();
 
             // Broadcast a new Connect request with the updated name.
-            String m = tools.gen_message("Connect", user);
-            udp.sendMessage(m, "255.255.255.255");
+            String m = Tools.gen_message("Connect", user);
+            Udp.sendMessage(m, "255.255.255.255");
         } catch (Exception e) {
             // Silent: input/network exceptions are not propagated here.
         }
@@ -175,7 +175,7 @@ public class gestion_r {
      *
      * @param user the local user instance (not used yet)
      */
-    private void Disconnect(user user) {
+    private void Disconnect(User user) {
         // TODO: remove the peer from contacts based on parsed message tokens.
         // Example: Contact.removeContact(tab);
     }

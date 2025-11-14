@@ -28,7 +28,7 @@ These commands will compile and exec your code
 
 ```bash
 mvn clean compile
-mvn exec:java -Dexec.mainClass="fr.insa.gei.application.main"
+mvn exec:java -Dexec.mainClass="fr.insa.gei.application.Main"
 ```
 
 

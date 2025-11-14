@@ -1,4 +1,4 @@
-package fr.insa.gei.application.network.Contact_Discorvery;
+package fr.insa.gei.application.network.Contact_Discovery;
 
 import java.io.IOException;
 import java.net.DatagramPacket;
@@ -20,7 +20,7 @@ import java.nio.charset.StandardCharsets;
  *
  * @since 1.0
  */
-public class udp {
+public class Udp {
 
     /**
      * Send a UDP message containing the specified name to the given IP address.
@@ -52,7 +52,6 @@ public class udp {
         byte[] buf = texte.getBytes(StandardCharsets.UTF_8);
             
         // receiverInetAddress will hold the parsed InetAddress for the destination IP.
-        // In the future, consider resolving an appropriate network interface for broadcasts.
         InetAddress receiverInetAddress = null;
 
         try {

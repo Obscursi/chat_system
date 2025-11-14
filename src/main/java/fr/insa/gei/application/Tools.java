@@ -4,7 +4,7 @@ package fr.insa.gei.application;
 import java.net.InetSocketAddress;
 import java.net.Socket;
 
-import fr.insa.gei.application.People_Manager.User_Manager.user;
+import fr.insa.gei.application.People_Manager.User_Manager.User;
 
 /**
  * General-purpose networking utilities used by the application.
@@ -19,7 +19,7 @@ import fr.insa.gei.application.People_Manager.User_Manager.user;
  *
  * @since 1.0
  */
-public class tools {
+public class Tools {
 
     /**
      * Last resolved local IPv4 address used for outgoing connections.
@@ -47,7 +47,7 @@ public class tools {
      *                   object does not provide required information
      * @since 1.0
      */
-    public static String gen_message(String type, user us) throws Exception{
+    public static String gen_message(String type, User us) throws Exception{
         // Base message starts with the type token.
         String res = type;
 
