@@ -1,15 +1,10 @@
 package fr.insa.gei.application;
 
 import java.io.IOException;
-import java.net.DatagramPacket;
-import java.net.DatagramSocket;
-import java.net.InetAddress;
-import java.net.InetSocketAddress;
-import java.net.Socket;
-import java.net.SocketException;
 
 import fr.insa.gei.application.People_Manager.User_Manager.User;
 import fr.insa.gei.application.network.Contact_Discovery.Udp;
+import fr.insa.gei.application.network.Contact_Discovery.UdpListener;
 
 public class Main {
 

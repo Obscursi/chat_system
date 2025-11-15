@@ -1,4 +1,4 @@
-package fr.insa.gei.application;
+package fr.insa.gei.application.network.Contact_Discovery;
 
 import java.io.IOException;
 import java.net.DatagramPacket;
@@ -8,8 +8,8 @@ import java.net.InetSocketAddress;
 import java.net.Socket;
 import java.net.SocketException;
 
+import fr.insa.gei.application.Gestion_r;
 import fr.insa.gei.application.People_Manager.User_Manager.User;
-import fr.insa.gei.application.network.Contact_Discovery.Udp;
 
     /**
      * Background UDP listener running in its own thread.
