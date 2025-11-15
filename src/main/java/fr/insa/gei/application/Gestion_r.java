@@ -2,6 +2,7 @@ package fr.insa.gei.application;
 
 import fr.insa.gei.application.People_Manager.Contact_Manager.Contact;
 import fr.insa.gei.application.People_Manager.User_Manager.User;
+import fr.insa.gei.application.network.Messages;
 import fr.insa.gei.application.network.Contact_Discovery.Udp;
 
 /**
@@ -54,7 +55,7 @@ public class Gestion_r {
     public void analyse(User us) {
 
         // Ignore messages that originate from this machine to avoid processing our own broadcasts.
-        if (tab[2].equals(Tools.address)) {
+        if (tab[2].equals(Messages.address)) {
             return;
         }
 
@@ -99,7 +100,7 @@ public class Gestion_r {
         // If the name is ours or already present in contacts, refuse the connection.
         if (tab[1].equals(user.getName()) || Contact.isIn(tab[1])) {
             try {
-                String m = Tools.gen_message("Reject", user);
+                String m = Messages.gen_message_udp("Reject", user);
                 // Send rejection to the sender IP (tab[2]).
                 Udp.sendMessage(m, tab[2]);
             } catch (Exception e) {
@@ -109,7 +110,7 @@ public class Gestion_r {
         } else {
             try {
                 // Accept the connection and notify the sender with an Ack.
-                String m = Tools.gen_message("Ack", user);
+                String m = Messages.gen_message_udp("Ack", user);
                 Udp.sendMessage(m, tab[2]);
 
                 // Update local contact list with the sender's info and print it.
@@ -160,7 +161,7 @@ public class Gestion_r {
             user.setName();
 
             // Broadcast a new Connect request with the updated name.
-            String m = Tools.gen_message("Connect", user);
+            String m = Messages.gen_message_udp("Connect", user);
             Udp.sendMessage(m, "255.255.255.255");
         } catch (Exception e) {
             // Silent: input/network exceptions are not propagated here.

@@ -1,4 +1,4 @@
-package fr.insa.gei.application;
+package fr.insa.gei.application.network;
 
 
 import java.net.InetSocketAddress;
@@ -19,13 +19,13 @@ import fr.insa.gei.application.People_Manager.User_Manager.User;
  *
  * @since 1.0
  */
-public class Tools {
+public class Messages {
 
     /**
      * Last resolved local IPv4 address used for outgoing connections.
      *
-     * <p>Set by {@link #gen_message(String, user)} when it computes the local
-     * address. May be null until {@code gen_message} has been called.</p>
+     * <p>Set by {@link #gen_message_udp(String, user)} when it computes the local
+     * address. May be null until {@code gen_message_udp} has been called.</p>
      */
     public static String address;
     
@@ -47,7 +47,7 @@ public class Tools {
      *                   object does not provide required information
      * @since 1.0
      */
-    public static String gen_message(String type, User us) throws Exception{
+    public static String gen_message_udp(String type, User us) throws Exception{
         // Base message starts with the type token.
         String res = type;
 
