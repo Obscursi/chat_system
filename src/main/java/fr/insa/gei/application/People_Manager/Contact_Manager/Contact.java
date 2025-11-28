@@ -38,25 +38,25 @@ public class Contact {
      * differs, the name is replaced and a notification is printed. If the
      * endpoint is new, it is inserted.</p>
      *
-     * @param parseM parsed message tokens containing name, ip and port at the expected indices
+     * @param parsedContact parsed message tokens containing name, ip and port at the expected indices
      * @since 1.0
      */
-    public static void addContact(String[] parseM) {
+    public static void addContact(String[] parsedContact) {
         // Build the map key using ip and port from the parsed message.
-        String ip = parseM[2] + ":" + parseM[3];
+        String ip = parsedContact[2] + ":" + parsedContact[3];
 
         // If the endpoint already exists, check if the name changed.
         if (contact.containsKey(ip)){
-            if (!(contact.get(ip).equals(parseM[1]))) {
+            if (!(contact.get(ip).equals(parsedContact[1]))) {
                 String name = contact.get(ip);
 
                 // Notify about the name change and update the map.
-                System.out.println("Changement de Nom !!!! : " + name + " ----> " + parseM[1]);
-                contact.replace(ip, parseM[1]);
+                System.out.println("Changement de Nom !!!! : " + name + " ----> " + parsedContact[1]);
+                contact.replace(ip, parsedContact[1]);
             }
         } else {
             // New contact: put it into the map.
-            contact.put(ip, parseM[1]);
+            contact.put(ip, parsedContact[1]);
         }
     }
 
@@ -69,10 +69,10 @@ public class Contact {
      * @param parseM parsed message tokens containing ip and port at the expected indices
      * @since 1.0
      */
-    public static void removeContact(String[] parseM) {
+    public static void removeContact(String[] parsedContact) {
 
         // Compose the endpoint key and remove it from the map.
-        String ip = parseM[2] + ":" + parseM[3];
+        String ip = parsedContact[2] + ":" + parsedContact[3];
         contact.remove(ip);
 
     }
@@ -100,12 +100,12 @@ public class Contact {
     /**
      * Check whether a contact name is present in the map.
      *
-     * @param v the contact name to search for
+     * @param nameOfContact the contact name to search for
      * @return {@code true} if the name exists among stored contacts, {@code false} otherwise
      * @since 1.0
      */
-    public static boolean isIn(String v){
-        return contact.containsValue(v);
+    public static boolean isIn(String nameOfContact){
+        return contact.containsValue(nameOfContact);
     }
 
     /**

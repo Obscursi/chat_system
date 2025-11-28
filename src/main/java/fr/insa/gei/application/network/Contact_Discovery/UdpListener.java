@@ -25,15 +25,15 @@ public class UdpListener extends Thread {
         /**
          * Local user instance shared with the listener for dispatching actions.
          */
-        private User u;
+        private User user;
 
         /**
          * Create a listener bound to the provided user instance.
          *
          * @param us the local user the listener will use when analysing messages
          */
-        public UdpListener (User us){
-            this.u = us;
+        public UdpListener (User user){
+            this.user = user;
         }
 
         /**
@@ -42,7 +42,7 @@ public class UdpListener extends Thread {
          * @return the local user instance
          */
         public User getUser() {
-            return u;
+            return user;
         }
 
         /**
@@ -57,8 +57,8 @@ public class UdpListener extends Thread {
         public void run(){
             DatagramSocket socket=null;
                 try {
-                   // Bind to UDP discovery port used by the application.
-                   socket = new DatagramSocket(12345);
+                    // Bind to UDP discovery port used by the application.
+                    socket = new DatagramSocket(12345);
                 } catch (SocketException e) {
                     System.out.println("SocketException catch !");
                 }

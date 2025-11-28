@@ -62,7 +62,7 @@ public class Messages {
         String addresse = socket1.getLocalAddress().getHostAddress();
 
         // Obtain the TCP port where this user is listening (from the user object).
-        String port = us.getTcp_port();
+        String port = us.getTcpPort();
 
         // Store the resolved local address for other modules to consult.
         address = addresse;

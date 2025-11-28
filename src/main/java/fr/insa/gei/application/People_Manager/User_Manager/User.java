@@ -16,7 +16,7 @@ public class User {
     /**
      * TCP listening port for this user, represented as a string for simplicity.
      */
-    private String tcp_port = "8888"; //à mettre en int
+    private String tcpPort = "8888"; //à mettre en int
 
     /**
      * Connection state: true when the local user is considered connected.
@@ -46,11 +46,11 @@ public class User {
     /**
      * Constructor with TCP port override. Prompts the user for a name.
      *
-     * @param tcp_port string representation of the TCP port to use
+     * @param tcpPort string representation of the TCP port to use
      */
-    public User (String tcp_port){
+    public User (String tcpPort){
         this.name = User.askForName();
-        this.tcp_port=tcp_port;
+        this.tcpPort=tcpPort;
     }
 
     /**
@@ -95,17 +95,17 @@ public class User {
      *
      * @return tcp port string
      */
-    public String getTcp_port() {
-        return tcp_port;
+    public String getTcpPort() {
+        return tcpPort;
     }
 
     /**
      * Set the TCP port used by this user.
      *
-     * @param tcp_port new TCP port as string
+     * @param tcpPort new TCP port as string
      */
-    public void setTcp_port(String tcp_port) {
-        this.tcp_port = tcp_port;
+    public void setTcpPort(String tcpPort) {
+        this.tcpPort = tcpPort;
     }
 
     /**
@@ -132,15 +132,15 @@ public class User {
                 System.out.println("pas de ligne à lire");
             }
 
-             if (name.equals("")){ 
+            if (name.equals("")){ 
                 System.out.println("Il faut un nom !");
-             }else if (name.length()<3) {
+            }else if (name.length()<3) {
                 System.out.println("Nom trop court (3 caractères minimum)");
-             }else if (name.length()>20){
+            }else if (name.length()>20){
                 System.out.println("Nom trop long (20 caractères maximum)");
-             }else { //the name is considered correct we can get out of the loop
+            }else { //the name is considered correct we can get out of the loop
                 incorrectName=false;
-             }
+            }
 
         }
 
