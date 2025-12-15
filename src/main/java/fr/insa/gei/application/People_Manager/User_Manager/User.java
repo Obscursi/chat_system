@@ -1,7 +1,10 @@
 package fr.insa.gei.application.People_Manager.User_Manager;
 
+import java.net.NetworkInterface;
+import java.util.Enumeration;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
+
 
 /**
  * Representation of a local application user.
@@ -27,6 +30,55 @@ public class User {
      * The display name of the user. Non-empty string once constructed.
      */
     private String name;
+
+
+
+    /**
+     * transform a byte[] into a long (for the generateUserId() method)
+     */
+    private long macToLong(byte[] mac) {
+        long result = 0;
+        for (byte b : mac) {
+            result = (result << 8) | (b & 0xFF);
+        }
+        return result;
+    }
+
+    /**
+     * Unique id based on the MAC address
+     */
+    private long userId = generateUserId();
+
+    public long getUserId() {
+        return userId;
+    }
+
+    /**
+     * generate the Unique Id of the user via the MAC address
+     */
+    private long generateUserId(){
+        try {
+            Enumeration<NetworkInterface> interfaces =
+                    NetworkInterface.getNetworkInterfaces();
+
+            if (interfaces.hasMoreElements()) {
+                NetworkInterface ni = interfaces.nextElement();
+                byte[] mac = ni.getHardwareAddress();
+
+                if (mac != null) {
+                    return macToLong(mac);
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        
+        System.err.println("aucune MAC trouvée !!"); // à changer
+        return 0;
+    }
+
+
+
 
     /**
      * Shared Scanner instance used to read console input.
