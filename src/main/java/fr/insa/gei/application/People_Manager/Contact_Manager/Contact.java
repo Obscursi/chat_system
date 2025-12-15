@@ -24,7 +24,11 @@ public class Contact {
      * <p>Using a static field for simplicity in this project; consider an
      * instance-based manager if dependency injection or testability is needed.</p>
      */
-    private static Map<String,String> contact = new HashMap<>();
+    private static Map<String,String> contactHashMap = new HashMap<>();
+    
+    public int getNumberOfContact(){
+        return contactHashMap.size();
+    }
 
     /**
      * Add or update a contact from a parsed message array.
@@ -46,17 +50,17 @@ public class Contact {
         String ip = parsedContact[2] + ":" + parsedContact[3];
 
         // If the endpoint already exists, check if the name changed.
-        if (contact.containsKey(ip)){
-            if (!(contact.get(ip).equals(parsedContact[1]))) {
-                String name = contact.get(ip);
+        if (contactHashMap.containsKey(ip)){
+            if (!(contactHashMap.get(ip).equals(parsedContact[1]))) {
+                String name = contactHashMap.get(ip);
 
                 // Notify about the name change and update the map.
                 System.out.println("Changement de Nom !!!! : " + name + " ----> " + parsedContact[1]);
-                contact.replace(ip, parsedContact[1]);
+                contactHashMap.replace(ip, parsedContact[1]);
             }
         } else {
             // New contact: put it into the map.
-            contact.put(ip, parsedContact[1]);
+            contactHashMap.put(ip, parsedContact[1]);
         }
     }
 
@@ -73,7 +77,7 @@ public class Contact {
 
         // Compose the endpoint key and remove it from the map.
         String ip = parsedContact[2] + ":" + parsedContact[3];
-        contact.remove(ip);
+        contactHashMap.remove(ip);
 
     }
 
@@ -87,10 +91,10 @@ public class Contact {
      */
     public static void viewContact() {
 
-        if (!(contact.isEmpty())) {
+        if (!(contactHashMap.isEmpty())) {
             // Iterate keys to display stored contacts.
-            for (String key : contact.keySet()) {
-                System.out.println(key + " => " + contact.get(key));
+            for (String key : contactHashMap.keySet()) {
+                System.out.println(key + " => " + contactHashMap.get(key));
             }
         } else {
             System.out.println("Aucun contact trouvé");
@@ -105,7 +109,7 @@ public class Contact {
      * @since 1.0
      */
     public static boolean isIn(String nameOfContact){
-        return contact.containsValue(nameOfContact);
+        return contactHashMap.containsValue(nameOfContact);
     }
 
     /**
@@ -117,7 +121,7 @@ public class Contact {
      * @since 1.0
      */
     public static void emptyHashmap(){
-        contact = new HashMap<>();
+        contactHashMap = new HashMap<>();
     }
 
 }
