@@ -129,7 +129,7 @@ public class User {
         return isConnected;
     }
 
-    public long getUserId() {
+    public long getId() {
         return userId;
     }
 
