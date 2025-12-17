@@ -29,7 +29,7 @@ public class popupId extends JDialog {
         setContentPane(content);
 
         JPanel panelCentre = new JPanel(new FlowLayout());
-        JLabel label = new JLabel("Merci de rentrer votre id: ");
+        JLabel label = new JLabel(title);
         JTextField textField = new JTextField(15);
         JButton btnValider = new JButton("Valider");
 
@@ -42,6 +42,7 @@ public class popupId extends JDialog {
             if (!texteSaisi.isEmpty()) {
                 // C'est ici que la magie opère : on renvoie le texte à l'appelant
                 callback.accept(texteSaisi);
+
                 
                 // On ferme la fenêtre
                 dispose();
