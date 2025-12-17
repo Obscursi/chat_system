@@ -1,4 +1,4 @@
-package fr.insa.gei.application.network;
+package fr.insa.gei.application.network.messages;
 
 
 import java.net.InetSocketAddress;
@@ -19,7 +19,7 @@ import fr.insa.gei.application.People_Manager.User_Manager.User;
  *
  * @since 1.0
  */
-public class Messages {
+public class GenerateMessages {
 
     /**
      * Last resolved local IPv4 address used for outgoing connections.

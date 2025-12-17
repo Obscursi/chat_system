@@ -16,14 +16,8 @@ import java.util.Map;
  * @since 1.0
  * @see java.util.HashMap
  */
-public class Contact {
+public class ContactManager {
 
-    /**
-     * Map holding contacts: key = "ip:port", value = contact name.
-     *
-     * <p>Using a static field for simplicity in this project; consider an
-     * instance-based manager if dependency injection or testability is needed.</p>
-     */
     private static Map<String,String> contactHashMap = new HashMap<>();
     
     public int getNumberOfContact(){
@@ -47,6 +41,7 @@ public class Contact {
      */
     public static void addContact(String[] parsedContact) {
         // Build the map key using ip and port from the parsed message.
+
         String ip = parsedContact[2] + ":" + parsedContact[3];
 
         // If the endpoint already exists, check if the name changed.
@@ -125,6 +120,7 @@ public class Contact {
     }
 
 }
+
 
 
 

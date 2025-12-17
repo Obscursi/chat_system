@@ -1,11 +1,14 @@
-/*package fr.insa.gei.application.databases.DatabaseDiscussion;
+package fr.insa.gei.application.databases;
+import java.util.ArrayList;
 import java.util.List;
+
+import fr.insa.gei.application.network.Discussion;
 
 public class DatabaseDiscussion {
 
-    private final List<Discussion> listDiscussions;
+    private List<Discussion> listDiscussions = new ArrayList<Discussion>();
 
-    public DatabaseClavardage(List<Discussion> listDiscussions) {
+    public DatabaseDiscussion(List<Discussion> listDiscussions) {
         this.listDiscussions = listDiscussions;
     }
 
@@ -14,9 +17,9 @@ public class DatabaseDiscussion {
     public int getNumberOfDiscussions() {
         if (listDiscussions == null){
             System.err.println("problème, listDiscussion==null"); // à changer
-        }else {
-            return listDiscussions.size();
         }
+        return listDiscussions.size();
+        
     }
 
     public Discussion getDiscussion(int idOfDiscussion) {
@@ -25,4 +28,4 @@ public class DatabaseDiscussion {
         }
         return listDiscussions.get(idOfDiscussion);
     }
-}*/
+}

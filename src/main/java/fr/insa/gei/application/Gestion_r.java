@@ -1,9 +1,9 @@
 package fr.insa.gei.application;
 
-import fr.insa.gei.application.People_Manager.Contact_Manager.Contact;
+import fr.insa.gei.application.People_Manager.Contact_Manager.ContactManager;
 import fr.insa.gei.application.People_Manager.User_Manager.User;
-import fr.insa.gei.application.network.Messages;
 import fr.insa.gei.application.network.Contact_Discovery.Udp;
+import fr.insa.gei.application.network.messages.GenerateMessages;
 
 /**
  * Incoming message handler that parses and processes discovery/connection messages.
@@ -55,7 +55,7 @@ public class Gestion_r {
     public void analyse(User us) {
 
         // Ignore messages that originate from this machine to avoid processing our own broadcasts.
-        if (tab[2].equals(Messages.address)) {
+        if (tab[2].equals(GenerateMessages.address)) { //il faudra changer ça idéalement parce que c'est confus. Pourquoi GenerateMessages.adress ? c'est parce que c'est lui a notre adresse IP mais bon c'est bizarre
             return;
         }
 
@@ -95,12 +95,12 @@ public class Gestion_r {
     private void Connect(User user) {
 
         // Debug: print whether the requested name is already known.
-        System.out.println(Contact.isIn(tab[1]));
+        System.out.println(ContactManager.isIn(tab[1]));
 
         // If the name is ours or already present in contacts, refuse the connection.
-        if (tab[1].equals(user.getName()) || Contact.isIn(tab[1])) {
+        if (tab[1].equals(user.getName()) || ContactManager.isIn(tab[1])) {
             try {
-                String m = Messages.gen_message_udp("Reject", user);
+                String m = GenerateMessages.gen_message_udp("Reject", user);
                 // Send rejection to the sender IP (tab[2]).
                 Udp.sendMessage(m, tab[2]);
             } catch (Exception e) {
@@ -110,13 +110,13 @@ public class Gestion_r {
         } else {
             try {
                 // Accept the connection and notify the sender with an Ack.
-                String m = Messages.gen_message_udp("Ack", user);
+                String m = GenerateMessages.gen_message_udp("Ack", user);
                 Udp.sendMessage(m, tab[2]);
 
                 // Update local contact list with the sender's info and print it.
-                Contact.addContact(tab);
+                ContactManager.addContact(tab);
                 System.out.println("On est co");
-                Contact.viewContact();
+                ContactManager.viewContact();
             } catch (Exception e) {
                 // Silent failure handling for network operations.
             }
@@ -133,9 +133,9 @@ public class Gestion_r {
      */
     private void Ack(User user) {
         user.setIsConnected(true);
-        Contact.addContact(tab);
+        ContactManager.addContact(tab);
         System.out.println("On est co");
-        Contact.viewContact();
+        ContactManager.viewContact();
     }
 
     /**
@@ -150,7 +150,7 @@ public class Gestion_r {
      */
     private void Reject(User user) {
         // Clear contacts because the remote rejected our name: we will rebuild after reconnect.
-        Contact.emptyHashmap();
+        ContactManager.emptyHashmap();
 
         // Mark as disconnected so UI/logic knows we are not connected.
         user.setIsConnected(false);
@@ -161,7 +161,7 @@ public class Gestion_r {
             user.setName();
 
             // Broadcast a new Connect request with the updated name.
-            String m = Messages.gen_message_udp("Connect", user);
+            String m = GenerateMessages.gen_message_udp("Connect", user);
             Udp.sendMessage(m, "255.255.255.255");
         } catch (Exception e) {
             // Silent: input/network exceptions are not propagated here.

@@ -31,6 +31,28 @@ public class User {
      */
     private String name;
 
+    /**
+     * Unique id based on the MAC address
+     */
+    private long userId = generateUserId();
+
+
+        /**
+     * Default constructor. Prompts the user for a name via console.
+     */
+    public User (){
+        this.name = User.askForName(); 
+    }
+
+    /**
+     * Constructor with TCP port override. Prompts the user for a name.
+     *
+     * @param tcpPort string representation of the TCP port to use
+     */
+    public User (String tcpPort){
+        this.name = User.askForName();
+        this.tcpPort=tcpPort;
+    }
 
 
     /**
@@ -45,18 +67,9 @@ public class User {
     }
 
     /**
-     * Unique id based on the MAC address
-     */
-    private long userId = generateUserId();
-
-    public long getUserId() {
-        return userId;
-    }
-
-    /**
      * generate the Unique Id of the user via the MAC address
      */
-    private long generateUserId(){
+    protected long generateUserId(){
         try {
             Enumeration<NetworkInterface> interfaces =
                     NetworkInterface.getNetworkInterfaces();
@@ -89,23 +102,6 @@ public class User {
     public static final Scanner scanner = new Scanner(System.in);
 
     /**
-     * Default constructor. Prompts the user for a name via console.
-     */
-    public User (){
-        this.name = User.askForName(); 
-    }
-
-    /**
-     * Constructor with TCP port override. Prompts the user for a name.
-     *
-     * @param tcpPort string representation of the TCP port to use
-     */
-    public User (String tcpPort){
-        this.name = User.askForName();
-        this.tcpPort=tcpPort;
-    }
-
-    /**
      * Retrieve the user's display name.
      *
      * @return current user name (non-null, non-empty)
@@ -132,6 +128,11 @@ public class User {
     public boolean getIsConnected() {
         return isConnected;
     }
+
+    public long getUserId() {
+        return userId;
+    }
+
 
     /**
      * Set the connection state of this user.
