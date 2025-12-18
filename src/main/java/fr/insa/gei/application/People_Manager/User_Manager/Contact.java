@@ -8,7 +8,7 @@ public class Contact extends User { // The only difference between User and Cont
 
     private String name;
 
-    private long userId = generateUserId();
+    private long contactId = generateUserId();
 
     public Contact() {
         this.name = User.askForName();

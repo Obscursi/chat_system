@@ -94,7 +94,7 @@ public class UdpListener extends Thread {
 
                     // Avoid processing messages that appear to come from ourselves.
                     if (!((senderAddress.toString()).equals("/" + addresse))){ // leading slash in senderAddress.toString()
-                        System.out.println("Nous sommes connectés avec l'utilsateur dont l'id est : " + receivedMessage.getAuthorId() + "le message est : " + receivedMessage.getMessage() + "à l'heure : " + receivedMessage.getTimestamp());
+                        System.out.println("Nous sommes connectés avec l'utilsateur dont l'id est : " + receivedMessage.getAuthorId() + " le message est : " + receivedMessage.getMessage() + " à l'heure : " + receivedMessage.getTimestamp());
                         System.out.println("son adresse IP est : " + senderAddress.toString());
                     }
                     // Delegate message parsing and handling.

@@ -1,22 +1,30 @@
 package fr.insa.gei.application.network;
 
-import fr.insa.gei.application.network.messages.Message;
 import java.util.ArrayList;
 import java.util.List;
 
+import fr.insa.gei.application.network.messages.Message;
+
 public class Discussion {
 
-    private static int NEXT_ID = 1;
+    private static int numberOfDiscussions = 0;
 
-    private final int id;
+    private final int idOfDiscussion;
     private final List<Message> messages = new ArrayList<Message>();
+    private long idOfContact; 
 
-    public Discussion() {
-        this.id = NEXT_ID++;
+    public Discussion(long idOfContact) {
+        numberOfDiscussions++;
+        this.idOfDiscussion = numberOfDiscussions;
+        this.idOfContact=idOfContact;
     }
 
     public int getIdOfDiscussion() {
-        return id;
+        return idOfDiscussion;
+    }
+
+    public long getIdOfContact() {
+        return idOfContact;
     }
 
     public List<Message> getMessagesOfDiscussion() {
@@ -53,5 +61,9 @@ public class Discussion {
         for (Message message : messages) {
             System.out.println(message);
         }
+    }
+
+    public int getNumberOfDiscussions(){
+        return numberOfDiscussions;
     }
 }
