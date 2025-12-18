@@ -4,6 +4,8 @@ import fr.insa.gei.application.People_Manager.Contact_Manager.ContactManager;
 import fr.insa.gei.application.People_Manager.User_Manager.User;
 import fr.insa.gei.application.network.Contact_Discovery.Udp;
 import fr.insa.gei.application.network.messages.GenerateMessages;
+import fr.insa.gei.application.GUI.popupId;
+import fr.insa.gei.application.GUI.mainFrame;
 
 /**
  * Incoming message handler that parses and processes discovery/connection messages.
@@ -74,7 +76,7 @@ public class Gestion_r {
             }
 
             case "Disconnect" -> {
-                Disconnect(us);
+                Disconnect();
             }
 
             default -> throw new AssertionError();
@@ -112,10 +114,10 @@ public class Gestion_r {
                 // Accept the connection and notify the sender with an Ack.
                 String m = GenerateMessages.gen_message_udp("Ack", user);
                 Udp.sendMessage(m, tab[2]);
-
-                // Update local contact list with the sender's info and print it.
+                Main.app.addUser(tab[1]);
                 ContactManager.addContact(tab);
-                System.out.println("On est co");
+
+                // Update local contact list wi
                 ContactManager.viewContact();
             } catch (Exception e) {
                 // Silent failure handling for network operations.
@@ -133,6 +135,7 @@ public class Gestion_r {
      */
     private void Ack(User user) {
         user.setIsConnected(true);
+        Main.app.addUser(tab[1]);
         ContactManager.addContact(tab);
         System.out.println("On est co");
         ContactManager.viewContact();
@@ -154,18 +157,8 @@ public class Gestion_r {
 
         // Mark as disconnected so UI/logic knows we are not connected.
         user.setIsConnected(false);
-
-        try {
-            System.out.println("Ce Nom est pris, veuillez changez");
-            // Ask the user to pick a new name (implementation may prompt input).
-            user.setName();
-
-            // Broadcast a new Connect request with the updated name.
-            String m = GenerateMessages.gen_message_udp("Connect", user);
-            Udp.sendMessage(m, "255.255.255.255");
-        } catch (Exception e) {
-            // Silent: input/network exceptions are not propagated here.
-        }
+        
+        Main.app.change();
     }
 
     /**
@@ -176,9 +169,8 @@ public class Gestion_r {
      *
      * @param user the local user instance (not used yet)
      */
-    private void Disconnect(User user) {
-        // TODO: remove the peer from contacts based on parsed message tokens.
-        // Example: Contact.removeContact(tab);
+    private void Disconnect() {
+        Main.app.supprimerUser(tab[1]);
     }
 
 }

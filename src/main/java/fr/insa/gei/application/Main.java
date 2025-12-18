@@ -2,14 +2,13 @@ package fr.insa.gei.application;
 
 import java.io.IOException;
 
+import fr.insa.gei.application.GUI.mainFrame;
 import fr.insa.gei.application.People_Manager.User_Manager.User;
-import fr.insa.gei.application.network.Contact_Discovery.Udp;
 import fr.insa.gei.application.network.Contact_Discovery.UdpListener;
-import fr.insa.gei.application.network.messages.GenerateMessages;
 
 public class Main {
 
-    
+    public static mainFrame app;
 
     /**
      * Application main method.
@@ -27,17 +26,11 @@ public class Main {
         
         // Start the listener thread to receive discovery messages.
         serverThread.start(); // normally starts a new thread, not the current one
-        
-        try {
-            // Broadcast initial connect request and then prompt for a name and rebroadcast.
-            Udp.sendMessage(GenerateMessages.gen_message_udp("Connect", moi), "255.255.255.255");
-            Thread.currentThread();
-            Thread.sleep(1000);
-            moi.setName();
-            Udp.sendMessage(GenerateMessages.gen_message_udp("Connect", moi), "255.255.255.255");
-        } catch (Exception e) {
-            // Silent handling: startup networking/input failures are not escalated here.
-        }
+
+        javax.swing.SwingUtilities.invokeLater(() -> {
+            app = new mainFrame(moi);
+            app.setVisible(true);
+        });
 
     }
 }

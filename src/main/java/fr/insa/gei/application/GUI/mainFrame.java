@@ -13,6 +13,10 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.SwingUtilities;
 
+import fr.insa.gei.application.People_Manager.User_Manager.User;
+import fr.insa.gei.application.network.Contact_Discovery.Udp;
+import fr.insa.gei.application.network.messages.GenerateMessages;
+
 public class mainFrame extends JFrame{
     /**
      * Create the GUI and show it.  For thread safety,
@@ -22,9 +26,13 @@ public class mainFrame extends JFrame{
     private static JPanel contactPanel;
     private final JLabel name = new JLabel();
     private final HashMap<String, JButton> mapBoutons = new HashMap<>();
+    private final User user;
 
-    public  mainFrame(){
+    public  mainFrame(User moi){
         // Create and set up the window.
+
+        user = moi;
+
         setTitle("Chat-System");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
@@ -38,7 +46,7 @@ public class mainFrame extends JFrame{
 
         SwingUtilities.invokeLater(() -> {
             // On décale un peu la position pour ne pas être pile au centre
-            popupId auto = new popupId(this, "Qui êtes-vous ?", this::traiterDonneesRecues);
+            popupId auto = new popupId(this, "Qui êtes-vous ?", this::traiterDonneesRecues, user);
             setEnabled(false);
             auto.setLocation(this.getX() + 50, this.getY() + 50);
             auto.setVisible(true);
@@ -49,8 +57,6 @@ public class mainFrame extends JFrame{
 
         changeButton.addActionListener(e -> change());
         quitButton.addActionListener(e -> quit());
-
-        addUser("name");
 
         
         JPanel footer = new JPanel(new FlowLayout());
@@ -64,7 +70,7 @@ public class mainFrame extends JFrame{
         pack();
     }
 
-    private void traiterDonneesRecues(String texte) {
+    private void traiterDonneesRecues(String texte){
         System.out.println("Donnée reçue : " + texte);
         name.setText(texte);
         getContentPane().add(name, BorderLayout.NORTH);
@@ -73,12 +79,15 @@ public class mainFrame extends JFrame{
 
     private void quit(){
         System.out.println("Goodbye !!");
-        //Udp.sendMessage(Messages.gen_message_udp("Disconnect", moi), "255.255.255.255");
+        try{
+            Udp.sendMessage(GenerateMessages.gen_message_udp("Disconnect", this.user), "255.255.255.255");
+        }catch(Exception e){}
         this.dispose();
     }
 
-    private void change(){
-        popupId auto = new popupId(this, "Comment voulez-vous vous appeler ?", this::traiterDonneesRecues);
+    public void change(){
+        contactPanel.removeAll();
+        popupId auto = new popupId(this, "Comment voulez-vous vous appeler ?", this::traiterDonneesRecues, this.user);
         setEnabled(false);
         auto.setLocation(this.getX() + 50, this.getY() + 50);
         auto.setVisible(true);
@@ -111,21 +120,11 @@ public class mainFrame extends JFrame{
 
     }
 
- 
     public void supprimerUser(String texte) {
         JButton btn = mapBoutons.get(texte);
         if (btn != null) {
             contactPanel.remove(btn);
             mapBoutons.remove(texte);
         }
-    }
-
-    public static void main(String[] args) {
-        // Schedule a job for the event-dispatching thread:
-        // creating and showing this application's GUI.
-        javax.swing.SwingUtilities.invokeLater(() -> {
-            mainFrame app = new mainFrame();
-            app.setVisible(true);
-        });
     }
 }

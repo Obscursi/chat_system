@@ -116,8 +116,8 @@ public class User {
      * <p>This method delegates to {@link #askForName()} which enforces a
      * non-empty response.</p>
      */
-    public void setName() {
-        this.name = User.askForName();
+    public void setName(String nameString) {
+        this.name = nameString;
     }
 
     /**

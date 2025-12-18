@@ -14,10 +14,17 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
+import fr.insa.gei.application.People_Manager.User_Manager.User;
+import fr.insa.gei.application.network.Contact_Discovery.Udp;
+import fr.insa.gei.application.network.messages.GenerateMessages;
+
 public class popupId extends JDialog {
+
+    private mainFrame m;
     
-    public popupId(mainFrame main, String title, Consumer<String> callback){
+    public popupId(mainFrame main, String title, Consumer<String> callback, User user){
         super();
+        m = main;
 
         setUndecorated(true);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
@@ -39,14 +46,20 @@ public class popupId extends JDialog {
         btnValider.addActionListener(e -> {
             String texteSaisi = textField.getText();
             
+            
             if (!texteSaisi.isEmpty()) {
-                // C'est ici que la magie opère : on renvoie le texte à l'appelant
                 callback.accept(texteSaisi);
+                user.setName(texteSaisi);
 
-                
-                // On ferme la fenêtre
+                try {
+                    Udp.sendMessage(GenerateMessages.gen_message_udp("Connect", user), "255.255.255.255");
+                } catch (Exception es) {
+                System.out.println("Error, sending connect message");
+                }
+
                 dispose();
-                main.setEnabled(true);
+                m.setEnabled(true);
+
             } else {
                 JOptionPane.showMessageDialog(this, "Le champ est vide !");
             }
