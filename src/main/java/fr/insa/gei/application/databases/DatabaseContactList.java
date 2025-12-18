@@ -10,6 +10,8 @@ import fr.insa.gei.application.People_Manager.User_Manager.ContactNotFound;
 public class DatabaseContactList {
 
     private static int numberOfContacts = 0;
+
+    private static int numberOfContactsConnected = 0;
     
     private static List<Contact> contactList = new ArrayList<>();
 
@@ -23,14 +25,14 @@ public class DatabaseContactList {
         throw new ContactNotFound(contactId);
     }
 
-    public void addContact(Contact contact){
-
+    public static void addContact(Contact contact){
         numberOfContacts++;
+        numberOfContactsConnected++;
         contactList.add(contact);
     }
 
 
-    public void removeContact(long contactId) throws ContactNotFound {
+    public void disconnectContact(long contactId) throws ContactNotFound {
 
         Iterator<Contact> iterator = contactList.iterator();
 
@@ -38,9 +40,38 @@ public class DatabaseContactList {
             Contact contact = iterator.next();
 
             if (contact.getId() == contactId) {
-                iterator.remove();      
-                numberOfContacts--;     
+                contact.setIsConnected(false);
+                numberOfContactsConnected--;     
                 return;                 //to avoid looking at the entire list
+            }
+        }
+
+        throw new ContactNotFound(contactId);
+    }
+
+    public void changeNameOfContact(long contactId, String newName) throws ContactNotFound {
+
+        Iterator<Contact> iterator = contactList.iterator();
+
+        while (iterator.hasNext()) {
+            Contact contact = iterator.next();
+
+            if (contact.getId() == contactId) {
+                contact.setName(newName);     
+                return;                 //to avoid looking at the entire list
+            }
+        }
+
+        throw new ContactNotFound(contactId);
+    }
+
+    public boolean isContactConnected(long contactId) throws ContactNotFound{
+
+        for (Contact contact : contactList) {
+            if (contact.getId()==contactId && contact.getIsConnected()){
+                return true;
+            }else if (contact.getId()==contactId){
+                return false;
             }
         }
 
@@ -57,8 +88,24 @@ public class DatabaseContactList {
         return false;
     }
 
+    public void viewContact(){
+
+        for (Contact contact : contactList) {
+            System.out.println(contact);
+        }
+
+    }
+
     public int getNumberOfContacts(){
         return numberOfContacts;
+    }
+
+    public int getNumberOfContactsConnected(){
+        return numberOfContactsConnected;
+    }
+
+    public void emptyContactList(){
+        contactList=new ArrayList<>();
     }
 
     

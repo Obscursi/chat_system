@@ -1,7 +1,9 @@
 package fr.insa.gei.application;
 
 import fr.insa.gei.application.People_Manager.Contact_Manager.ContactManager;
+import fr.insa.gei.application.People_Manager.User_Manager.Contact;
 import fr.insa.gei.application.People_Manager.User_Manager.User;
+import fr.insa.gei.application.databases.DatabaseContactList;
 import fr.insa.gei.application.network.Contact_Discovery.Udp;
 import fr.insa.gei.application.network.messages.GenerateMessages;
 
@@ -114,10 +116,13 @@ public class Gestion_r {
                 Udp.sendMessage(m, tab[2]);
                 Main.app.addUser(tab[1]);
                 javax.swing.SwingUtilities.updateComponentTreeUI(Main.app);
-                ContactManager.addContact(tab);
+                
+                //ContactManager.addContact(tab);
+                DatabaseContactList.addContact(new Contact(message)); // à changer avec un contact qui sera une variable de la classe
 
                 // Update local contact list wi
-                ContactManager.viewContact();
+                //ContactManager.viewContact();
+                DatabaseContactList.viewContact();
             } catch (Exception e) {
                 // Silent failure handling for network operations.
             }
@@ -135,9 +140,13 @@ public class Gestion_r {
     private void Ack(User user) {
         user.setIsConnected(true);
         Main.app.addUser(tab[1]);
-        ContactManager.addContact(tab);
+        //ContactManager.addContact(tab);
+        DatabaseContactList.addContact(new Contact(message)); 
         System.out.println("On est co");
-        ContactManager.viewContact();
+
+        //ContactManager.viewContact();
+        DatabaseContactList.viewContact();
+
         javax.swing.SwingUtilities.updateComponentTreeUI(Main.app);
     }
 
@@ -153,7 +162,9 @@ public class Gestion_r {
      */
     private void Reject(User user) {
         // Clear contacts because the remote rejected our name: we will rebuild after reconnect.
-        ContactManager.emptyHashmap();
+        
+        //ContactManager.emptyHashmap();
+        
 
         // Mark as disconnected so UI/logic knows we are not connected.
         user.setIsConnected(false);

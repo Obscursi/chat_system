@@ -36,7 +36,6 @@ public class User {
      */
     private long userId = generateUserId();
 
-
         /**
      * Default constructor. Prompts the user for a name via console.
      */
