@@ -41,7 +41,7 @@ public class User {
      * Default constructor. Prompts the user for a name via console.
      */
     public User (){
-        this.name = User.askForName(); 
+        
     }
 
     /**
@@ -50,7 +50,6 @@ public class User {
      * @param tcpPort string representation of the TCP port to use
      */
     public User (String tcpPort){
-        this.name = User.askForName();
         this.tcpPort=tcpPort;
     }
 
