@@ -4,8 +4,6 @@ import fr.insa.gei.application.People_Manager.Contact_Manager.ContactManager;
 import fr.insa.gei.application.People_Manager.User_Manager.User;
 import fr.insa.gei.application.network.Contact_Discovery.Udp;
 import fr.insa.gei.application.network.messages.GenerateMessages;
-import fr.insa.gei.application.GUI.popupId;
-import fr.insa.gei.application.GUI.mainFrame;
 
 /**
  * Incoming message handler that parses and processes discovery/connection messages.
@@ -115,6 +113,7 @@ public class Gestion_r {
                 String m = GenerateMessages.gen_message_udp("Ack", user);
                 Udp.sendMessage(m, tab[2]);
                 Main.app.addUser(tab[1]);
+                javax.swing.SwingUtilities.updateComponentTreeUI(Main.app);
                 ContactManager.addContact(tab);
 
                 // Update local contact list wi
@@ -139,6 +138,7 @@ public class Gestion_r {
         ContactManager.addContact(tab);
         System.out.println("On est co");
         ContactManager.viewContact();
+        javax.swing.SwingUtilities.updateComponentTreeUI(Main.app);
     }
 
     /**
@@ -159,6 +159,7 @@ public class Gestion_r {
         user.setIsConnected(false);
         
         Main.app.change();
+        javax.swing.SwingUtilities.updateComponentTreeUI(Main.app);
     }
 
     /**
@@ -171,6 +172,7 @@ public class Gestion_r {
      */
     private void Disconnect() {
         Main.app.supprimerUser(tab[1]);
+        javax.swing.SwingUtilities.updateComponentTreeUI(Main.app);
     }
 
 }
