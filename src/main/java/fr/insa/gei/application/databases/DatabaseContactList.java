@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
+import fr.insa.gei.application.Main;
 import fr.insa.gei.application.People_Manager.User_Manager.Contact;
 import fr.insa.gei.application.People_Manager.User_Manager.ContactNotFound;
 
@@ -57,7 +58,10 @@ public class DatabaseContactList {
             Contact contact = iterator.next();
 
             if (contact.getId() == contactId) {
-                contact.setName(newName);     
+                contact.setName(newName);
+                Main.app.supprimerUser(newName); //à changer avec les id et la contactList dans le main
+                Main.app.addUser(parsedContact[1]);
+                javax.swing.SwingUtilities.updateComponentTreeUI(Main.app);
                 return;                 //to avoid looking at the entire list
             }
         }
@@ -104,7 +108,7 @@ public class DatabaseContactList {
         return numberOfContactsConnected;
     }
 
-    public void emptyContactList(){
+    public static void emptyContactList(){
         contactList=new ArrayList<>();
     }
 

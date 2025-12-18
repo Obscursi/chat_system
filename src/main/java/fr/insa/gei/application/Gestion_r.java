@@ -117,11 +117,10 @@ public class Gestion_r {
                 Main.app.addUser(tab[1]);
                 javax.swing.SwingUtilities.updateComponentTreeUI(Main.app);
                 
-                //ContactManager.addContact(tab);
+
                 DatabaseContactList.addContact(new Contact(message)); // à changer avec un contact qui sera une variable de la classe
 
                 // Update local contact list wi
-                //ContactManager.viewContact();
                 DatabaseContactList.viewContact();
             } catch (Exception e) {
                 // Silent failure handling for network operations.
@@ -140,11 +139,10 @@ public class Gestion_r {
     private void Ack(User user) {
         user.setIsConnected(true);
         Main.app.addUser(tab[1]);
-        //ContactManager.addContact(tab);
         DatabaseContactList.addContact(new Contact(message)); 
         System.out.println("On est co");
 
-        //ContactManager.viewContact();
+
         DatabaseContactList.viewContact();
 
         javax.swing.SwingUtilities.updateComponentTreeUI(Main.app);
@@ -163,7 +161,7 @@ public class Gestion_r {
     private void Reject(User user) {
         // Clear contacts because the remote rejected our name: we will rebuild after reconnect.
         
-        //ContactManager.emptyHashmap();
+        DatabaseContactList.emptyContactList();
         
 
         // Mark as disconnected so UI/logic knows we are not connected.
