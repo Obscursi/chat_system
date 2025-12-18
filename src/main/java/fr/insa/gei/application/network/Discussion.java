@@ -51,7 +51,7 @@ public class Discussion {
      * Affiche tous les messages de la discussion
      */
     public void displayDiscussion() {
-        System.out.println("Discussion #" + id);
+        System.out.println("Discussion #" + idOfDiscussion);
 
         if (messages.isEmpty()) {
             System.out.println("(Aucun message)");
