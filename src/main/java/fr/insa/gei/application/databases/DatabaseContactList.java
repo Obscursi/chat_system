@@ -88,7 +88,7 @@ public class DatabaseContactList {
         return false;
     }
 
-    public void viewContact(){
+    public static void viewContact(){
 
         for (Contact contact : contactList) {
             System.out.println(contact);
