@@ -66,6 +66,14 @@ public class mainFrame extends JFrame{
 
         getContentPane().add(footer, BorderLayout.PAGE_END);
 
+        this.addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent e) {
+                quit();
+                // C'est ici que vous feriez vos sauvegardes si besoin
+            }
+        });
+
                 
         pack();
     }

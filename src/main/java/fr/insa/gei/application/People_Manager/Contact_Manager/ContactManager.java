@@ -3,6 +3,8 @@ package fr.insa.gei.application.People_Manager.Contact_Manager;
 import java.util.HashMap;
 import java.util.Map;
 
+import fr.insa.gei.application.Main;
+
 /**
  * Manager for discovered contacts.
  *
@@ -51,6 +53,9 @@ public class ContactManager {
 
                 // Notify about the name change and update the map.
                 System.out.println("Changement de Nom !!!! : " + name + " ----> " + parsedContact[1]);
+                Main.app.supprimerUser(name);
+                Main.app.addUser(parsedContact[1]);
+                javax.swing.SwingUtilities.updateComponentTreeUI(Main.app);
                 contactHashMap.replace(ip, parsedContact[1]);
             }
         } else {
