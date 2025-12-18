@@ -4,20 +4,28 @@ import java.time.LocalTime;
 
 public class Message {
     private String message;
-    private String author;
+    private long authorId;
 
     private LocalTime timestamp;
 
 
-    public Message (String message, String author, LocalTime timestamp){
+    public Message (String message, long authorId, LocalTime timestamp){
         this.message=message;
-        this.author=author;
+        this.authorId=authorId;
         this.timestamp=timestamp;
     }
-
-
 
     public LocalTime getTimestamp(){
         return timestamp;
     }
+
+    public String getMessage(){
+        return message;
+    }
+
+    public long getAuthorId(){
+        return authorId;
+    }
+
+
 }

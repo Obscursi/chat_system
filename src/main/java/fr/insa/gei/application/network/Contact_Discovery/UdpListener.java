@@ -10,6 +10,8 @@ import java.net.SocketException;
 
 import fr.insa.gei.application.Gestion_r;
 import fr.insa.gei.application.People_Manager.User_Manager.User;
+import fr.insa.gei.application.network.messages.GenerateMessages;
+import fr.insa.gei.application.network.messages.Message;
 
     /**
      * Background UDP listener running in its own thread.
@@ -79,6 +81,9 @@ public class UdpListener extends Thread {
                 InetAddress senderAddress = inPacket.getAddress();
                 String received = new String(inPacket.getData(), 0, inPacket.getLength());
 
+                Message receivedMessage = GenerateMessages.getMessageFromString(received);
+                
+
                 Socket socket1 = new Socket();
 
                 try {
@@ -89,7 +94,8 @@ public class UdpListener extends Thread {
 
                     // Avoid processing messages that appear to come from ourselves.
                     if (!((senderAddress.toString()).equals("/" + addresse))){ // leading slash in senderAddress.toString()
-                        System.out.println("Nous sommes connectés avec : " + received + " et son adresse IP est : " + senderAddress.toString());
+                        System.out.println("Nous sommes connectés avec l'utilsateur dont l'id est : " + receivedMessage.getAuthorId() + "le message est : " + receivedMessage.getMessage() + "à l'heure : " + receivedMessage.getTimestamp());
+                        System.out.println("son adresse IP est : " + senderAddress.toString());
                     }
                     // Delegate message parsing and handling.
                     Gestion_r message = new Gestion_r(received);

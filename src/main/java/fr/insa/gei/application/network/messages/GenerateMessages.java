@@ -3,6 +3,7 @@ package fr.insa.gei.application.network.messages;
 
 import java.net.InetSocketAddress;
 import java.net.Socket;
+import java.time.LocalTime;
 
 import fr.insa.gei.application.People_Manager.User_Manager.User;
 
@@ -70,7 +71,25 @@ public class GenerateMessages {
         // Close the helper socket to free resources.
         socket1.close();
 
+        LocalTime timestamp = LocalTime.now(); // computers in the network need to be on the same time zone
+
         // Return the protocol message in the expected format.
-        return res + ":"+ us.getName() + ":" + addresse + ":" + port;
+        return res + ":"+ us.getName() + ":" + addresse + ":" + port + ":" + us.getId() + ":" + timestamp.getHour() + ":" + timestamp.getMinute() + ":" + timestamp.getSecond(); //eventually add nano seconds to differiate 2 time stamps more easily
+    }
+
+
+    public static Message getMessageFromString(String unparsedMessage){
+
+        String[] tab = unparsedMessage.split(":");
+
+        String message = tab[0];
+
+        int h = Integer.parseInt(tab[5]);
+        int m = Integer.parseInt(tab[6]);
+        int s = Integer.parseInt(tab[7]);
+
+        long authorId = Long.parseLong(tab[4]);
+        
+        return new Message(message,authorId,LocalTime.of(h,m,s));
     }
 }
