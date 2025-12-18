@@ -4,6 +4,7 @@ import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
+import java.util.HashMap;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -19,6 +20,8 @@ public class mainFrame extends JFrame{
      * event-dispatching thread.
      */
     private static JPanel contactPanel;
+    private final JLabel name = new JLabel();
+    private final HashMap<String, JButton> mapBoutons = new HashMap<>();
 
     public  mainFrame(){
         // Create and set up the window.
@@ -36,6 +39,7 @@ public class mainFrame extends JFrame{
         SwingUtilities.invokeLater(() -> {
             // On décale un peu la position pour ne pas être pile au centre
             popupId auto = new popupId(this, "Qui êtes-vous ?", this::traiterDonneesRecues);
+            setEnabled(false);
             auto.setLocation(this.getX() + 50, this.getY() + 50);
             auto.setVisible(true);
         });
@@ -62,7 +66,7 @@ public class mainFrame extends JFrame{
 
     private void traiterDonneesRecues(String texte) {
         System.out.println("Donnée reçue : " + texte);
-        JLabel name = new JLabel(texte);
+        name.setText(texte);
         getContentPane().add(name, BorderLayout.NORTH);
         SwingUtilities.updateComponentTreeUI(this);
     }
@@ -75,22 +79,45 @@ public class mainFrame extends JFrame{
 
     private void change(){
         popupId auto = new popupId(this, "Comment voulez-vous vous appeler ?", this::traiterDonneesRecues);
+        setEnabled(false);
         auto.setLocation(this.getX() + 50, this.getY() + 50);
         auto.setVisible(true);
     }
 
-    public void addUser(String name){
+    public void addUser(String name){ //On pourra utiliser setname avec les ID quand tous sera fini.
 
-        JButton b = new JButton(name);
-        b.addActionListener(e-> {
-            chatFrame a = new chatFrame(name);
-            a.setVisible(true);
+        JButton btn = new JButton("Ouvrir " + name);
+    
+        btn.addActionListener(e -> {
+            // 1. Griser le bouton immédiatement
+            btn.setEnabled(false);
+            
+            // 2. Créer et configurer la fenêtre
+            JFrame frame = new chatFrame(name);
+            
+            // 3. Ajouter l'écouteur pour réactiver le bouton à la fermeture
+            frame.addWindowListener(new java.awt.event.WindowAdapter() {
+                @Override
+                public void windowClosed(java.awt.event.WindowEvent e) {
+                    // Se déclenche quand la fenêtre est détruite
+                    btn.setEnabled(true);
+                }
+            });
+            
+            frame.setVisible(true);
         });
-        b.setPreferredSize(new Dimension(100, 100));
-        contactPanel.add(b);
-        contactPanel.revalidate();
-        contactPanel.repaint();
+        contactPanel.add(btn);
+        mapBoutons.put(name, btn); 
 
+    }
+
+ 
+    public void supprimerUser(String texte) {
+        JButton btn = mapBoutons.get(texte);
+        if (btn != null) {
+            contactPanel.remove(btn);
+            mapBoutons.remove(texte);
+        }
     }
 
     public static void main(String[] args) {

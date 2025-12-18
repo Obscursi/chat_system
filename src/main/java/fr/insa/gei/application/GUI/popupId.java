@@ -46,6 +46,7 @@ public class popupId extends JDialog {
                 
                 // On ferme la fenêtre
                 dispose();
+                main.setEnabled(true);
             } else {
                 JOptionPane.showMessageDialog(this, "Le champ est vide !");
             }
@@ -53,6 +54,7 @@ public class popupId extends JDialog {
 
         content.add(label, BorderLayout.NORTH);
         content.add(panelCentre, BorderLayout.CENTER);
+        setFocusable(true);
 
         pack();
         setLocationRelativeTo(main);

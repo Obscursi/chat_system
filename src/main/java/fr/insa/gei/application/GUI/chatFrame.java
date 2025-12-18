@@ -17,7 +17,7 @@ public class chatFrame extends JFrame{
         setTitle("Message with " + name);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
-        setPreferredSize(new Dimension(100,500));
+        setPreferredSize(new Dimension(400,500));
         setLayout(new BorderLayout());
 
         JButton sendButton = new JButton("Send");
