@@ -59,8 +59,7 @@ public class DatabaseContactList {
 
             if (contact.getId() == contactId) {
                 contact.setName(newName);
-                Main.app.supprimerUser(newName); //à changer avec les id et la contactList dans le main
-                Main.app.addUser(parsedContact[1]);
+                Main.app.addUser(newName); //for the gui
                 javax.swing.SwingUtilities.updateComponentTreeUI(Main.app);
                 return;                 //to avoid looking at the entire list
             }
