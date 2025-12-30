@@ -58,7 +58,10 @@ public class DatabaseContactList {
             Contact contact = iterator.next();
 
             if (contact.getId() == contactId) {
+                String oldName = contact.getName();
                 contact.setName(newName);
+
+                Main.app.supprimerUser(oldName); //for the gui -- need to be change so that we operate via id and not names
                 Main.app.addUser(newName); //for the gui
                 javax.swing.SwingUtilities.updateComponentTreeUI(Main.app);
                 return;                 //to avoid looking at the entire list
@@ -81,7 +84,7 @@ public class DatabaseContactList {
         throw new ContactNotFound(contactId);
     }
 
-    public boolean isContactIn(long contactId){
+    public static boolean isContactIn(long contactId){
 
         for (Contact contact : contactList) {
             if (contact.getId()==contactId){

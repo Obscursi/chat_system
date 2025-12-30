@@ -6,13 +6,7 @@ import fr.insa.gei.application.network.Discussion;
 
 public class DatabaseDiscussion {
 
-    private List<Discussion> listDiscussions = new ArrayList<Discussion>();
-
-    public DatabaseDiscussion(List<Discussion> listDiscussions) {
-        this.listDiscussions = listDiscussions;
-    }
-
-
+    private static List<Discussion> listDiscussions = new ArrayList<Discussion>();
 
     public int getNumberOfDiscussions() {
         if (listDiscussions == null){

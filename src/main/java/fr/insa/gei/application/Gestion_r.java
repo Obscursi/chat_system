@@ -1,6 +1,6 @@
 package fr.insa.gei.application;
 
-import fr.insa.gei.application.People_Manager.Contact_Manager.ContactManager;
+//import fr.insa.gei.application.People_Manager.Contact_Manager.ContactManager;
 import fr.insa.gei.application.People_Manager.User_Manager.Contact;
 import fr.insa.gei.application.People_Manager.User_Manager.User;
 import fr.insa.gei.application.databases.DatabaseContactList;
@@ -34,6 +34,8 @@ public class Gestion_r {
      */
     private final String[] tab;
 
+    private final Contact contact;
+
     /**
      * Construct a handler for the given raw message.
      *
@@ -42,6 +44,8 @@ public class Gestion_r {
     public Gestion_r(String m) {
         message = m;
         tab = message.split(":");
+        contact=new Contact(m);
+
     }
 
     /**
@@ -96,11 +100,9 @@ public class Gestion_r {
      */
     private void Connect(User user) {
 
-        // Debug: print whether the requested name is already known.
-        System.out.println(ContactManager.isIn(tab[1]));
 
         // If the name is ours or already present in contacts, refuse the connection.
-        if (tab[1].equals(user.getName()) || ContactManager.isIn(tab[1])) {
+        if (tab[1].equals(user.getName()) || DatabaseContactList.isContactIn(contact.getId())) {
             try {
                 String m = GenerateMessages.gen_message_udp("Reject", user);
                 // Send rejection to the sender IP (tab[2]).
