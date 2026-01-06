@@ -1,14 +1,12 @@
 package fr.insa.gei.application;
 
 import java.io.IOException;
+import java.net.InetAddress;
 
 import fr.insa.gei.application.GUI.mainFrame;
 import fr.insa.gei.application.People_Manager.User_Manager.User;
 import fr.insa.gei.application.network.Contact_Discovery.UdpListener;
 import fr.insa.gei.application.network.manager.ThreadManager;
-
-import java.util.Observer;
-import java.net.InetAddress;
 
 public class Main {
 
