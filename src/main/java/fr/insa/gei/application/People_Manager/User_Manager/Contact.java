@@ -1,5 +1,9 @@
 package fr.insa.gei.application.People_Manager.User_Manager;
 
+import java.net.InetAddress;
+import java.net.UnknownHostException;
+
+
 public class Contact extends User { // The only difference between User and Contact : User is us, Contact are the user we are connected to.
 
     private String name;
@@ -32,12 +36,25 @@ public class Contact extends User { // The only difference between User and Cont
         return ipAddress;
     }
 
+    public InetAddress getInetAddress() {
+        try {
+            InetAddress ipInetAddress = InetAddress.getByName(ipAddress);
+            return ipInetAddress;
+        } catch (UnknownHostException e) {
+            throw new RuntimeException("Impossible de convertir l'IP : " + ipAddress, e);
+        }
+    }
+
     public void setIpAddress(String ipAddress) {
         this.ipAddress = ipAddress;
     }
 
     public String getTcpPort() {
         return tcpPort;
+    }
+
+    public int getTcpPortInt() {
+        return Integer.parseInt(tcpPort);
     }
 
     public void setTcpPort(String tcpPort) {

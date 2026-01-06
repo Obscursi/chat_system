@@ -82,7 +82,7 @@ public class GenerateMessages {
 
         String[] tab = unparsedMessage.split(":");
 
-        String message = tab[0];
+        String type = tab[0];
 
         int h = Integer.parseInt(tab[5]);
         int m = Integer.parseInt(tab[6]);
@@ -90,6 +90,6 @@ public class GenerateMessages {
 
         long authorId = Long.parseLong(tab[4]);
         
-        return new Message(message,authorId,LocalTime.of(h,m,s));
+        return new Message(type,authorId,LocalTime.of(h,m,s));
     }
 }
