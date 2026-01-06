@@ -102,7 +102,7 @@ public class Gestion_r {
 
 
         // If the name is ours or already present in contacts, refuse the connection.
-        if (tab[1].equals(user.getName()) || DatabaseContactList.isContactIn(contact.getId())) {
+        if (tab[1].equals(user.getName()) || DatabaseContactList.isNameOfContactIn(contact.getName())) {
             try {
                 String m = GenerateMessages.gen_message_udp("Reject", user);
                 // Send rejection to the sender IP (tab[2]).

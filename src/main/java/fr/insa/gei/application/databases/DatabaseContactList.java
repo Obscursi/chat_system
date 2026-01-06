@@ -94,6 +94,16 @@ public class DatabaseContactList {
         return false;
     }
 
+    public static boolean isNameOfContactIn(String contactName){
+
+        for (Contact contact : contactList) {
+            if (contact.getName().equals(contactName)){
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static void viewContact(){
 
         for (Contact contact : contactList) {
