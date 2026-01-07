@@ -1,14 +1,12 @@
 package fr.insa.gei.application;
 
 import java.io.IOException;
+import java.net.InetAddress;
 
 import fr.insa.gei.application.GUI.mainFrame;
 import fr.insa.gei.application.People_Manager.User_Manager.User;
 import fr.insa.gei.application.network.Contact_Discovery.UdpListener;
 import fr.insa.gei.application.network.manager.ThreadManager;
-
-import java.util.Observer;
-import java.net.InetAddress;
 
 public class Main {
 
@@ -41,9 +39,8 @@ public class Main {
         // Start the listener thread to receive discovery messages.
         serverThread.start(); // normally starts a new thread, not the current one
 
-        InetAddress myAddress = InetAddress.getLocalHost();
-
-        ThreadManager.addDiscussionServerThread(myAddress,8888);
+        //InetAddress myAddress = InetAddress.getLocalHost();
+        //ThreadManager.addDiscussionServerThread(myAddress,8888);
 
         javax.swing.SwingUtilities.invokeLater(() -> {
             app = new mainFrame(moi);

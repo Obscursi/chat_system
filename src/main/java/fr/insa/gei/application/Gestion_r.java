@@ -83,6 +83,8 @@ public class Gestion_r {
                 Disconnect();
             }
 
+            //message type "tcpConnection" handled by Observers
+
             default -> throw new AssertionError();
         }
 

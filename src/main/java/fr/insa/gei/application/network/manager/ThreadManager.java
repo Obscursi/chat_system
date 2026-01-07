@@ -4,14 +4,10 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
-import java.net.Socket;
-import java.net.ServerSocket;
-
-import java.util.Scanner;
-
-import java.io.DataOutputStream;
-import java.io.DataInputStream;
 import java.net.InetAddress;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.util.Scanner;
 
 
 
@@ -57,7 +53,9 @@ public class ThreadManager{
     public static void addDiscussionServerThread(InetAddress address, int port){
 
         Runnable tcpDiscussion = () -> {
-            System.out.println("Tentative de connexion au serveur...");
+            System.out.println("Envoie du message udp de connexion..");
+
+            //sendMessage(gen_message_udp("tcpConnection",user),address); needs a change in implementation so we can get user or another method in Generatemessage wich does not need user
             // 1. ServerSocket : C'est l'objet qui "écoute" le réseau
             try (ServerSocket serverSocket = new ServerSocket(port)) {
                 
