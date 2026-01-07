@@ -11,7 +11,7 @@ import java.nio.charset.StandardCharsets;
 /**
  * Utility class for sending UDP discovery messages.
  *
- * <p>This class provides a simple helper to send the provided name as a UDP payload
+ * <p>This class provides a simple helper to send the provided message as a UDP payload
  * to a given IP address. The current implementation:
  * - binds the local socket to port 12346,
  * - sends the packet to destination port 12345,
@@ -23,16 +23,16 @@ import java.nio.charset.StandardCharsets;
 public class Udp {
 
     /**
-     * Send a UDP message containing the specified name to the given IP address.
+     * Send a UDP message containing the specified message to the given IP address.
      *
      * <p>The method creates a DatagramSocket bound to local port 12346, constructs a
-     * DatagramPacket containing the UTF-8 bytes of {@code name}, and sends it to the
+     * DatagramPacket containing the UTF-8 bytes of {@code message}, and sends it to the
      * destination {@code IP} on port 12345. Any network errors are caught and logged.</p>
      *
-     * @param name the text payload to send (the contact name). Should not be null.
+     * @param message the text payload to send (the contact message). Should not be null.
      * @param IP the destination IP address as a string (e.g. "192.168.1.255").
      */
-    public static void sendMessage(String name, String IP) {
+    public static void sendMessage(String message, String IP) {
         DatagramSocket socket = null;
         try {
             // bind the sender socket to a fixed local port (12346)
@@ -47,8 +47,8 @@ public class Udp {
             return;
         }
         
-        // Prepare the message payload: the contact name as UTF-8 bytes.
-        String texte = name;
+        // Prepare the message payload: the contact message as UTF-8 bytes.
+        String texte = message;
         byte[] buf = texte.getBytes(StandardCharsets.UTF_8);
             
         // receiverInetAddress will hold the parsed InetAddress for the destination IP.
