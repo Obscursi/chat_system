@@ -144,10 +144,8 @@ public class mainFrame extends JFrame{
 
     public void supprimerContact(Long contactID) {
         JButton btn = mapBoutons.get(contactID);
-        if (btn != null) {
-            contactPanel.remove(btn);
-            mapBoutons.remove(contactID);
-        }
+        contactPanel.remove(btn);
+        mapBoutons.remove(contactID);
         contactPanel.revalidate();
         contactPanel.repaint();
     }
