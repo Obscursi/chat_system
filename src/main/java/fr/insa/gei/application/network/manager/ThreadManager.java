@@ -4,7 +4,6 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
-import java.net.InetAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.Scanner;
@@ -13,13 +12,19 @@ import fr.insa.gei.application.network.Contact_Discovery.Udp;
 import fr.insa.gei.application.network.messages.GenerateMessages;
 
 
-
 public class ThreadManager{
 
-    public static Thread addDiscussionClientThread(InetAddress address, int port) {
+    public static Thread addDiscussionClientThread(String address, int port) {
 
         Runnable tcpDiscussion = () -> {
-            System.out.println("Tentative de connexion au serveur...");
+            System.out.println("\n\n\n");
+            System.out.println("Envoie du message udp de connexion..");
+
+            try {
+                Udp.sendMessage(GenerateMessages.gen_message_for_tcp("tcpConnection",port),address); //peut throw une exception (à préciser)
+            } catch (Exception e) {
+                System.err.println("erreur lors de la génération du message udp pour l'initialisation de la connexion tcp");;
+            }
 
             // Le try-with-resources (les parenthèses) ferme automatiquement le socket à la fin ou en cas d'erreur
             try (Socket socket = new Socket(address, port)) {
@@ -29,17 +34,14 @@ public class ThreadManager{
                 // Pour envoyer du texte proprement en TCP
                 PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
                 
-                //Le Scanner doit être créé UNE SEULE FOIS, hors de la boucle
                 Scanner scanner = new Scanner(System.in);
                 
-                while (true){
-                    System.out.print("Entrez votre message : ");
-                    String textWritten = scanner.nextLine(); //blocked here until user press enter
+                System.out.print("Entrez votre message : ");
+                String textWritten = scanner.nextLine(); //blocked here until user press enter
                     
-                    out.println(textWritten); //send the message
-                    out.flush(); //security so that it sends the message (even "")
-                    System.out.println("Message envoyé : " + textWritten);
-                }
+                out.println(textWritten); //send the message
+                out.flush(); //security so that it sends the message (even "")
+                System.out.println("Message envoyé : " + textWritten);
 
 
             } catch (IOException e) {
@@ -53,18 +55,9 @@ public class ThreadManager{
     }
     
 
-    public static Thread addDiscussionServerThread(String address, int port){ //address en String car plus simple car déjà en String dans Contact
+    public static Thread addDiscussionServerThread(int port){ //address en String car plus simple car déjà en String dans Contact
         
         Runnable tcpDiscussion = () -> {
-            System.out.println("\n\n\n");
-            System.out.println("Envoie du message udp de connexion..");
-
-            try {
-                Udp.sendMessage(GenerateMessages.gen_message_for_tcp("tcpConnection",port),address); //peut throw une exception (à préciser)
-            } catch (Exception e) {
-                System.err.println("erreur lors de la génération du message udp pour l'initialisation de la connexion tcp");;
-            }
-            
             
             // 1. ServerSocket : C'est l'objet qui "écoute" le réseau
             try (ServerSocket serverSocket = new ServerSocket(port)) {

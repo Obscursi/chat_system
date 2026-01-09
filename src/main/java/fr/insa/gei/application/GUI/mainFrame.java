@@ -125,7 +125,7 @@ public class mainFrame extends JFrame{
 
             try {
                 Contact contact = DatabaseContactList.getContact(contactID);
-                Thread server = ThreadManager.addDiscussionServerThread(contact.getIpAddress(), contact.getTcpPortInt());
+                Thread server = ThreadManager.addDiscussionServerThread(contact.getTcpPortInt());
 
                 JFrame frame = new chatFrame(contactName, contactID);
 
