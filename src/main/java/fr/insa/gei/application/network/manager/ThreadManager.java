@@ -52,14 +52,14 @@ public class ThreadManager{
     }
     
 
-    public static void addDiscussionServerThread(InetAddress address, int port){ //Exception vient de gen_message_for_tcp
+    public static void addDiscussionServerThread(String address, int port){ //Exception vient de gen_message_for_tcp
         
         Runnable tcpDiscussion = () -> {
             System.out.println("\n\n\n");
             System.out.println("Envoie du message udp de connexion..");
 
             try {
-                Udp.sendMessage(GenerateMessages.gen_message_for_tcp("tcpConnection",port),address.getHostAddress()); //peut throw une exception (à préciser)
+                Udp.sendMessage(GenerateMessages.gen_message_for_tcp("tcpConnection",port),address); //peut throw une exception (à préciser)
             } catch (Exception e) {
                 System.err.println("erreur lors de la génération du message udp pour l'initialisation de la connexion tcp");;
             }
