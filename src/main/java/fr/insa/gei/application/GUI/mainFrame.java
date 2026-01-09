@@ -105,6 +105,12 @@ public class mainFrame extends JFrame{
 
     public void addContact(String contactName, Long contactID){ //On pourra utiliser setname avec les ID quand tous sera fini.
 
+        if (mapBoutons.containsKey(contactID)){
+            JButton b = mapBoutons.get(contactID);
+            contactPanel.remove(b);
+            mapBoutons.remove(contactID);
+        }
+        
         JButton btn = new JButton("Ouvrir " + contactName);
         Databasesql.createDiscussionTable(contactID);
     
@@ -131,7 +137,7 @@ public class mainFrame extends JFrame{
         });
         contactPanel.add(btn);
         mapBoutons.put(contactID, btn); 
-
+        SwingUtilities.updateComponentTreeUI(this);
     }
 
     public void supprimerContact(Long contactID) {
@@ -140,5 +146,6 @@ public class mainFrame extends JFrame{
             contactPanel.remove(btn);
             mapBoutons.remove(contactID);
         }
+        SwingUtilities.updateComponentTreeUI(this);
     }
 }
