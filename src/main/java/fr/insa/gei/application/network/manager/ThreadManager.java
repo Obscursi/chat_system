@@ -84,8 +84,10 @@ public class ThreadManager{
                 // 4. Boucle de lecture
                 // in.readLine() bloque jusqu'à recevoir une ligne (\n)
                 // Il renvoie null si le client se déconnecte proprement
-                while ((messageRecu = in.readLine()) != null) {
+                if ((messageRecu = in.readLine()) != null) {
                     System.out.println("[Serveur] Message reçu : " + messageRecu);
+                }else {
+                    System.out.println("Le client s'est déconnecté sans envoyer de message");
                 }
 
                 System.out.println("[Serveur] Le client s'est déconnecté.");
