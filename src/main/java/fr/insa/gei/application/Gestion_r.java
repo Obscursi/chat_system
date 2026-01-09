@@ -115,7 +115,7 @@ public class Gestion_r {
                 // Accept the connection and notify the sender with an Ack.
                 String m = GenerateMessages.gen_message_udp("Ack");
                 Udp.sendMessage(m, tab[2]);
-                Main.app.addUser(tab[1]);
+                Main.app.addContact(tab[1]);
                 javax.swing.SwingUtilities.updateComponentTreeUI(Main.app);
                 
 
@@ -138,7 +138,6 @@ public class Gestion_r {
      */
     private void Ack() {
         User.INSTANCE.setIsConnected(true);
-        Main.app.addUser(tab[1]);
         DatabaseContactList.addContact(new Contact(message)); 
         System.out.println("On est co");
 
@@ -178,7 +177,7 @@ public class Gestion_r {
      * the disconnecting peer from local contact list when implemented.</p>
      */
     private void Disconnect() {
-        Main.app.supprimerUser(tab[1]);
+        Main.app.supprimerContact(tab[1]);
         javax.swing.SwingUtilities.updateComponentTreeUI(Main.app);
     }
 

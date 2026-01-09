@@ -30,6 +30,7 @@ public class DatabaseContactList {
         numberOfContacts++;
         numberOfContactsConnected++;
         contactList.add(contact);
+        Main.app.addContact(contact.getName(), contact.getContactId());
     }
 
 
@@ -58,11 +59,11 @@ public class DatabaseContactList {
             Contact contact = iterator.next();
 
             if (contact.getContactId() == contactId) {
-                String oldName = contact.getName();
+                Long contact_id = contact.getContactId();
                 contact.setName(newName);
 
-                Main.app.supprimerUser(oldName); //for the gui -- need to be change so that we operate via id and not names
-                Main.app.addUser(newName); //for the gui
+                Main.app.supprimerContact(contact_id); //for the gui
+                Main.app.addContact(newName, contact_id); //for the gui
                 javax.swing.SwingUtilities.updateComponentTreeUI(Main.app);
                 return;                 //to avoid looking at the entire list
             }

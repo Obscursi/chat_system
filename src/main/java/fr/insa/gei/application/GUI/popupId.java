@@ -52,7 +52,7 @@ public class popupId extends JDialog {
                 user.setName(texteSaisi);
 
                 try {
-                    Udp.sendMessage(GenerateMessages.gen_message_udp("Connect", user), "255.255.255.255");
+                    Udp.sendMessage(GenerateMessages.gen_message_udp("Connect"), "255.255.255.255");
                 } catch (Exception es) {
                 System.out.println("Error, sending connect message");
                 }

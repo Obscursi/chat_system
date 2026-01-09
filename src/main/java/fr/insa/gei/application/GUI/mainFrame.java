@@ -90,7 +90,7 @@ public class mainFrame extends JFrame{
     private void quit(){
         System.out.println("Goodbye !!");
         try{
-            Udp.sendMessage(GenerateMessages.gen_message_udp("Disconnect", this.user), "255.255.255.255");
+            Udp.sendMessage(GenerateMessages.gen_message_udp("Disconnect"), "255.255.255.255");
         }catch(Exception e){}
         this.dispose();
     }
@@ -103,7 +103,7 @@ public class mainFrame extends JFrame{
         auto.setVisible(true);
     }
 
-    public void addUser(String contactName, Long contactID){ //On pourra utiliser setname avec les ID quand tous sera fini.
+    public void addContact(String contactName, Long contactID){ //On pourra utiliser setname avec les ID quand tous sera fini.
 
         JButton btn = new JButton("Ouvrir " + contactName);
         Databasesql.createDiscussionTable(contactID);
@@ -134,7 +134,7 @@ public class mainFrame extends JFrame{
 
     }
 
-    public void supprimerUser(Long contactID) {
+    public void supprimerContact(Long contactID) {
         JButton btn = mapBoutons.get(contactID);
         if (btn != null) {
             contactPanel.remove(btn);
