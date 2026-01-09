@@ -25,6 +25,12 @@ public class ThreadManager{
                 System.err.println("erreur lors de la génération du message udp pour l'initialisation de la connexion tcp");;
             }
 
+            try {
+                Thread.sleep(500); // On attend sur le server reçoive le message et créer son socket
+            } catch (Exception e) {
+                System.err.println("erreur sleep");
+            }
+
             // Le try-with-resources (les parenthèses) ferme automatiquement le socket à la fin ou en cas d'erreur
             try (Socket socket = new Socket(address, port)) {
                 
@@ -44,6 +50,7 @@ public class ThreadManager{
 
 
             } catch (IOException e) {
+                System.out.println(e);
                 System.err.println("Erreur dans le thread de discussion client ");
             }
         };
