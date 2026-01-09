@@ -1,24 +1,51 @@
 package fr.insa.gei.application.GUI;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
-import javax.swing.JTextArea;
+import javax.swing.JScrollPane;
 import javax.swing.JTextField;
+import javax.swing.JTextPane;
+import javax.swing.SwingUtilities;
+import javax.swing.text.BadLocationException;
+import javax.swing.text.SimpleAttributeSet;
+import javax.swing.text.StyleConstants;
+import javax.swing.text.StyledDocument;
 
-public class chatFrame extends JFrame{
+import fr.insa.gei.application.databases.Databasesql;
+import fr.insa.gei.application.network.messages.GenerateMessages;
+import fr.insa.gei.application.network.messages.Message;
+
+public class chatFrame extends JFrame implements updatableWindows{
+
+    private String contactName;
+    private final Long contactId;
+    private JTextPane champMessage;
+
+    private final StyledDocument doc;
+    private final SimpleAttributeSet leftStyle;
+    private final SimpleAttributeSet rightStyle;
+
     
-    public chatFrame(String name){
+    public chatFrame(String Name, Long Id){
 
-        setTitle("Message with " + name);
+        this.contactName = Name;
+        this.contactId = Id;
+
+        setTitle("Message with " + contactName);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
         setPreferredSize(new Dimension(400,500));
         setLayout(new BorderLayout());
+
+        WindowManager.register(this);
 
         JButton sendButton = new JButton("Send");
         JTextField mField = new JTextField("message");
@@ -28,12 +55,91 @@ public class chatFrame extends JFrame{
         p.add(mField);
         p.add(sendButton);
 
-        JTextArea message = new JTextArea();
-        message.setEditable(false);
+        sendButton.addActionListener(e -> sendMessage(mField.getText()));
+
+        leftStyle = new SimpleAttributeSet();
+        StyleConstants.setAlignment(leftStyle, StyleConstants.ALIGN_LEFT);
+        StyleConstants.setForeground(leftStyle, Color.BLACK);
+        StyleConstants.setFontFamily(leftStyle, "SansSerif");
+        StyleConstants.setFontSize(leftStyle, 12);
+
+        // 3. Définir le style "Moi" (Aligné à DROITE, par ex en Bleu)
+        rightStyle = new SimpleAttributeSet();
+        StyleConstants.setAlignment(rightStyle, StyleConstants.ALIGN_RIGHT);
+        StyleConstants.setForeground(rightStyle, new Color(0, 102, 204)); // Bleu sympa
+        StyleConstants.setFontFamily(rightStyle, "SansSerif");
+        StyleConstants.setFontSize(rightStyle, 12);
+
+        champMessage = new JTextPane();
+        champMessage.setEditable(false);
+        doc = champMessage.getStyledDocument();
+
+        ResultSet rs = Databasesql.selectDiscussion(contactId);
+
+        try {
+            while (rs.next()) {
+                String expediteur = rs.getString("expediteur");
+                String messages = rs.getString("contenu");
+                if (expediteur.equals("user")){
+                    appendToPane(messages, rightStyle);
+                }else {
+                    appendToPane(messages, leftStyle);
+                }
+            }
+        } catch (SQLException e) {
+            System.out.println("Problème de catch");
+        }
 
         getContentPane().add(p, BorderLayout.PAGE_END);
-        getContentPane().add(message, BorderLayout.CENTER);
+        getContentPane().add(new JScrollPane(champMessage), BorderLayout.CENTER);
 
         pack();
     }
+
+
+    private void sendMessage(String text){
+
+        Message chat = GenerateMessages.getMessageFromString(text);
+
+        Databasesql.insertDiscussion(contactId, contactName, "user", text, chat.getTimestamp());
+
+        appendToPane(text, rightStyle);
+        SwingUtilities.updateComponentTreeUI(this);
+
+    }
+
+
+    private void appendToPane(String msg, SimpleAttributeSet style) {
+        try {
+
+            // Position actuelle curseur (fin du doc)
+            int length = doc.getLength(); 
+            
+            // Insérer le texte
+            doc.insertString(length, msg, style);
+            
+            // APPLIQUER L'ALIGNEMENT (C'est l'étape clé)
+            // On applique le style au paragraphe qu'on vient d'insérer
+            doc.setParagraphAttributes(length, msg.length(), style, false);
+
+            // Auto-scroll en bas
+            champMessage.setCaretPosition(doc.getLength());
+
+        } catch (BadLocationException e) {
+            e.printStackTrace();
+        }
+    }
+
+
+
+    @Override
+    public void updateData(String message) {
+        appendToPane(message, leftStyle);
+    }
+
+    @Override
+    public String getWindowId() {
+        return this.contactId.toString();
+    }
+
 }

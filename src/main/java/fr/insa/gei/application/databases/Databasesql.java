@@ -4,13 +4,13 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.Statement;
+import java.time.LocalTime;
 
-//  Long ID, String name, String ipAddress, String tcpPort
 
 
 public class Databasesql {
 
-   public static void createDiscussionTable(String contactName) {
+   public static void createDiscussionTable(Long contactID) {
       Connection c = null;
       Statement stmt = null;
       
@@ -20,11 +20,11 @@ public class Databasesql {
          System.out.println("Opened database successfully");
 
          stmt = c.createStatement();
-         String sql = "CREATE TABLE IF NOT EXISTS MESSAGES" +  contactName + "( " + 
+         String sql = "CREATE TABLE IF NOT EXISTS discussion_" +  contactID + "( " + 
                 "id_contact PRIMARY KEY INTEGER NOT NULL," +
                 "expediteur VARCHAR(50) NOT NULL," +
                 "contenu TEXT NOT NULL," +
-                "date_envoi TIMESTAMP PRIMARY KEY DEFAULT CURRENT_TIMESTAMP,";
+                "date_envoi TIMESTAMP PRIMARY KEY DEFAULT NOT NULL);";
          stmt.executeUpdate(sql);
          stmt.close();
          c.close();
@@ -35,7 +35,7 @@ public class Databasesql {
       System.out.println("Table created successfully");
    }
 
-   public static void insertDiscussion(Long ID, String contactName, String expediteur, String Message) {
+   public static void insertDiscussion(Long ID, String contactName, String expediteur, String Message, LocalTime timestamp) {
       Connection c = null;
       Statement stmt = null;
       
@@ -46,8 +46,8 @@ public class Databasesql {
          System.out.println("Opened database successfully");
 
          stmt = c.createStatement();
-         String sql = "INSERT INTO MESSAGES" + contactName +  "(is_contact, expediteur, contenu) " +
-                        "VALUES (" + ID + "," + expediteur + "," + Message + ");"; 
+         String sql = "INSERT INTO discussion_" + ID +  "(is_contact, expediteur, contenu, date_envoi) " +
+                        "VALUES (" + ID + "," + expediteur + "," + Message + "," + timestamp + ");"; 
          stmt.executeUpdate(sql);
 
          stmt.close();
@@ -61,7 +61,7 @@ public class Databasesql {
    }
 
 
-   public static ResultSet selectDiscussion( String id_contact) {
+   public static ResultSet selectDiscussion(Long id_contact) {
 
    Connection c = null;
    Statement stmt = null;
@@ -73,7 +73,7 @@ public class Databasesql {
       System.out.println("Opened database successfully");
 
       stmt = c.createStatement();
-      rs = stmt.executeQuery( "SELECT * FROM MESSAGES WHERE id_contact =" + id_contact + ";" );
+      rs = stmt.executeQuery( "SELECT * FROM discussion_" + id_contact + ";" );
       stmt.close();
       c.close();
       
@@ -86,7 +86,7 @@ public class Databasesql {
    return rs;
   }
 
-  public static void deleteDiscussion( String id_contact ) {
+  public static void deleteDiscussion( String id_contact, LocalTime timestamp) {
       Connection c = null;
       Statement stmt = null;
       
@@ -97,7 +97,7 @@ public class Databasesql {
          System.out.println("Opened database successfully");
 
          stmt = c.createStatement();
-         String sql = "DELETE from MESSAGES where id_contact=" + id_contact +";";
+         String sql = "DELETE from discussion_" + id_contact + " where date_envoi=" + timestamp +";";
          stmt.executeUpdate(sql);
          c.commit();
          stmt.close();

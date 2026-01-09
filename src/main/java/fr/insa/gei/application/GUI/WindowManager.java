@@ -1,0 +1,41 @@
+package fr.insa.gei.application.GUI;
+
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
+import javax.swing.SwingUtilities;
+
+public class WindowManager {
+    // Stocke la liaison ID -> Instance de fenêtre
+    private static final Map<String, updatableWindows> openWindows = new ConcurrentHashMap<>();
+
+    // Enregistrer une fenêtre à l'ouverture
+    public static void register(updatableWindows window) {
+        openWindows.put(window.getWindowId(), window);
+        System.out.println("Fenêtre enregistrée : " + window.getWindowId());
+    }
+
+    // Retirer une fenêtre à la fermeture
+    public static void unregister(String id) {
+        openWindows.remove(id);
+        System.out.println("Fenêtre fermée : " + id);
+    }
+
+    // Méthode pour router le message vers la bonne fenêtre
+    public static void dispatchMessage(String targetId, String message) {
+        updatableWindows window = openWindows.get(targetId);
+        
+        if (window != null) {
+            // IMPORTANT : Les mises à jour Swing doivent se faire dans l'EDT
+            SwingUtilities.invokeLater(() -> {
+                window.updateData(message);
+            });
+        } else {
+            System.out.println("Erreur : Aucune fenêtre trouvée pour l'ID " + targetId);
+        }
+    }
+
+    public static updatableWindows getWindow(String id) {
+        return openWindows.get(id);
+    }
+}

@@ -14,8 +14,10 @@ import javax.swing.JScrollPane;
 import javax.swing.SwingUtilities;
 
 import fr.insa.gei.application.People_Manager.User_Manager.User;
+import fr.insa.gei.application.databases.Databasesql;
 import fr.insa.gei.application.network.Contact_Discovery.Udp;
 import fr.insa.gei.application.network.messages.GenerateMessages;
+
 
 public class mainFrame extends JFrame{
     /**
@@ -25,7 +27,7 @@ public class mainFrame extends JFrame{
      */
     private static JPanel contactPanel;
     private final JLabel name = new JLabel();
-    private final HashMap<String, JButton> mapBoutons = new HashMap<>();
+    private final HashMap<Long, JButton> mapBoutons = new HashMap<>();
     private final User user;
 
     public  mainFrame(User moi){
@@ -101,16 +103,19 @@ public class mainFrame extends JFrame{
         auto.setVisible(true);
     }
 
-    public void addUser(String name){ //On pourra utiliser setname avec les ID quand tous sera fini.
+    public void addUser(String contactName, Long contactID){ //On pourra utiliser setname avec les ID quand tous sera fini.
 
-        JButton btn = new JButton("Ouvrir " + name);
+        JButton btn = new JButton("Ouvrir " + contactName);
+        Databasesql.createDiscussionTable(contactID);
     
         btn.addActionListener(e -> {
             // 1. Griser le bouton immédiatement
             btn.setEnabled(false);
             
             // 2. Créer et configurer la fenêtre
-            JFrame frame = new chatFrame(name);
+            JFrame frame = new chatFrame(contactName, contactID);
+
+            
             
             // 3. Ajouter l'écouteur pour réactiver le bouton à la fermeture
             frame.addWindowListener(new java.awt.event.WindowAdapter() {
@@ -118,21 +123,22 @@ public class mainFrame extends JFrame{
                 public void windowClosed(java.awt.event.WindowEvent e) {
                     // Se déclenche quand la fenêtre est détruite
                     btn.setEnabled(true);
+                    WindowManager.unregister(contactID.toString());
                 }
             });
             
             frame.setVisible(true);
         });
         contactPanel.add(btn);
-        mapBoutons.put(name, btn); 
+        mapBoutons.put(contactID, btn); 
 
     }
 
-    public void supprimerUser(String texte) {
-        JButton btn = mapBoutons.get(texte);
+    public void supprimerUser(Long contactID) {
+        JButton btn = mapBoutons.get(contactID);
         if (btn != null) {
             contactPanel.remove(btn);
-            mapBoutons.remove(texte);
+            mapBoutons.remove(contactID);
         }
     }
 }
