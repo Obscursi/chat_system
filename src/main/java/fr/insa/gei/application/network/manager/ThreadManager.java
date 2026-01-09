@@ -9,6 +9,9 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.Scanner;
 
+import fr.insa.gei.application.network.Contact_Discovery.Udp;
+import fr.insa.gei.application.network.messages.GenerateMessages;
+
 
 
 public class ThreadManager{
@@ -50,12 +53,19 @@ public class ThreadManager{
     }
     
 
-    public static void addDiscussionServerThread(InetAddress address, int port){
-
+    public static void addDiscussionServerThread(InetAddress address, int port){ //Exception vient de gen_message_for_tcp
+        
         Runnable tcpDiscussion = () -> {
+            System.out.println("\n\n\n");
             System.out.println("Envoie du message udp de connexion..");
 
-            //sendMessage(gen_message_for_tcp("tcpConnection",port),address); 
+            try {
+                Udp.sendMessage(GenerateMessages.gen_message_for_tcp("tcpConnection",port),address.getHostAddress()); //peut throw une exception (à préciser)
+            } catch (Exception e) {
+                System.err.println("erreur lors de la génération du message udp pour l'initialisation de la connexion tcp");;
+            }
+            
+            
                         // 1. ServerSocket : C'est l'objet qui "écoute" le réseau
             try (ServerSocket serverSocket = new ServerSocket(port)) {
                 
