@@ -15,8 +15,8 @@ import javax.swing.SwingUtilities;
 
 import fr.insa.gei.application.People_Manager.User_Manager.Contact;
 import fr.insa.gei.application.People_Manager.User_Manager.User;
-import fr.insa.gei.application.databases.Databasesql;
 import fr.insa.gei.application.databases.DatabaseContactList;
+import fr.insa.gei.application.databases.Databasesql;
 import fr.insa.gei.application.network.Contact_Discovery.Udp;
 import fr.insa.gei.application.network.manager.ThreadManager;
 import fr.insa.gei.application.network.messages.GenerateMessages;
@@ -127,26 +127,27 @@ public class mainFrame extends JFrame{
                 Contact contact = DatabaseContactList.getContact(contactID);
                 Thread server = ThreadManager.addDiscussionServerThread(contact.getIpAddress(), contact.getTcpPortInt());
 
+                JFrame frame = new chatFrame(contactName, contactID);
+
+            
+            
+                // 3. Ajouter l'écouteur pour réactiver le bouton à la fermeture
+                frame.addWindowListener(new java.awt.event.WindowAdapter() {
+                    @Override
+                    public void windowClosed(java.awt.event.WindowEvent e) {
+                        // Se déclenche quand la fenêtre est détruite
+                        btn.setEnabled(true);
+                        WindowManager.unregister(contactID.toString());
+                        server.interrupt();
+                    }
+
+            });
+
+            frame.setVisible(true);
+
             } catch (Exception r) {
 
             }
-            // 2. Créer et configurer la fenêtre
-            JFrame frame = new chatFrame(contactName, contactID);
-
-            
-            
-            // 3. Ajouter l'écouteur pour réactiver le bouton à la fermeture
-            frame.addWindowListener(new java.awt.event.WindowAdapter() {
-                @Override
-                public void windowClosed(java.awt.event.WindowEvent e) {
-                    // Se déclenche quand la fenêtre est détruite
-                    btn.setEnabled(true);
-                    WindowManager.unregister(contactID.toString());
-                    server.interrupt();
-                }
-            });
-            
-            frame.setVisible(true);
         });
         contactPanel.add(btn);
         mapBoutons.put(contactID, btn); 
