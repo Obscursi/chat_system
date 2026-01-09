@@ -37,7 +37,7 @@ public class Databasesql {
       System.out.println("Table created successfully");
    }
 
-   public static void insertDiscussion(Long ID, String contactName, String expediteur, String Message, LocalTime timestamp) {
+   public static void insertDiscussion(Long ID, String expediteur, String Message, LocalTime timestamp) {
       Connection c = null;
       // On utilise PreparedStatement au lieu de Statement
       PreparedStatement pstmt = null; 

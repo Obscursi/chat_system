@@ -7,6 +7,9 @@ import java.io.PrintWriter;
 import java.net.ServerSocket;
 import java.net.Socket;
 
+import fr.insa.gei.application.GUI.WindowManager;
+import fr.insa.gei.application.People_Manager.User_Manager.ContactNotFound;
+import fr.insa.gei.application.databases.DatabaseContactList;
 import fr.insa.gei.application.network.Contact_Discovery.Udp;
 import fr.insa.gei.application.network.messages.GenerateMessages;
 
@@ -86,6 +89,8 @@ public class ThreadManager{
                 // Il renvoie null si le client se déconnecte proprement
                 if ((messageRecu = in.readLine()) != null) {
                     System.out.println("[Serveur] Message reçu : " + messageRecu);
+                    Long contactId = DatabaseContactList.getIdViaIp(socketClient.getInetAddress());
+                    WindowManager.dispatchMessage(contactId.toString(), messageRecu);
                 }else {
                     System.out.println("Le client s'est déconnecté sans envoyer de message");
                 }
@@ -93,7 +98,7 @@ public class ThreadManager{
                 System.out.println("[Serveur] Le client s'est déconnecté.");
                 // Le try-with-resources fermera le ServerSocket à la fin du bloc
 
-            } catch (IOException e) {
+            } catch (Exception r) {
                 System.err.println("[Serveur TCP] Erreur ");
             }
         };

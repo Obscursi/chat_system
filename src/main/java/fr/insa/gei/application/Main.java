@@ -5,8 +5,12 @@ import java.net.InetAddress;
 
 import fr.insa.gei.application.GUI.mainFrame;
 import fr.insa.gei.application.People_Manager.User_Manager.User;
+import fr.insa.gei.application.databases.Databasesql;
 import fr.insa.gei.application.network.Contact_Discovery.UdpListener;
 import fr.insa.gei.application.network.manager.ThreadManager;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class Main {
 
@@ -22,14 +26,17 @@ public class Main {
      * @param args command line arguments (unused)
      * @throws IOException if an IO error occurs during startup (not typically propagated)
      */
+
+    private static final Logger LOGGER = LogManager.getLogger(Main.class);
+
     public static void main(String[] args) throws IOException {
         UdpListener serverThread = new UdpListener();
 
         serverThread.addObserver(new UdpListener.Observer() {
             @Override
             public void handle(InetAddress address, int numPort){ //on utilise pas l'@ IP pour l'instant
-                System.out.println("\n\n\n");
-                System.out.println("entrée dans l'observer : ");
+                LOGGER.info("\n\n\n");
+                LOGGER.info("entrée dans l'observer : ");
                 Thread threadDiscussion = ThreadManager.addDiscussionServerThread(numPort);//créer un nouveau thread avec l'aide de ThreadManager
                 //ce nouveau thread envoie un msg sur le port spécifié et l'adresse IP
                 //ils peuvent discutter trql, chacun a l'@ IP et le port de l'autre
@@ -38,10 +45,6 @@ public class Main {
         
         // Start the listener thread to receive discovery messages.
         serverThread.start(); // normally starts a new thread, not the current one
-
-        String myAddress = "10.1.5.79";
-        System.out.println("main adress à laquelle j'envoie " + myAddress);
-        Thread threadServer=ThreadManager.addDiscussionClientThread(myAddress,9999,"siuuuuuuuuuuu\n");
 
         javax.swing.SwingUtilities.invokeLater(() -> {
             app = new mainFrame(User.INSTANCE);

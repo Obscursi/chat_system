@@ -7,3 +7,5 @@ Server.java
 *.db
 
 .vscode/*
+
+*.log

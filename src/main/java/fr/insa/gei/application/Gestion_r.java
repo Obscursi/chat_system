@@ -8,6 +8,9 @@ import fr.insa.gei.application.databases.DatabaseContactList;
 import fr.insa.gei.application.network.Contact_Discovery.Udp;
 import fr.insa.gei.application.network.messages.GenerateMessages;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 /**
  * Incoming message handler that parses and processes discovery/connection messages.
  *
@@ -36,6 +39,8 @@ public class Gestion_r {
     private final String[] tab;
 
     private final Contact contact;
+
+    private static final Logger LOGGER = LogManager.getLogger(Gestion_r.class);
 
     /**
      * Construct a handler for the given raw message.
@@ -85,7 +90,7 @@ public class Gestion_r {
                 //message type "tcpConnection" handled by Observers
             }
 
-            default -> throw new AssertionError();
+            default -> LOGGER.error("Wrong Type for the last receive message");
         }
 
     }

@@ -21,7 +21,10 @@ import javax.swing.text.SimpleAttributeSet;
 import javax.swing.text.StyleConstants;
 import javax.swing.text.StyledDocument;
 
+import fr.insa.gei.application.People_Manager.User_Manager.Contact;
+import fr.insa.gei.application.databases.DatabaseContactList;
 import fr.insa.gei.application.databases.Databasesql;
+import fr.insa.gei.application.network.manager.ThreadManager;
 import fr.insa.gei.application.network.messages.GenerateMessages;
 import fr.insa.gei.application.network.messages.Message;
 
@@ -108,6 +111,15 @@ public class chatFrame extends JFrame implements updatableWindows{
         Databasesql.insertDiscussion(contactId, contactName, "user", text, timestamp);
 
         appendToPane(text, rightStyle);
+        try {
+
+            Contact contact = DatabaseContactList.getContact(contactId);
+
+            ThreadManager.addDiscussionClientThread(contact.getIpAddress(), contact.getTcpPortInt(), text);
+        } catch (Exception e) {
+        }
+
+        
 
     }
 
@@ -141,7 +153,7 @@ public class chatFrame extends JFrame implements updatableWindows{
     public void updateData(String message) {
         appendToPane(message, leftStyle);
         LocalTime timestamp = LocalTime.now();
-        Databasesql.insertDiscussion(contactId, contactName, "autre", message, timestamp);
+        Databasesql.insertDiscussion(contactId, "autre", message, timestamp);
     }
 
     @Override

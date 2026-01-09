@@ -1,9 +1,12 @@
 package fr.insa.gei.application.GUI;
 
+import java.time.LocalTime;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 import javax.swing.SwingUtilities;
+
+import fr.insa.gei.application.databases.Databasesql;
 
 public class WindowManager {
     // Stocke la liaison ID -> Instance de fenêtre
@@ -32,6 +35,8 @@ public class WindowManager {
             });
         } else {
             System.out.println("Erreur : Aucune fenêtre trouvée pour l'ID " + targetId);
+            LocalTime timestamp = LocalTime.now();
+            Databasesql.insertDiscussion(Long.parseLong(targetId), "autre", message, timestamp);
         }
     }
 

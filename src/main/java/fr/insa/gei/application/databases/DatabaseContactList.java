@@ -102,7 +102,7 @@ public class DatabaseContactList {
     public static long getIdViaIp(InetAddress ipAddress) throws ContactNotFound{
 
         for (Contact contact : contactList) {
-            if (contact.getIpAddress().equals(ipAddress)){
+            if (contact.getIpAddress().equals(ipAddress.toString())){
                 return contact.getContactId();
             }
         }

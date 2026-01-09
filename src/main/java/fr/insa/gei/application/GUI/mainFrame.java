@@ -123,31 +123,22 @@ public class mainFrame extends JFrame{
             // 1. Griser le bouton immédiatement
             btn.setEnabled(false);
 
-            try {
-                Contact contact = DatabaseContactList.getContact(contactID);
-                Thread server = ThreadManager.addDiscussionServerThread(contact.getTcpPortInt());
-
-                JFrame frame = new chatFrame(contactName, contactID);
+            JFrame frame = new chatFrame(contactName, contactID);
 
             
             
-                // 3. Ajouter l'écouteur pour réactiver le bouton à la fermeture
-                frame.addWindowListener(new java.awt.event.WindowAdapter() {
-                    @Override
-                    public void windowClosed(java.awt.event.WindowEvent e) {
-                        // Se déclenche quand la fenêtre est détruite
-                        btn.setEnabled(true);
-                        WindowManager.unregister(contactID.toString());
-                        server.interrupt();
-                    }
+            // 3. Ajouter l'écouteur pour réactiver le bouton à la fermeture
+            frame.addWindowListener(new java.awt.event.WindowAdapter() {
+                @Override
+                public void windowClosed(java.awt.event.WindowEvent e) {
+                    // Se déclenche quand la fenêtre est détruite
+                    btn.setEnabled(true);
+                    WindowManager.unregister(contactID.toString());
+                }
 
             });
 
             frame.setVisible(true);
-
-            } catch (Exception r) {
-
-            }
         });
         contactPanel.add(btn);
         mapBoutons.put(contactID, btn); 
