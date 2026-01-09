@@ -35,7 +35,6 @@ public class Main {
         serverThread.addObserver(new UdpListener.Observer() {
             @Override
             public void handle(InetAddress address, int numPort){ //on utilise pas l'@ IP pour l'instant
-                LOGGER.info("\n\n\n");
                 LOGGER.info("entrée dans l'observer : ");
                 Thread threadDiscussion = ThreadManager.addDiscussionServerThread(numPort);//créer un nouveau thread avec l'aide de ThreadManager
                 //ce nouveau thread envoie un msg sur le port spécifié et l'adresse IP
