@@ -1,5 +1,6 @@
 package fr.insa.gei.application.databases;
 
+import java.net.InetAddress;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -96,6 +97,16 @@ public class DatabaseContactList {
             }
         }
         return false;
+    }
+
+    public static long getIdViaIp(InetAddress ipAddress) throws ContactNotFound{
+
+        for (Contact contact : contactList) {
+            if (contact.getIpAddress().equals(ipAddress)){
+                return contact.getContactId();
+            }
+        }
+        throw new ContactNotFound(-1);
     }
 
     public static boolean isNameOfContactIn(String contactName){
