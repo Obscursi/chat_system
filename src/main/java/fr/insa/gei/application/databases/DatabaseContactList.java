@@ -34,7 +34,7 @@ public class DatabaseContactList {
     }
 
 
-    public void disconnectContact(long contactId) throws ContactNotFound {
+    public static void disconnectContact(long contactId) throws ContactNotFound {
 
         Iterator<Contact> iterator = contactList.iterator();
 
@@ -47,6 +47,8 @@ public class DatabaseContactList {
                 return;                 //to avoid looking at the entire list
             }
         }
+
+        Main.app.supprimerContact(contactId);
 
         throw new ContactNotFound(contactId);
     }
