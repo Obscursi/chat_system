@@ -11,8 +11,6 @@ import fr.insa.gei.application.People_Manager.User_Manager.ContactNotFound;
 
 public class DatabaseContactList {
 
-    private static int numberOfContacts = 0;
-
     private static int numberOfContactsConnected = 0;
     
     private static List<Contact> contactList = new ArrayList<>();
@@ -28,7 +26,6 @@ public class DatabaseContactList {
     }
 
     public static void addContact(Contact contact){
-        numberOfContacts++;
         numberOfContactsConnected++;
         contactList.add(contact);
         Main.app.addContact(contact.getName(), contact.getContactId());
@@ -102,7 +99,7 @@ public class DatabaseContactList {
     public static long getIdViaIp(InetAddress ipAddress) throws ContactNotFound{
 
         for (Contact contact : contactList) {
-            if (contact.getIpAddress().equals(ipAddress.toString())){
+            if (contact.getInetAddress().equals(ipAddress)){
                 return contact.getContactId();
             }
         }
@@ -125,10 +122,6 @@ public class DatabaseContactList {
             System.out.println(contact);
         }
 
-    }
-
-    public int getNumberOfContacts(){
-        return numberOfContacts;
     }
 
     public int getNumberOfContactsConnected(){
