@@ -108,7 +108,7 @@ public class chatFrame extends JFrame implements updatableWindows{
 
         LocalTime timestamp = LocalTime.now();
 
-        Databasesql.insertDiscussion(contactId, contactName, "user", text, timestamp);
+        Databasesql.insertDiscussion(contactId, "user", text, timestamp);
 
         appendToPane(text, rightStyle);
         try {
