@@ -6,7 +6,6 @@ import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.ServerSocket;
 import java.net.Socket;
-import java.util.Scanner;
 
 import fr.insa.gei.application.network.Contact_Discovery.Udp;
 import fr.insa.gei.application.network.messages.GenerateMessages;
@@ -14,7 +13,7 @@ import fr.insa.gei.application.network.messages.GenerateMessages;
 
 public class ThreadManager{
 
-    public static Thread addDiscussionClientThread(String address, int port) {
+    public static Thread addDiscussionClientThread(String address, int port, String Message) {
 
         Runnable tcpDiscussion = () -> {
             System.out.println("\n\n\n");
@@ -34,14 +33,14 @@ public class ThreadManager{
                 // Pour envoyer du texte proprement en TCP
                 PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
                 
-                Scanner scanner = new Scanner(System.in);
+                //Scanner scanner = new Scanner(System.in);
                 
-                System.out.print("Entrez votre message : ");
-                String textWritten = scanner.nextLine(); //blocked here until user press enter
+                //System.out.print("Entrez votre message : ");
+                //String textWritten = scanner.nextLine(); //blocked here until user press enter
                     
-                out.println(textWritten); //send the message
+                out.println(Message); //send the message
                 out.flush(); //security so that it sends the message (even "")
-                System.out.println("Message envoyé : " + textWritten);
+                System.out.println("Message envoyé : " + Message);
 
 
             } catch (IOException e) {
