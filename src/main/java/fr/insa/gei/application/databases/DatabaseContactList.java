@@ -16,7 +16,7 @@ public class DatabaseContactList {
     
     private static List<Contact> contactList = new ArrayList<>();
 
-    public Contact getContact (long contactId) throws ContactNotFound{
+    public static Contact getContact (long contactId) throws ContactNotFound{
 
         for (Contact contact : contactList) {
             if (contact.getContactId()==contactId){
