@@ -140,6 +140,8 @@ public class chatFrame extends JFrame implements updatableWindows{
     @Override
     public void updateData(String message) {
         appendToPane(message, leftStyle);
+        LocalTime timestamp = LocalTime.now();
+        Databasesql.insertDiscussion(contactId, contactName, "autre", message, timestamp);
     }
 
     @Override

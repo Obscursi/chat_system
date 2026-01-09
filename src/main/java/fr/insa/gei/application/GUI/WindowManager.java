@@ -38,4 +38,7 @@ public class WindowManager {
     public static updatableWindows getWindow(String id) {
         return openWindows.get(id);
     }
+    public static boolean isOpen(Long contactId){
+        return openWindows.containsKey(contactId.toString());
+    }
 }
