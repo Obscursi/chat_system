@@ -39,9 +39,9 @@ public class Main {
         // Start the listener thread to receive discovery messages.
         serverThread.start(); // normally starts a new thread, not the current one
 
-        String myAddress = "10.1.5.79";
-        System.out.println("main adress à laquelle j'envoie " + myAddress);
-        ThreadManager.addDiscussionServerThread(myAddress,9999);
+        //String myAddress = "10.1.5.79";
+        //System.out.println("main adress à laquelle j'envoie " + myAddress);
+        //ThreadManager.addDiscussionServerThread(myAddress,9999);
 
         javax.swing.SwingUtilities.invokeLater(() -> {
             app = new mainFrame(User.INSTANCE);

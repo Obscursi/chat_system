@@ -52,7 +52,7 @@ public class ThreadManager{
     }
     
 
-    public static void addDiscussionServerThread(String address, int port){ //Exception vient de gen_message_for_tcp
+    public static void addDiscussionServerThread(String address, int port){ //address en String car plus simple car déjà en String dans Contact
         
         Runnable tcpDiscussion = () -> {
             System.out.println("\n\n\n");
