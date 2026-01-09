@@ -77,9 +77,8 @@ public class ThreadManager{
                 
                 System.out.println("[Serveur] Client connecté : " + socketClient.getInetAddress());
 
-
                 // 3. Préparation pour LIRE (InputStream)
-                BufferedReader in = new BufferedReader(new InputStreamReader(socketClient.getInputStream()));
+                BufferedReader in= new BufferedReader(new InputStreamReader(socketClient.getInputStream()));
 
                 String messageRecu;
 
