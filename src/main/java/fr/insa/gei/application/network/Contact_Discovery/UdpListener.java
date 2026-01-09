@@ -86,12 +86,23 @@ public class UdpListener extends Thread {
 
                 Contact contact = new Contact(received); //contact formed by the message received. Only purpose of him is the clarity (we can use getter to get the IpAddress of the contact for example)
 
-                if (receivedMessage.getType().equals("tcpConnection")){ //if the message has this type, then 
-                        for (Observer obs : this.observers){
-                            obs.handle(contact.getInetAddress(),contact.getTcpPortInt());
-                        }
+
+                String stringAdresse=null;
+                try {
+                    stringAdresse = InetAddress.getLocalHost().getHostAddress();
+                } catch (Exception e) {
+                    System.err.println("erreur adresse ip UdpListener");
                 }
                 
+                
+
+                if (!((senderAddress.toString()).equals("/" + stringAdresse))){ // leading slash in senderAddress.toString(){
+                    if (receivedMessage.getType().equals("tcpConnection")){ //if the message has this type, then 
+                            for (Observer obs : this.observers){
+                                obs.handle(contact.getInetAddress(),contact.getTcpPortInt());
+                            }
+                    }
+                }
 
                 Socket socket1 = new Socket();
 
@@ -110,7 +121,7 @@ public class UdpListener extends Thread {
                     Gestion_r message = new Gestion_r(received);
                     message.analyse(User.INSTANCE);
                 } catch (Exception e){
-                    // Silent catch: keep listening even if helper operations fail.
+                    System.out.println("erreur lors de la reception d'un message udp");
                 }
 
             }

@@ -21,7 +21,6 @@ public class ThreadManager{
         Runnable tcpDiscussion = () -> {
             System.out.println("Tentative de connexion au serveur...");
 
-            // 1. On utilise "Socket" (TCP) et pas "DatagramSocket" (UDP)
             // Le try-with-resources (les parenthèses) ferme automatiquement le socket à la fin ou en cas d'erreur
             try (Socket socket = new Socket(address, port)) {
                 
@@ -66,7 +65,7 @@ public class ThreadManager{
             }
             
             
-                        // 1. ServerSocket : C'est l'objet qui "écoute" le réseau
+            // 1. ServerSocket : C'est l'objet qui "écoute" le réseau
             try (ServerSocket serverSocket = new ServerSocket(port)) {
                 
                 System.out.println("[Serveur] En attente d'un client...");
