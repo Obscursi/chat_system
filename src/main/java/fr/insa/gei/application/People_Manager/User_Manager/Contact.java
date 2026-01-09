@@ -4,7 +4,7 @@ import java.net.InetAddress;
 import java.net.UnknownHostException;
 
 
-public class Contact extends User { // The only difference between User and Contact : User is us, Contact are the user we are connected to.
+public class Contact { 
 
     private String name;
 
@@ -14,7 +14,7 @@ public class Contact extends User { // The only difference between User and Cont
 
     private long contactId;
 
-    private boolean isConnected = true; //we creat a contact if we receive a message from him, therefor he is connected by default
+    private boolean isConnected = true; //we create a contact if we receive a message from him, therefore he is connected by default
 
     public Contact(String representationOfContact) {
         String[] parsedContact = representationOfContact.split(":");
@@ -69,11 +69,11 @@ public class Contact extends User { // The only difference between User and Cont
         this.contactId = contactId;
     }
 
-    public boolean isConnected() {
+    public boolean getIsConnected() {
         return isConnected;
     }
 
-    public void setConnected(boolean isConnected) {
+    public void setIsConnected(boolean isConnected) {
         this.isConnected = isConnected;
     }
 

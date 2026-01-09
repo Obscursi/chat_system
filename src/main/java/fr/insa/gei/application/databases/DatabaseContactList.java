@@ -19,7 +19,7 @@ public class DatabaseContactList {
     public Contact getContact (long contactId) throws ContactNotFound{
 
         for (Contact contact : contactList) {
-            if (contact.getId()==contactId){
+            if (contact.getContactId()==contactId){
                 return contact;
             }
         }
@@ -40,7 +40,7 @@ public class DatabaseContactList {
         while (iterator.hasNext()) {
             Contact contact = iterator.next();
 
-            if (contact.getId() == contactId) {
+            if (contact.getContactId() == contactId) {
                 contact.setIsConnected(false);
                 numberOfContactsConnected--;     
                 return;                 //to avoid looking at the entire list
@@ -57,7 +57,7 @@ public class DatabaseContactList {
         while (iterator.hasNext()) {
             Contact contact = iterator.next();
 
-            if (contact.getId() == contactId) {
+            if (contact.getContactId() == contactId) {
                 String oldName = contact.getName();
                 contact.setName(newName);
 
@@ -74,9 +74,9 @@ public class DatabaseContactList {
     public boolean isContactConnected(long contactId) throws ContactNotFound{
 
         for (Contact contact : contactList) {
-            if (contact.getId()==contactId && contact.getIsConnected()){
+            if (contact.getContactId()==contactId && contact.getIsConnected()){
                 return true;
-            }else if (contact.getId()==contactId){
+            }else if (contact.getContactId()==contactId){
                 return false;
             }
         }
@@ -87,7 +87,7 @@ public class DatabaseContactList {
     public static boolean isContactIn(long contactId){
 
         for (Contact contact : contactList) {
-            if (contact.getId()==contactId){
+            if (contact.getContactId()==contactId){
                 return true;
             }
         }

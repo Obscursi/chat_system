@@ -23,8 +23,7 @@ public class Main {
      * @throws IOException if an IO error occurs during startup (not typically propagated)
      */
     public static void main(String[] args) throws IOException {
-        User moi = new User();
-        UdpListener serverThread = new UdpListener(moi);
+        UdpListener serverThread = new UdpListener();
 
         serverThread.addObserver(new UdpListener.Observer() {
             @Override
@@ -43,7 +42,7 @@ public class Main {
         //ThreadManager.addDiscussionServerThread(myAddress,8888);
 
         javax.swing.SwingUtilities.invokeLater(() -> {
-            app = new mainFrame(moi);
+            app = new mainFrame(User.INSTANCE);
             app.setVisible(true);
         });
 

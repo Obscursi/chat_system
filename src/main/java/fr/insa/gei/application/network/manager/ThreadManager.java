@@ -55,8 +55,8 @@ public class ThreadManager{
         Runnable tcpDiscussion = () -> {
             System.out.println("Envoie du message udp de connexion..");
 
-            //sendMessage(gen_message_udp("tcpConnection",user),address); needs a change in implementation so we can get user or another method in Generatemessage wich does not need user
-            // 1. ServerSocket : C'est l'objet qui "écoute" le réseau
+            //sendMessage(gen_message_for_tcp("tcpConnection",port),address); 
+                        // 1. ServerSocket : C'est l'objet qui "écoute" le réseau
             try (ServerSocket serverSocket = new ServerSocket(port)) {
                 
                 System.out.println("[Serveur] En attente d'un client...");

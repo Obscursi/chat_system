@@ -9,11 +9,10 @@ import java.net.Socket;
 import java.net.SocketException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Observer;
 
 import fr.insa.gei.application.Gestion_r;
-import fr.insa.gei.application.People_Manager.User_Manager.User;
 import fr.insa.gei.application.People_Manager.User_Manager.Contact;
+import fr.insa.gei.application.People_Manager.User_Manager.User;
 import fr.insa.gei.application.network.messages.GenerateMessages;
 import fr.insa.gei.application.network.messages.Message;
 
@@ -28,28 +27,10 @@ import fr.insa.gei.application.network.messages.Message;
 
 
 public class UdpListener extends Thread {
-        /**
-         * Local user instance shared with the listener for dispatching actions.
-         */
-        private User user;
 
-        /**
-         * Create a listener bound to the provided user instance.
-         *
-         * @param us the local user the listener will use when analysing messages
-         */
-        public UdpListener (User user){
-            this.user = user;
+        public UdpListener (){
         }
 
-        /**
-         * Return the user associated with this listener.
-         *
-         * @return the local user instance
-         */
-        public User getUser() {
-            return user;
-        }
 
         /** Interface that observers of the UdpListener must implement. */
         public interface Observer {
@@ -127,7 +108,7 @@ public class UdpListener extends Thread {
                     }
                     // Delegate message parsing and handling.
                     Gestion_r message = new Gestion_r(received);
-                    message.analyse(this.getUser());
+                    message.analyse(User.INSTANCE);
                 } catch (Exception e){
                     // Silent catch: keep listening even if helper operations fail.
                 }

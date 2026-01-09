@@ -42,13 +42,13 @@ public class GenerateMessages {
      * address. The socket is closed before returning.</p>
      *
      * @param type message type (e.g. "Connect", "Ack", "Reject")
-     * @param us the local user instance providing the name and TCP port
      * @return a colon-separated protocol message ready to be sent over UDP
      * @throws Exception if the temporary socket connection fails or the user
      *                   object does not provide required information
      * @since 1.0
      */
-    public static String gen_message_udp(String type, User us) throws Exception{
+    public static String gen_message_udp(String type) throws Exception{
+
         // Base message starts with the type token.
         String res = type;
 
@@ -63,7 +63,7 @@ public class GenerateMessages {
         String addresse = socket1.getLocalAddress().getHostAddress();
 
         // Obtain the TCP port where this user is listening (from the user object).
-        String port = us.getTcpPort();
+        String port = User.INSTANCE.getTcpPort();
 
         // Store the resolved local address for other modules to consult.
         address = addresse;
@@ -74,7 +74,7 @@ public class GenerateMessages {
         LocalTime timestamp = LocalTime.now(); // computers in the network need to be on the same time zone
 
         // Return the protocol message in the expected format.
-        return res + ":"+ us.getName() + ":" + addresse + ":" + port + ":" + us.getId() + ":" + timestamp.getHour() + ":" + timestamp.getMinute() + ":" + timestamp.getSecond(); //eventually add nano seconds to differiate 2 time stamps more easily
+        return res + ":"+ User.INSTANCE.getName() + ":" + addresse + ":" + port + ":" + User.INSTANCE.getId() + ":" + timestamp.getHour() + ":" + timestamp.getMinute() + ":" + timestamp.getSecond(); //eventually add nano seconds to differiate 2 time stamps more easily
     }
 
 

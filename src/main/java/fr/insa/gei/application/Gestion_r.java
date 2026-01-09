@@ -45,7 +45,6 @@ public class Gestion_r {
         message = m;
         tab = message.split(":");
         contact=new Contact(m);
-
     }
 
     /**
@@ -68,15 +67,15 @@ public class Gestion_r {
         // Dispatch based on the command token.
         switch (tab[0]) {
             case "Connect" -> {
-                Connect(us);
+                Connect();
             }
 
             case "Ack" -> {
-                Ack(us);
+                Ack();
             }
 
             case "Reject" -> {
-                Reject(us);
+                Reject();
             }
 
             case "Disconnect" -> {
@@ -94,19 +93,17 @@ public class Gestion_r {
      * Handle a Connect request from a remote peer.
      *
      * <p>Behaviour:
-     * - If the requested name equals the local user's name or the name already
+     * - If the requested name equals the user's name or the name already
      *   exists in the contact list, reply with "Reject" to the sender.
      * - Otherwise reply with "Ack", add the sender to contacts and print the contact list.</p>
-     *
-     * @param user the local user instance
      */
-    private void Connect(User user) {
+    private void Connect() {
 
 
         // If the name is ours or already present in contacts, refuse the connection.
-        if (tab[1].equals(user.getName()) || DatabaseContactList.isNameOfContactIn(contact.getName())) {
+        if (tab[1].equals(User.INSTANCE.getName()) || DatabaseContactList.isNameOfContactIn(contact.getName())) {
             try {
-                String m = GenerateMessages.gen_message_udp("Reject", user);
+                String m = GenerateMessages.gen_message_udp("Reject");
                 // Send rejection to the sender IP (tab[2]).
                 Udp.sendMessage(m, tab[2]);
             } catch (Exception e) {
@@ -116,7 +113,7 @@ public class Gestion_r {
         } else {
             try {
                 // Accept the connection and notify the sender with an Ack.
-                String m = GenerateMessages.gen_message_udp("Ack", user);
+                String m = GenerateMessages.gen_message_udp("Ack");
                 Udp.sendMessage(m, tab[2]);
                 Main.app.addUser(tab[1]);
                 javax.swing.SwingUtilities.updateComponentTreeUI(Main.app);
@@ -135,13 +132,12 @@ public class Gestion_r {
     /**
      * Handle an Ack response from a remote peer.
      *
-     * <p>When receiving an Ack we mark the local user as connected, add the
+     * <p>When receiving an Ack we mark the user as connected, add the
      * sender to the contact list and print the contacts.</p>
-     *
-     * @param user the local user instance
+
      */
-    private void Ack(User user) {
-        user.setIsConnected(true);
+    private void Ack() {
+        User.INSTANCE.setIsConnected(true);
         Main.app.addUser(tab[1]);
         DatabaseContactList.addContact(new Contact(message)); 
         System.out.println("On est co");
@@ -162,14 +158,14 @@ public class Gestion_r {
      *
      * @param user the local user instance
      */
-    private void Reject(User user) {
+    private void Reject() {
         // Clear contacts because the remote rejected our name: we will rebuild after reconnect.
         
         DatabaseContactList.emptyContactList();
         
 
         // Mark as disconnected so UI/logic knows we are not connected.
-        user.setIsConnected(false);
+        User.INSTANCE.setIsConnected(false);
         
         Main.app.change();
         javax.swing.SwingUtilities.updateComponentTreeUI(Main.app);
@@ -180,8 +176,6 @@ public class Gestion_r {
      *
      * <p>Currently this method is a placeholder. Intended behaviour: remove
      * the disconnecting peer from local contact list when implemented.</p>
-     *
-     * @param user the local user instance (not used yet)
      */
     private void Disconnect() {
         Main.app.supprimerUser(tab[1]);
