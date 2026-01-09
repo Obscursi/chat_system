@@ -20,11 +20,12 @@ public class Databasesql {
          System.out.println("Opened database successfully");
 
          stmt = c.createStatement();
-         String sql = "CREATE TABLE IF NOT EXISTS discussion_" +  contactID + "( " + 
-                "id_contact PRIMARY KEY INTEGER NOT NULL," +
-                "expediteur VARCHAR(50) NOT NULL," +
-                "contenu TEXT NOT NULL," +
-                "date_envoi TIMESTAMP PRIMARY KEY DEFAULT NOT NULL);";
+         String sql = "CREATE TABLE IF NOT EXISTS discussion_" + contactID + " (" + 
+             "id_contact INTEGER PRIMARY KEY NOT NULL, " + // ID manuel (Ordre corrigé)
+             "expediteur VARCHAR(50) NOT NULL, " +
+             "contenu TEXT NOT NULL, " +
+             "date_envoi TIMESTAMP PRIMARY KEY NOT NULL" + // Date manuelle (Plus de Default, plus de PK)
+             ");";
          stmt.executeUpdate(sql);
          stmt.close();
          c.close();

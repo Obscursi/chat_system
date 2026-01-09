@@ -4,5 +4,6 @@ target/*
 Server.java
 */tcp/*
 
+*.db
 
 .vscode/*
