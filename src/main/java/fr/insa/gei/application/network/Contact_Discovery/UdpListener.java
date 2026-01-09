@@ -86,24 +86,6 @@ public class UdpListener extends Thread {
 
                 Contact contact = new Contact(received); //contact formed by the message received. Only purpose of him is the clarity (we can use getter to get the IpAddress of the contact for example)
 
-
-                String stringAdresse=null;
-                try {
-                    stringAdresse = InetAddress.getLocalHost().getHostAddress();
-                } catch (Exception e) {
-                    System.err.println("erreur adresse ip UdpListener");
-                }
-                
-                
-
-                if (!((senderAddress.toString()).equals("/" + stringAdresse))){ // leading slash in senderAddress.toString(){
-                    if (receivedMessage.getType().equals("tcpConnection")){ //if the message has this type, then 
-                            for (Observer obs : this.observers){
-                                obs.handle(contact.getInetAddress(),contact.getTcpPortInt());
-                            }
-                    }
-                }
-
                 Socket socket1 = new Socket();
 
                 try {
@@ -113,13 +95,21 @@ public class UdpListener extends Thread {
                     socket1.close();
 
                     // Avoid processing messages that appear to come from ourselves.
-                    if (!((senderAddress.toString()).equals("/" + addresse))){ // leading slash in senderAddress.toString()
-                        System.out.println("Nous sommes connectés avec l'utilsateur dont l'id est : " + receivedMessage.getAuthorId() + " le type de message est : " + receivedMessage.getType() + " à l'heure : " + receivedMessage.getTimestamp());
-                        System.out.println("son adresse IP est : " + senderAddress.toString());
+                    //if (!((senderAddress.toString()).equals("/" + addresse))){ // leading slash in senderAddress.toString()
+                    if (!(contact.getIpAddress().equals(addresse))){
+                        if (receivedMessage.getType().equals("tcpConnection")){ //if the message has this type, then 
+                            System.out.println("adresse sender : " + senderAddress.toString() + " et mon adresse : /" + addresse + " et l'adresse dans le pqt : " + contact.getIpAddress());
+                            for (Observer obs : this.observers){
+                                obs.handle(contact.getInetAddress(),contact.getTcpPortInt());
+                            }
+                        }else {
+                            System.out.println("Nous sommes connectés avec l'utilsateur dont l'id est : " + receivedMessage.getAuthorId() + " le type de message est : " + receivedMessage.getType() + " à l'heure : " + receivedMessage.getTimestamp());
+                            System.out.println("son adresse IP est : " + senderAddress.toString());
+                            // Delegate message parsing and handling.
+                            Gestion_r message = new Gestion_r(received);
+                            message.analyse();
+                        }
                     }
-                    // Delegate message parsing and handling.
-                    Gestion_r message = new Gestion_r(received);
-                    message.analyse(User.INSTANCE);
                 } catch (Exception e){
                     System.out.println("erreur lors de la reception d'un message udp");
                 }

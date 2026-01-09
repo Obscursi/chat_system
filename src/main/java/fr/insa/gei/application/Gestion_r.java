@@ -54,11 +54,9 @@ public class Gestion_r {
      * <p>If the message appears to originate from the local address (tools.address)
      * it is ignored. Otherwise the command token at {@code tab[0]} is used to
      * dispatch to the Connect/Ack/Reject/Disconnect handlers.</p>
-     *
-     * @param us the local user performing actions in response to the message
      * @throws AssertionError if an unknown command is received (indicates protocol mismatch)
      */
-    public void analyse(User us) {
+    public void analyse() {
 
         // Ignore messages that originate from this machine to avoid processing our own broadcasts.
         if (tab[2].equals(GenerateMessages.address)) { //il faudra changer ça idéalement parce que c'est confus. Pourquoi GenerateMessages.adress ? c'est parce que c'est lui a notre adresse IP mais bon c'est bizarre
@@ -83,7 +81,9 @@ public class Gestion_r {
                 Disconnect();
             }
 
-            //message type "tcpConnection" handled by Observers
+            case "tcpConnection"-> {
+                //message type "tcpConnection" handled by Observers
+            }
 
             default -> throw new AssertionError();
         }
