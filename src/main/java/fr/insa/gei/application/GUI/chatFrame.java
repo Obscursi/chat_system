@@ -82,8 +82,6 @@ public class chatFrame extends JFrame implements updatableWindows{
             while (rs.next()) {
                 String expediteur = rs.getString("expediteur");
                 String messages = rs.getString("contenu");
-                System.out.println(expediteur);
-                System.out.println(messages);
                 if (expediteur.equals("user")){
                     appendToPane(messages, rightStyle);
                     System.out.println("Bonjour");
@@ -91,10 +89,11 @@ public class chatFrame extends JFrame implements updatableWindows{
                     appendToPane(messages, leftStyle);
                 }
             }
+            rs.getStatement().getConnection().close();
         } catch (SQLException e) {
             System.out.println("Problème de catch");
         }
-
+        
         getContentPane().add(p, BorderLayout.PAGE_END);
         getContentPane().add(new JScrollPane(champMessage), BorderLayout.CENTER);
 
@@ -117,14 +116,16 @@ public class chatFrame extends JFrame implements updatableWindows{
         try {
 
             // Position actuelle curseur (fin du doc)
-            int length = doc.getLength(); 
+            int length = doc.getLength();
+
+            String msgWithNewLine = msg + "\n";
             
             // Insérer le texte
-            doc.insertString(length, msg, style);
+            doc.insertString(length, msgWithNewLine, style);
             
             // APPLIQUER L'ALIGNEMENT (C'est l'étape clé)
             // On applique le style au paragraphe qu'on vient d'insérer
-            doc.setParagraphAttributes(length, msg.length(), style, false);
+            doc.setParagraphAttributes(length, msgWithNewLine.length(), style, false);
 
             // Auto-scroll en bas
             champMessage.setCaretPosition(doc.getLength());

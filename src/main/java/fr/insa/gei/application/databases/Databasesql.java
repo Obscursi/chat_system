@@ -88,8 +88,6 @@ public class Databasesql {
 
       stmt = c.createStatement();
       rs = stmt.executeQuery( "SELECT * FROM discussion_" + id_contact + ";" );
-      stmt.close();
-      c.close();
       
 
    } catch ( Exception e ) {
