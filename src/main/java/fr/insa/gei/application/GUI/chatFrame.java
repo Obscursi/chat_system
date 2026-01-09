@@ -6,6 +6,8 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -80,8 +82,11 @@ public class chatFrame extends JFrame implements updatableWindows{
             while (rs.next()) {
                 String expediteur = rs.getString("expediteur");
                 String messages = rs.getString("contenu");
+                System.out.println(expediteur);
+                System.out.println(messages);
                 if (expediteur.equals("user")){
                     appendToPane(messages, rightStyle);
+                    System.out.println("Bonjour");
                 }else {
                     appendToPane(messages, leftStyle);
                 }
@@ -99,12 +104,11 @@ public class chatFrame extends JFrame implements updatableWindows{
 
     private void sendMessage(String text){
 
-        Message chat = GenerateMessages.getMessageFromString(text);
+        LocalTime timestamp = LocalTime.now();
 
-        Databasesql.insertDiscussion(contactId, contactName, "user", text, chat.getTimestamp());
+        Databasesql.insertDiscussion(contactId, contactName, "user", text, timestamp);
 
         appendToPane(text, rightStyle);
-        SwingUtilities.updateComponentTreeUI(this);
 
     }
 

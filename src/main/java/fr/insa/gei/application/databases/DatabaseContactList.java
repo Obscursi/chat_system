@@ -66,7 +66,8 @@ public class DatabaseContactList {
 
                 Main.app.supprimerContact(contact_id); //for the gui
                 Main.app.addContact(newName, contact_id); //for the gui
-                javax.swing.SwingUtilities.updateComponentTreeUI(Main.app);
+                Main.app.revalidate();
+                Main.app.repaint();
                 return;                 //to avoid looking at the entire list
             }
         }

@@ -116,7 +116,6 @@ public class Gestion_r {
                 // Accept the connection and notify the sender with an Ack.
                 String m = GenerateMessages.gen_message_udp("Ack");
                 Udp.sendMessage(m, tab[2]);
-                javax.swing.SwingUtilities.updateComponentTreeUI(Main.app);
                 DatabaseContactList.addContact(new Contact(message)); // à changer avec un contact qui sera une variable de la classe
 
                 // Update local contact list wi
@@ -141,8 +140,6 @@ public class Gestion_r {
 
 
         DatabaseContactList.viewContact();
-
-        javax.swing.SwingUtilities.updateComponentTreeUI(Main.app);
     }
 
     /**
@@ -163,9 +160,6 @@ public class Gestion_r {
 
         // Mark as disconnected so UI/logic knows we are not connected.
         User.INSTANCE.setIsConnected(false);
-        
-        Main.app.change();
-        javax.swing.SwingUtilities.updateComponentTreeUI(Main.app);
     }
 
     /**
@@ -180,9 +174,6 @@ public class Gestion_r {
             DatabaseContactList.disconnectContact(Long.parseLong(tab[4]));
         } catch (ContactNotFound | NumberFormatException e) {
         }
-
-        
-        javax.swing.SwingUtilities.updateComponentTreeUI(Main.app);
     }
 
 }

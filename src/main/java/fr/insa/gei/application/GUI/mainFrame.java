@@ -84,7 +84,8 @@ public class mainFrame extends JFrame{
         System.out.println("Donnée reçue : " + texte);
         name.setText(texte);
         getContentPane().add(name, BorderLayout.NORTH);
-        SwingUtilities.updateComponentTreeUI(this);
+        this.revalidate();
+        this.repaint();
     }
 
     private void quit(){
@@ -137,7 +138,8 @@ public class mainFrame extends JFrame{
         });
         contactPanel.add(btn);
         mapBoutons.put(contactID, btn); 
-        SwingUtilities.updateComponentTreeUI(this);
+        contactPanel.revalidate();
+        contactPanel.repaint();
     }
 
     public void supprimerContact(Long contactID) {
@@ -146,6 +148,7 @@ public class mainFrame extends JFrame{
             contactPanel.remove(btn);
             mapBoutons.remove(contactID);
         }
-        SwingUtilities.updateComponentTreeUI(this);
+        contactPanel.revalidate();
+        contactPanel.repaint();
     }
 }
