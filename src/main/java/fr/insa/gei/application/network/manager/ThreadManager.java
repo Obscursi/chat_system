@@ -16,7 +16,7 @@ import fr.insa.gei.application.network.messages.GenerateMessages;
 
 public class ThreadManager{
 
-    public static void addDiscussionClientThread(InetAddress address, int port) {
+    public static Thread addDiscussionClientThread(InetAddress address, int port) {
 
         Runnable tcpDiscussion = () -> {
             System.out.println("Tentative de connexion au serveur...");
@@ -29,30 +29,31 @@ public class ThreadManager{
                 // Pour envoyer du texte proprement en TCP
                 PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
                 
-                // IMPORTANT : Le Scanner doit être créé UNE SEULE FOIS, hors de la boucle
+                //Le Scanner doit être créé UNE SEULE FOIS, hors de la boucle
                 Scanner scanner = new Scanner(System.in);
-
-
-                System.out.print("Entrez votre message : ");
-                String textWritten = scanner.nextLine(); //blocked here until user press enter
                 
-                out.println(textWritten); //send the message
-                out.flush(); //security so that it sends the message (even "")
+                while (true){
+                    System.out.print("Entrez votre message : ");
+                    String textWritten = scanner.nextLine(); //blocked here until user press enter
+                    
+                    out.println(textWritten); //send the message
+                    out.flush(); //security so that it sends the message (even "")
+                    System.out.println("Message envoyé : " + textWritten);
+                }
 
-                System.out.println("Message envoyé : " + textWritten);
-                System.out.println("Fermeture de la discussion.");
 
             } catch (IOException e) {
-                System.err.println("Erreur dans le thread de discussion ");
+                System.err.println("Erreur dans le thread de discussion client ");
             }
         };
 
         Thread thread = new Thread(tcpDiscussion);
         thread.start();
+        return thread;
     }
     
 
-    public static void addDiscussionServerThread(String address, int port){ //address en String car plus simple car déjà en String dans Contact
+    public static Thread addDiscussionServerThread(String address, int port){ //address en String car plus simple car déjà en String dans Contact
         
         Runnable tcpDiscussion = () -> {
             System.out.println("\n\n\n");
@@ -76,6 +77,7 @@ public class ThreadManager{
                 
                 System.out.println("[Serveur] Client connecté : " + socketClient.getInetAddress());
 
+
                 // 3. Préparation pour LIRE (InputStream)
                 BufferedReader in = new BufferedReader(new InputStreamReader(socketClient.getInputStream()));
 
@@ -92,13 +94,18 @@ public class ThreadManager{
                 // Le try-with-resources fermera le ServerSocket à la fin du bloc
 
             } catch (IOException e) {
-                System.err.println("[Serveur] Erreur ");
+                System.err.println("[Serveur TCP] Erreur ");
             }
         };
 
         // 2. Création et démarrage du Thread
         Thread thread = new Thread(tcpDiscussion);
         thread.start();
+        return thread;
+    }
+
+    public static void interruptThread(Thread thread){
+        thread.interrupt(); //attention memory leak ici, il faudrait faire un finaly pour libérer la mémoire correctement
     }
 
 } 

@@ -30,7 +30,7 @@ public class Main {
             public void handle(InetAddress address, int numPort){
                 System.out.println("\n\n\n");
                 System.out.println("entrée dans l'observer : ");
-                ThreadManager.addDiscussionClientThread(address,numPort);//créer un nouveau thread avec l'aide de ThreadManager
+                Thread threadDiscussion = ThreadManager.addDiscussionClientThread(address,numPort);//créer un nouveau thread avec l'aide de ThreadManager
                 //ce nouveau thread envoie un msg sur le port spécifié et l'adresse IP
                 //ils peuvent discutter trql, chacun a l'@ IP et le port de l'autre
             }
