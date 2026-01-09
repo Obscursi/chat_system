@@ -21,7 +21,7 @@ public class Databasesql {
 
          stmt = c.createStatement();
          String sql = "CREATE TABLE IF NOT EXISTS discussion_" + contactID + " (" + 
-             "id_contact INTEGER PRIMARY KEY NOT NULL, " + // ID manuel (Ordre corrigé)
+             "id_contact INTEGER NOT NULL, " + // ID manuel (Ordre corrigé)
              "expediteur VARCHAR(50) NOT NULL, " +
              "contenu TEXT NOT NULL, " +
              "date_envoi TIMESTAMP PRIMARY KEY NOT NULL" + // Date manuelle (Plus de Default, plus de PK)
