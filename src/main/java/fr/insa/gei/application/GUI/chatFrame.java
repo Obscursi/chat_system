@@ -6,7 +6,6 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.time.LocalDateTime;
 import java.time.LocalTime;
 
 import javax.swing.JButton;
@@ -15,7 +14,6 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 import javax.swing.JTextPane;
-import javax.swing.SwingUtilities;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.SimpleAttributeSet;
 import javax.swing.text.StyleConstants;
@@ -24,9 +22,8 @@ import javax.swing.text.StyledDocument;
 import fr.insa.gei.application.People_Manager.User_Manager.Contact;
 import fr.insa.gei.application.databases.DatabaseContactList;
 import fr.insa.gei.application.databases.Databasesql;
+import fr.insa.gei.application.network.manager.TcpManager;
 import fr.insa.gei.application.network.manager.ThreadManager;
-import fr.insa.gei.application.network.messages.GenerateMessages;
-import fr.insa.gei.application.network.messages.Message;
 
 public class chatFrame extends JFrame implements updatableWindows{
 
@@ -115,7 +112,7 @@ public class chatFrame extends JFrame implements updatableWindows{
 
             Contact contact = DatabaseContactList.getContact(contactId);
 
-            ThreadManager.addDiscussionClientThread(contact.getIpAddress(), contact.getTcpPortInt(), text);
+            ThreadManager.startThread(() -> TcpManager.runClientTcp(contact.getIpAddress(), contact.getTcpPortInt(), text));
         } catch (Exception e) {
         }
 

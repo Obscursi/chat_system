@@ -3,14 +3,14 @@ package fr.insa.gei.application;
 import java.io.IOException;
 import java.net.InetAddress;
 
-import fr.insa.gei.application.GUI.mainFrame;
-import fr.insa.gei.application.People_Manager.User_Manager.User;
-import fr.insa.gei.application.databases.Databasesql;
-import fr.insa.gei.application.network.Contact_Discovery.UdpListener;
-import fr.insa.gei.application.network.manager.ThreadManager;
-
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+
+import fr.insa.gei.application.GUI.mainFrame;
+import fr.insa.gei.application.People_Manager.User_Manager.User;
+import fr.insa.gei.application.network.Contact_Discovery.UdpListener;
+import fr.insa.gei.application.network.manager.TcpManager;
+import fr.insa.gei.application.network.manager.ThreadManager;
 
 public class Main {
 
@@ -36,7 +36,7 @@ public class Main {
             @Override
             public void handle(InetAddress address, int numPort){ //on utilise pas l'@ IP pour l'instant
                 LOGGER.info("entrée dans l'observer : ");
-                Thread threadDiscussion = ThreadManager.addDiscussionServerThread(numPort);//créer un nouveau thread avec l'aide de ThreadManager
+                Thread threadDiscussion = ThreadManager.startThread(() -> TcpManager.runServerTcp(numPort));//créer un nouveau thread avec l'aide de ThreadManager
                 //ce nouveau thread envoie un msg sur le port spécifié et l'adresse IP
                 //ils peuvent discutter trql, chacun a l'@ IP et le port de l'autre
             }

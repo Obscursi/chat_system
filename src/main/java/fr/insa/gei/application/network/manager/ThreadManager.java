@@ -1,31 +1,27 @@
 package fr.insa.gei.application.network.manager;
 
+public class ThreadManager {
 
-public class ThreadManager{
-
-    public static Thread addDiscussionClientThread(String address, int port, String Message) {
-
-        Runnable tcpDiscussion = () -> TcpManager.runClientTcp(address,port,Message);
-
-        Thread thread = new Thread(tcpDiscussion);
-        thread.start();
-        return thread;
-    }
-    
-
-    public static Thread addDiscussionServerThread(int port){
-
-        Runnable tcpDiscussion = () -> TcpManager.runServerTcp(port);
-
-        // 2. Création et démarrage du Thread
-        Thread thread = new Thread(tcpDiscussion);
+    /**
+     *
+     * @param task is the code that is going to be executed
+     * @return the thread 
+     */
+    public static Thread startThread(Runnable task) {
+        Thread thread = new Thread(task);
         thread.start();
         return thread;
     }
 
-    public static void interruptThread(Thread thread){
-        thread.interrupt();
+    /**
+     * Interrupt a thread
+     */
+    public static void interruptThread(Thread thread) {
+        if (thread != null && thread.isAlive()) {
+            thread.interrupt();
+        }
     }
+}
 
-} 
+
 
