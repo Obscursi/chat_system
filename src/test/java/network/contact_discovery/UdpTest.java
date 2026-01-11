@@ -1,4 +1,4 @@
-package network;
+package network.contact_discovery;
 
 import java.net.DatagramPacket;
 import java.net.DatagramSocket;
@@ -23,10 +23,10 @@ class UdpTest {
                 byte[] buffer = new byte[1024];
                 DatagramPacket packet = new DatagramPacket(buffer, buffer.length);
                 
-                // Il attend ici (bloquant)
-                socket.receive(packet);
                 
-                // On récupère le texte et on le met dans la boîte
+                socket.receive(packet); //bloquant
+                
+                
                 String msg = new String(packet.getData(), 0, packet.getLength(), StandardCharsets.UTF_8);
                 messageRecu=msg;
                 
@@ -37,13 +37,13 @@ class UdpTest {
         
         serverThread.start(); // Démarrage de l'écoute
 
-        Thread.sleep(100); // Petite pause indispensable pour laisser le temps au serveur de s'ouvrir
+        Thread.sleep(100);
 
         Udp.sendMessage(messageEnvoye, "127.0.0.1");
 
-        // 3. On attend que le serveur ait fini de travailler (max 1 seconde)
         serverThread.join(1000);
 
         assertEquals("Salut !", messageRecu, "Le message reçu doit être identique à l'envoi");
+        System.out.println("");
     }
 }
