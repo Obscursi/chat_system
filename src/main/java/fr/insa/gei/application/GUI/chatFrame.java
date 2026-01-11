@@ -25,7 +25,13 @@ import fr.insa.gei.application.databases.Databasesql;
 import fr.insa.gei.application.network.manager.TcpManager;
 import fr.insa.gei.application.network.manager.ThreadManager;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 public class chatFrame extends JFrame implements updatableWindows{
+
+    private static final Logger LOGGER = LogManager.getLogger(chatFrame.class);
+
 
     private String contactName;
     private final Long contactId;
@@ -84,14 +90,13 @@ public class chatFrame extends JFrame implements updatableWindows{
                 String messages = rs.getString("contenu");
                 if (expediteur.equals("user")){
                     appendToPane(messages, rightStyle);
-                    System.out.println("Bonjour");
                 }else {
                     appendToPane(messages, leftStyle);
                 }
             }
             rs.getStatement().getConnection().close();
         } catch (SQLException e) {
-            System.out.println("Problème de catch");
+            LOGGER.error("Problème de catch. Error code : {}", e.getMessage());
         }
         
         getContentPane().add(p, BorderLayout.PAGE_END);
@@ -114,6 +119,7 @@ public class chatFrame extends JFrame implements updatableWindows{
 
             ThreadManager.startThread(() -> TcpManager.runClientTcp(contact.getIpAddress(), contact.getTcpPortInt(), text));
         } catch (Exception e) {
+            LOGGER.error("Erreur pour récupèrer le contact. Error code : {} ", e.getMessage());
         }
 
         
@@ -140,7 +146,7 @@ public class chatFrame extends JFrame implements updatableWindows{
             champMessage.setCaretPosition(doc.getLength());
 
         } catch (BadLocationException e) {
-            e.printStackTrace();
+            LOGGER.error("Error sur la position des messages. Error code : {}", e.getMessage());
         }
     }
 

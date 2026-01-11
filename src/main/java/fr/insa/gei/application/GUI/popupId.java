@@ -18,9 +18,13 @@ import fr.insa.gei.application.People_Manager.User_Manager.User;
 import fr.insa.gei.application.network.Contact_Discovery.Udp;
 import fr.insa.gei.application.network.messages.GenerateMessages;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 public class popupId extends JDialog {
 
     private mainFrame m;
+    private static final Logger LOGGER = LogManager.getLogger(popupId.class);
     
     public popupId(mainFrame main, String title, Consumer<String> callback, User user){
         super();
@@ -54,7 +58,7 @@ public class popupId extends JDialog {
                 try {
                     Udp.sendMessage(GenerateMessages.gen_message_udp("Connect"), "255.255.255.255");
                 } catch (Exception es) {
-                System.out.println("Error, sending connect message");
+                LOGGER.error("Error, sending connect message. Error code : {}", es.getMessage());
                 }
 
                 dispose();

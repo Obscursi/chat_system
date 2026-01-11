@@ -12,9 +12,11 @@ import java.util.List;
 
 import fr.insa.gei.application.Gestion_r;
 import fr.insa.gei.application.People_Manager.User_Manager.Contact;
-import fr.insa.gei.application.People_Manager.User_Manager.User;
 import fr.insa.gei.application.network.messages.GenerateMessages;
 import fr.insa.gei.application.network.messages.Message;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
     /**
      * Background UDP listener running in its own thread.
@@ -27,6 +29,9 @@ import fr.insa.gei.application.network.messages.Message;
 
 
 public class UdpListener extends Thread {
+
+        private static final Logger LOGGER = LogManager.getLogger(UdpListener.class);
+
 
         public UdpListener (){
         }
@@ -62,7 +67,7 @@ public class UdpListener extends Thread {
                     // Bind to UDP discovery port used by the application.
                     socket = new DatagramSocket(12345);
                 } catch (SocketException e) {
-                    System.out.println("SocketException catch !");
+                    LOGGER.error("SocketException catch ! Error code : {}", e.getMessage());
                 }
 
             boolean running = true;
@@ -74,7 +79,7 @@ public class UdpListener extends Thread {
                     // Block until a UDP packet is received.
                     socket.receive(inPacket);
                 } catch (IOException e) {
-                    System.out.println("socket.receive raised an exception!");
+                    LOGGER.error("socket.receive raised an exception! Error code : {}", e.getMessage());
                 }
 
                 // Extract sender address and payload text.
@@ -98,20 +103,20 @@ public class UdpListener extends Thread {
                     //if (!((senderAddress.toString()).equals("/" + addresse))){ // leading slash in senderAddress.toString()
                     if (!(contact.getIpAddress().equals(addresse))){
                         if (receivedMessage.getType().equals("tcpConnection")){ //if the message has this type, then 
-                            System.out.println("adresse sender : " + senderAddress.toString() + " et mon adresse : /" + addresse + " et l'adresse dans le pqt : " + contact.getIpAddress());
+                            LOGGER.info("adresse sender : " + senderAddress.toString() + " et mon adresse : /" + addresse + " et l'adresse dans le pqt : " + contact.getIpAddress());
                             for (Observer obs : this.observers){
                                 obs.handle(contact.getInetAddress(),contact.getTcpPortInt());
                             }
                         }else {
-                            System.out.println("Nous sommes connectés avec l'utilsateur dont l'id est : " + receivedMessage.getAuthorId() + " le type de message est : " + receivedMessage.getType() + " à l'heure : " + receivedMessage.getTimestamp());
-                            System.out.println("son adresse IP est : " + senderAddress.toString());
+                            LOGGER.info("Nous sommes connectés avec l'utilsateur dont l'id est : " + receivedMessage.getAuthorId() + " le type de message est : " + receivedMessage.getType() + " à l'heure : " + receivedMessage.getTimestamp());
+                            LOGGER.info("son adresse IP est : " + senderAddress.toString());
                             // Delegate message parsing and handling.
                             Gestion_r message = new Gestion_r(received);
                             message.analyse();
                         }
                     }
                 } catch (Exception e){
-                    System.out.println("erreur lors de la reception d'un message udp");
+                    LOGGER.error("erreur lors de la reception d'un message udp. Error code: {}", e.getMessage());
                 }
 
             }

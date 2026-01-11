@@ -8,6 +8,9 @@ import java.net.SocketException;
 import java.net.UnknownHostException;
 import java.nio.charset.StandardCharsets;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 /**
  * Utility class for sending UDP discovery messages.
  *
@@ -21,6 +24,9 @@ import java.nio.charset.StandardCharsets;
  * @since 1.0
  */
 public class Udp {
+
+    private static final Logger LOGGER = LogManager.getLogger(Udp.class);
+
 
     /**
      * Send a UDP message containing the specified message to the given IP address.
@@ -39,7 +45,7 @@ public class Udp {
             socket = new DatagramSocket(12346);
         } catch (SocketException e) {
             // Log the socket creation failure. We return early because socket is required for sending.
-            System.out.println("SocketException catch for the sender socket !");
+            LOGGER.info("SocketException catch for the sender socket !");
         }
         
         // If the socket was not created, exit the method to avoid NullPointerException.
@@ -58,7 +64,7 @@ public class Udp {
             receiverInetAddress = InetAddress.getByName(IP);
         } catch (UnknownHostException e) {
             // Log resolution error and return: we cannot send without a valid destination address.
-            System.out.println("UnknownHostException catched !");
+            LOGGER.error("UnknownHostException catched ! Error code : {}", e.getMessage());
             socket.close();
             return;
         }
@@ -71,12 +77,10 @@ public class Udp {
             // Send the UDP packet. Any IO errors are logged.
             socket.send(outPacket);
         } catch (IOException e) {
-            System.out.println("We catched and exception for socket.send !");
+            LOGGER.error("We catched and exception for socket.send ! Error code : {}", e.getMessage());
         }
         
         // Always close the socket to free the local port and resources.
         socket.close();
     }
-
-
 }

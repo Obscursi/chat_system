@@ -7,9 +7,13 @@ import java.sql.ResultSet;
 import java.sql.Statement;
 import java.time.LocalTime;
 
-
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class Databasesql {
+
+   private static final Logger LOGGER = LogManager.getLogger(Databasesql.class);
+
 
    public static void createDiscussionTable(Long contactID) {
       Connection c = null;
@@ -18,7 +22,7 @@ public class Databasesql {
       try {
          Class.forName("org.sqlite.JDBC");
          c = DriverManager.getConnection("jdbc:sqlite:database.db");
-         System.out.println("Opened database successfully");
+         LOGGER.info("Opened database successfully");
 
          stmt = c.createStatement();
          String sql = "CREATE TABLE IF NOT EXISTS discussion_" + contactID + " (" + 
@@ -31,10 +35,10 @@ public class Databasesql {
          stmt.close();
          c.close();
       } catch ( Exception e ) {
-         System.err.println( e.getClass().getName() + ": " + e.getMessage() );
+         LOGGER.error( e.getClass().getName() + ": " + e.getMessage() );
          System.exit(0);
       }
-      System.out.println("Table created successfully");
+      LOGGER.info("Table created successfully");
    }
 
    public static void insertDiscussion(Long ID, String expediteur, String Message, LocalTime timestamp) {
@@ -46,7 +50,7 @@ public class Databasesql {
          Class.forName("org.sqlite.JDBC");
          c = DriverManager.getConnection("jdbc:sqlite:database.db");
          c.setAutoCommit(false);
-         System.out.println("Opened database successfully");
+         LOGGER.info("Opened database successfully");
 
          // 1. Correction du nom de colonne : id_contact (et non is_contact)
          // 2. Utilisation de '?' pour les variables (plus sûr)
@@ -67,11 +71,11 @@ public class Databasesql {
          c.commit();
          c.close();
       } catch ( Exception e ) {
-         System.err.println( e.getClass().getName() + ": " + e.getMessage() );
+         LOGGER.error( e.getClass().getName() + ": " + e.getMessage() );
          // Evitez System.exit(0) ici, sinon toute l'interface se ferme à la moindre erreur SQL
          e.printStackTrace(); 
       }
-      System.out.println("Records created successfully");
+      LOGGER.info("Records created successfully");
    }
 
 
@@ -84,18 +88,17 @@ public class Databasesql {
       Class.forName("org.sqlite.JDBC");
       c = DriverManager.getConnection("jdbc:sqlite:database.db");
       c.setAutoCommit(false);
-      System.out.println("Opened database successfully");
+      LOGGER.info("Opened database successfully");
 
       stmt = c.createStatement();
       rs = stmt.executeQuery( "SELECT * FROM discussion_" + id_contact + ";" );
       
 
    } catch ( Exception e ) {
-      System.err.println( e.getClass().getName() + ": " + e.getMessage() );
+      LOGGER.error( e.getClass().getName() + ": " + e.getMessage() );
       System.exit(0);
    }
-   System.out.println("Operation done successfully");
-   System.out.println("BOOOUG");
+   LOGGER.info("Operation done successfully");
    return rs;
   }
 
@@ -107,7 +110,7 @@ public class Databasesql {
          Class.forName("org.sqlite.JDBC");
          c = DriverManager.getConnection("jdbc:sqlite:database.db");
          c.setAutoCommit(false);
-         System.out.println("Opened database successfully");
+         LOGGER.info("Opened database successfully");
 
          stmt = c.createStatement();
          String sql = "DELETE from discussion_" + id_contact + " where date_envoi=" + timestamp +";";
@@ -116,9 +119,9 @@ public class Databasesql {
          stmt.close();
          c.close();
       } catch ( Exception e ) {
-         System.err.println( e.getClass().getName() + ": " + e.getMessage() );
+         LOGGER.error( e.getClass().getName() + ": " + e.getMessage() );
          System.exit(0);
       }
-      System.out.println("Operation done successfully");
+      LOGGER.info("Operation done successfully");
    }
 }

@@ -13,13 +13,13 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.SwingUtilities;
 
-import fr.insa.gei.application.People_Manager.User_Manager.Contact;
 import fr.insa.gei.application.People_Manager.User_Manager.User;
-import fr.insa.gei.application.databases.DatabaseContactList;
 import fr.insa.gei.application.databases.Databasesql;
 import fr.insa.gei.application.network.Contact_Discovery.Udp;
-import fr.insa.gei.application.network.manager.ThreadManager;
 import fr.insa.gei.application.network.messages.GenerateMessages;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 
 public class mainFrame extends JFrame{
@@ -32,6 +32,9 @@ public class mainFrame extends JFrame{
     private final JLabel name = new JLabel();
     private final HashMap<Long, JButton> mapBoutons = new HashMap<>();
     private final User user;
+
+    private static final Logger LOGGER = LogManager.getLogger(mainFrame.class);
+
 
     public  mainFrame(User moi){
         // Create and set up the window.
@@ -84,7 +87,7 @@ public class mainFrame extends JFrame{
     }
 
     private void traiterDonneesRecues(String texte){
-        System.out.println("Donnée reçue : " + texte);
+        LOGGER.info("Donnée reçue : " + texte);
         name.setText(texte);
         getContentPane().add(name, BorderLayout.NORTH);
         this.revalidate();
@@ -92,7 +95,7 @@ public class mainFrame extends JFrame{
     }
 
     private void quit(){
-        System.out.println("Goodbye !!");
+        LOGGER.info("Goodbye !!");
         try{
             Udp.sendMessage(GenerateMessages.gen_message_udp("Disconnect"), "255.255.255.255");
         }catch(Exception e){}

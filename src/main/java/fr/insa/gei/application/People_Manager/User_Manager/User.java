@@ -6,7 +6,6 @@ import java.util.Enumeration;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import fr.insa.gei.application.Gestion_r;
 
 /**
  * Representation of a local application user using the Singleton Enum pattern.

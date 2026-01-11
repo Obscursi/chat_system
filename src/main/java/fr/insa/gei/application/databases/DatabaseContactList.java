@@ -9,7 +9,13 @@ import fr.insa.gei.application.Main;
 import fr.insa.gei.application.People_Manager.User_Manager.Contact;
 import fr.insa.gei.application.People_Manager.User_Manager.ContactNotFound;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 public class DatabaseContactList {
+
+   private static final Logger LOGGER = LogManager.getLogger(DatabaseContactList.class);
+
 
     private static int numberOfContactsConnected = 0;
     
@@ -119,7 +125,7 @@ public class DatabaseContactList {
     public static void viewContact(){
 
         for (Contact contact : contactList) {
-            System.out.println(contact);
+            LOGGER.info(contact);
         }
 
     }

@@ -75,27 +75,26 @@ public class TcpManager {
 
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
-                System.err.println("L'attente de connexion a été interrompue.");
+                LOGGER.error("L'attente de connexion a été interrompue. Error code : {}", e.getMessage());
                 return;
             } catch (Exception e) {
-                System.err.println("Erreur lors de l'initialisation UDP : " + e.getMessage());
+                LOGGER.error("Erreur lors de l'initialisation UDP : " + e.getMessage());
             }
 
             try (Socket socket = new Socket(address, port)) {
                 
-                System.out.println("Connecté au serveur !");
+                LOGGER.info("Connecté au serveur !");
 
                 
                 PrintWriter out = new PrintWriter(socket.getOutputStream(), true); //to send text properly in TCP
                     
                 out.println(Message); //send the message
                 out.flush(); //security so that it sends the message (even "")
-                System.out.println("Message envoyé : " + Message);
+                LOGGER.info("Message envoyé : " + Message);
 
 
             } catch (IOException e) {
-                System.out.println(e);
-                System.err.println("Erreur dans le thread de discussion client ");
+                LOGGER.error("Erreur dans le thread de discussion client. Error code : {}", e.getMessage());
             }
     }
     
