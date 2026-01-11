@@ -13,8 +13,7 @@ public class ThreadManager{
     }
     
 
-    public static Thread addDiscussionServerThread(int port){ //address en String car plus simple car déjà en String dans Contact
-        
+    public static Thread addDiscussionServerThread(int port){
 
         Runnable tcpDiscussion = () -> TcpManager.runServerTcp(port);
 
@@ -25,7 +24,7 @@ public class ThreadManager{
     }
 
     public static void interruptThread(Thread thread){
-        thread.interrupt(); //attention memory leak ici, il faudrait faire un finaly pour libérer la mémoire correctement
+        thread.interrupt();
     }
 
 } 
