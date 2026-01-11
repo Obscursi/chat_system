@@ -3,11 +3,16 @@ package fr.insa.gei.application.People_Manager.User_Manager;
 import java.net.NetworkInterface;
 import java.util.Enumeration;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+import fr.insa.gei.application.Gestion_r;
+
 /**
  * Representation of a local application user using the Singleton Enum pattern.
  */
 public enum User { //enum is threadsafe by nature
-    
+ 
     
     INSTANCE;
 
@@ -30,6 +35,8 @@ public enum User { //enum is threadsafe by nature
     * Unique id based on the MAC address
     */
     private final long userId = generateUserId();
+
+    private static final Logger LOGGER = LogManager.getLogger(User.class);
 
 
     // --- Getters & Setters (Thread-Safe) ---
@@ -88,10 +95,10 @@ public enum User { //enum is threadsafe by nature
                 }
             }
         } catch (Exception e) {
-            System.out.println("erreur dans generateUserId()");
+            LOGGER.error("Erreur dans generateUserId() code : {}",e.getMessage());
         }
         
-        System.err.println("aucune MAC trouvée !!");
+        LOGGER.error("Aucune adresse MAC trouvée !!");
         return 0;
 
     }

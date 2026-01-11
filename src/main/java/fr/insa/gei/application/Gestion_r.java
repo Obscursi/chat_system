@@ -141,7 +141,7 @@ public class Gestion_r {
     private void Ack() {
         User.INSTANCE.setIsConnected(true);
         DatabaseContactList.addContact(new Contact(message)); 
-        System.out.println("On est co");
+        //System.out.println("On est co");
 
 
         DatabaseContactList.viewContact();

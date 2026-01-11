@@ -3,7 +3,11 @@ package fr.insa.gei.application.network;
 import java.util.ArrayList;
 import java.util.List;
 
+import fr.insa.gei.application.People_Manager.User_Manager.User;
 import fr.insa.gei.application.network.messages.Message;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class Discussion {
 
@@ -11,7 +15,10 @@ public class Discussion {
 
     private final int idOfDiscussion;
     private final List<Message> messages = new ArrayList<Message>();
-    private long idOfContact; 
+    private long idOfContact;
+    
+    private static final Logger LOGGER = LogManager.getLogger(Discussion.class);
+
 
     public Discussion(long idOfContact) {
         numberOfDiscussions++;
@@ -51,15 +58,15 @@ public class Discussion {
      * Affiche tous les messages de la discussion
      */
     public void displayDiscussion() {
-        System.out.println("Discussion #" + idOfDiscussion);
+        LOGGER.info("Discussion #{}", idOfDiscussion);
 
         if (messages.isEmpty()) {
-            System.out.println("(Aucun message)");
+            LOGGER.info("Aucun message reçu");
             return;
         }
 
         for (Message message : messages) {
-            System.out.println(message);
+            LOGGER.info(message);
         }
     }
 
