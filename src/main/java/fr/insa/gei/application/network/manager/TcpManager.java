@@ -7,15 +7,14 @@ import java.io.PrintWriter;
 import java.net.ServerSocket;
 import java.net.Socket;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import fr.insa.gei.application.GUI.WindowManager;
 import fr.insa.gei.application.People_Manager.User_Manager.ContactNotFound;
-import fr.insa.gei.application.People_Manager.User_Manager.User;
 import fr.insa.gei.application.databases.DatabaseContactList;
 import fr.insa.gei.application.network.Contact_Discovery.Udp;
 import fr.insa.gei.application.network.messages.GenerateMessages;
-
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 public class TcpManager {
 
@@ -26,6 +25,8 @@ public class TcpManager {
         // 1. ServerSocket : C'est l'objet qui "écoute" le réseau
             try (ServerSocket serverSocket = new ServerSocket(port)) {
                 
+                serverSocket.setSoTimeout(10000); // throw SocketTimeoutException after 10s if the Client is still not connected
+
                 LOGGER.info("[Serveur] En attente d'un client...");
 
                 // 2. accept() : C'est BLOQUANT. Le thread s'arrête ici jusqu'à ce qu'un client se connecte.
@@ -80,7 +81,6 @@ public class TcpManager {
                 System.err.println("Erreur lors de l'initialisation UDP : " + e.getMessage());
             }
 
-            // Le try-with-resources (les parenthèses) ferme automatiquement le socket à la fin ou en cas d'erreur
             try (Socket socket = new Socket(address, port)) {
                 
                 System.out.println("Connecté au serveur !");

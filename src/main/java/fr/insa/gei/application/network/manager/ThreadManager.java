@@ -1,19 +1,5 @@
 package fr.insa.gei.application.network.manager;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.io.PrintWriter;
-import java.net.ServerSocket;
-import java.net.Socket;
-
-import fr.insa.gei.application.GUI.WindowManager;
-import fr.insa.gei.application.People_Manager.User_Manager.ContactNotFound;
-import fr.insa.gei.application.databases.DatabaseContactList;
-import fr.insa.gei.application.network.Contact_Discovery.Udp;
-import fr.insa.gei.application.network.messages.GenerateMessages;
-import fr.insa.gei.application.network.manager.TcpManager;
-
 
 public class ThreadManager{
 
