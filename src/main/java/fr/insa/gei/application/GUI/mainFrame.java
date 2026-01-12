@@ -61,13 +61,36 @@ public class mainFrame extends JFrame{
         });
         
         JButton changeButton = new JButton("Changer de Pseudo");
+        JButton testButton = new JButton("test");
 
         changeButton.addActionListener(e -> change());
+
+        testButton.addActionListener(e -> {
+            testButton.setEnabled(false);
+
+            JFrame frame = new chatFrame("contactName", (long)0111);
+
+            
+            
+            // 3. Ajouter l'écouteur pour réactiver le bouton à la fermeture
+            frame.addWindowListener(new java.awt.event.WindowAdapter() {
+                @Override
+                public void windowClosed(java.awt.event.WindowEvent e) {
+                    // Se déclenche quand la fenêtre est détruite
+                    testButton.setEnabled(true);
+                    WindowManager.unregister("0111");
+                }
+
+            });
+
+            frame.setVisible(true);
+        });
 
         
         JPanel footer = new JPanel(new FlowLayout());
 
         footer.add(changeButton);
+        footer.add(testButton);
 
         getContentPane().add(footer, BorderLayout.PAGE_END);
 
