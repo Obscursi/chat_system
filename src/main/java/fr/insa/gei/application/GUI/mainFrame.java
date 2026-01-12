@@ -60,16 +60,13 @@ public class mainFrame extends JFrame{
             auto.setVisible(true);
         });
         
-        JButton quitButton = new JButton("Quitter");
         JButton changeButton = new JButton("Changer de Pseudo");
 
         changeButton.addActionListener(e -> change());
-        quitButton.addActionListener(e -> quit());
 
         
         JPanel footer = new JPanel(new FlowLayout());
 
-        footer.add(quitButton);
         footer.add(changeButton);
 
         getContentPane().add(footer, BorderLayout.PAGE_END);
@@ -89,7 +86,12 @@ public class mainFrame extends JFrame{
     private void traiterDonneesRecues(String texte){
         LOGGER.info("Donnée reçue : " + texte);
         name.setText(texte);
-        getContentPane().add(name, BorderLayout.NORTH);
+
+        JPanel headerPanel = new JPanel();
+
+        headerPanel.add(name);
+
+        getContentPane().add(headerPanel, BorderLayout.NORTH);
         this.revalidate();
         this.repaint();
     }
@@ -119,7 +121,7 @@ public class mainFrame extends JFrame{
         }
 
         
-        JButton btn = new JButton("Ouvrir " + contactName);
+        JButton btn = new JButton("Ouvrir la discussion avec " + contactName);
         Databasesql.createDiscussionTable(contactID);
     
         btn.addActionListener(e -> {
