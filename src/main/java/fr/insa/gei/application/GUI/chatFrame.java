@@ -97,7 +97,7 @@ public class chatFrame extends JFrame implements updatableWindows {
         getContentPane().add(inputPanel, BorderLayout.SOUTH);
 
         // --- CHARGEMENT HISTORIQUE ---
-        //loadHistory();
+        loadHistory();
 
         pack();
     }
@@ -111,9 +111,9 @@ public class chatFrame extends JFrame implements updatableWindows {
                 
                 // Récupération du timestamp si dispo dans la DB (sinon heure actuelle par défaut)
                 // Assumons que vous pouvez récupérer l'heure, sinon on met null pour l'instant
-                // String timeStr = rs.getString("timestamp"); 
-                // LocalTime time = ... conversion ...
-                LocalTime time = LocalTime.now(); // Placeholder si pas de colonne heure dans votre selectDiscussion
+                String timeStr = rs.getString("date_envoi"); 
+                LocalTime time = LocalTime.parse(timeStr);
+                // LocalTime time = LocalTime.now(); // Placeholder si pas de colonne heure dans votre selectDiscussion
 
                 boolean isMe = expediteur.equals("user");
                 addBubble(message, time, isMe);
