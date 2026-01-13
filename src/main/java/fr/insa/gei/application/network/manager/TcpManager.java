@@ -20,7 +20,7 @@ import fr.insa.gei.application.network.messages.GenerateMessages;
 public class TcpManager {
 
     private static final Logger LOGGER = LogManager.getLogger(TcpManager.class);
-    private static final int SERVER_TIMEOUT_MS = 10000;
+    private static final int SERVER_TIMEOUT_MS = 5000;
     private static final int CLIENT_CONNECTION_DELAY_MS = 500;
 
     public static void runServerTcp(int port){
@@ -57,7 +57,7 @@ public class TcpManager {
                     LOGGER.info("[Serveur] Le client s'est déconnecté.");
                     // Le try-with-resources fermera le ServerSocket à la fin du bloc
                 }catch (SocketTimeoutException e) {
-                    LOGGER.info("[Serveur TCP] Timeout : Personne ne s'est connecté après 10s.");
+                    LOGGER.info("[Serveur TCP] Timeout : Personne ne s'est connecté après 5s.");
                 }catch (IOException r){
                     LOGGER.error("[Serveur TCP] Erreur. Error code : {}", r.getMessage());
                 }
