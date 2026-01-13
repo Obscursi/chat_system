@@ -35,6 +35,9 @@ public class DatabaseContactList {
         numberOfContactsConnected++;
         contactList.add(contact);
         Main.app.addContact(contact.getName(), contact.getContactId());
+        Main.app.addNotification("Ajout d'un nouveau contact : " + contact.getName());
+        Main.app.revalidate();
+        Main.app.repaint();
     }
 
 
@@ -57,7 +60,7 @@ public class DatabaseContactList {
         throw new ContactNotFound(contactId);
     }
 
-    public void changeNameOfContact(long contactId, String newName) throws ContactNotFound {
+    public static void changeNameOfContact(long contactId, String newName) throws ContactNotFound {
 
         Iterator<Contact> iterator = contactList.iterator();
 
@@ -70,6 +73,7 @@ public class DatabaseContactList {
 
                 Main.app.supprimerContact(contact_id); //for the gui
                 Main.app.addContact(newName, contact_id); //for the gui
+                Main.app.addNotification("Attention changement de nom !! " + contact.getName() + " --> " + newName);
                 Main.app.revalidate();
                 Main.app.repaint();
                 return;                 //to avoid looking at the entire list

@@ -118,13 +118,21 @@ public class Gestion_r {
 
         } else {
             try {
-                // Accept the connection and notify the sender with an Ack.
-                String m = GenerateMessages.gen_message_udp("Ack");
-                Udp.sendMessage(m, tab[2]);
-                DatabaseContactList.addContact(new Contact(message)); // à changer avec un contact qui sera une variable de la classe
 
-                // Update local contact list wi
-                DatabaseContactList.viewContact();
+                if (DatabaseContactList.isContactIn(contact.getContactId())){
+                    String m = GenerateMessages.gen_message_udp("Ack");
+                    Udp.sendMessage(m, tab[2]);
+                    DatabaseContactList.changeNameOfContact(contact.getContactId(), tab[1]);
+                }else{
+
+                    // Accept the connection and notify the sender with an Ack.
+                    String m = GenerateMessages.gen_message_udp("Ack");
+                    Udp.sendMessage(m, tab[2]);
+                    DatabaseContactList.addContact(new Contact(message)); // à changer avec un contact qui sera une variable de la classe
+
+                    // Update local contact list wi
+                    DatabaseContactList.viewContact();
+                }
             } catch (Exception e) {
                 // Silent failure handling for network operations.
             }
