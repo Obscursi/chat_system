@@ -4,22 +4,22 @@ import java.net.InetAddress;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import fr.insa.gei.application.Main;
 import fr.insa.gei.application.People_Manager.User_Manager.Contact;
 import fr.insa.gei.application.People_Manager.User_Manager.ContactNotFound;
 
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-
 public class DatabaseContactList {
 
-   private static final Logger LOGGER = LogManager.getLogger(DatabaseContactList.class);
-
+    private static final Logger LOGGER = LogManager.getLogger(DatabaseContactList.class);
 
     private static int numberOfContactsConnected = 0;
     
-    private static List<Contact> contactList = new ArrayList<>();
+    private static List<Contact> contactList = new CopyOnWriteArrayList<>(); //not an ArrayList for the ThreadSafety
 
     public static Contact getContact (long contactId) throws ContactNotFound{
 
@@ -53,7 +53,6 @@ public class DatabaseContactList {
         }
 
         Main.app.supprimerContact(contactId);
-
         throw new ContactNotFound(contactId);
     }
 
@@ -70,8 +69,8 @@ public class DatabaseContactList {
 
                 Main.app.supprimerContact(contact_id); //for the gui
                 Main.app.addContact(newName, contact_id); //for the gui
-                Main.app.revalidate();
-                Main.app.repaint();
+                Main.app.revalidate();  //for the gui
+                Main.app.repaint(); //for the gui
                 return;                 //to avoid looking at the entire list
             }
         }
