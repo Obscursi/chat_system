@@ -6,6 +6,7 @@ import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.net.SocketTimeoutException;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -19,13 +20,14 @@ import fr.insa.gei.application.network.messages.GenerateMessages;
 public class TcpManager {
 
     private static final Logger LOGGER = LogManager.getLogger(TcpManager.class);
-
+    private static final int SERVER_TIMEOUT_MS = 10000;
+    private static final int CLIENT_CONNECTION_DELAY_MS = 500;
 
     public static void runServerTcp(int port){
         // 1. ServerSocket : C'est l'objet qui "écoute" le réseau
             try (ServerSocket serverSocket = new ServerSocket(port)) {
                 
-                serverSocket.setSoTimeout(10000); // throw SocketTimeoutException after 10s if the Client is still not connected
+                serverSocket.setSoTimeout(SERVER_TIMEOUT_MS); // throw SocketTimeoutException after 10s if the Client is still not connected
 
                 LOGGER.info("[Serveur] En attente d'un client...");
 
@@ -54,24 +56,26 @@ public class TcpManager {
 
                     LOGGER.info("[Serveur] Le client s'est déconnecté.");
                     // Le try-with-resources fermera le ServerSocket à la fin du bloc
-                }catch (Exception r){
+                }catch (SocketTimeoutException e) {
+                    LOGGER.info("[Serveur TCP] Timeout : Personne ne s'est connecté après 10s.");
+                }catch (IOException r){
                     LOGGER.error("[Serveur TCP] Erreur. Error code : {}", r.getMessage());
                 }
                 
 
-            } catch (Exception r) {
+            } catch (IOException r) {
                 LOGGER.error("[Serveur TCP] Erreur. Error code : {}", r.getMessage());
             }
     }
 
-    public static void runClientTcp(String address, int port, String Message){
-        System.out.println("Envoie du message udp de connexion..");
+    public static void runClientTcp(String address, int port, String messageToSend){
+        LOGGER.info("Envoie du message udp de connexion..");
 
             try { 
                 String message = GenerateMessages.gen_message_for_tcp("tcpConnection", port);
                 Udp.sendMessage(message, address); //Envoi de la demande de connexion (UDP)
 
-                Thread.sleep(500);//on laissee le temps au server d'écouter
+                Thread.sleep(CLIENT_CONNECTION_DELAY_MS);//we let the time for the server to be ready for the tcp connection
 
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
@@ -88,9 +92,9 @@ public class TcpManager {
                 
                 PrintWriter out = new PrintWriter(socket.getOutputStream(), true); //to send text properly in TCP
                     
-                out.println(Message); //send the message
+                out.println(messageToSend); //send the message
                 out.flush(); //security so that it sends the message (even "")
-                LOGGER.info("Message envoyé : " + Message);
+                LOGGER.info("Message envoyé : " + messageToSend);
 
 
             } catch (IOException e) {
