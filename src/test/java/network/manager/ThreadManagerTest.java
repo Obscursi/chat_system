@@ -1,50 +1,84 @@
 package network.manager;
 
-import java.util.concurrent.atomic.AtomicBoolean;
-
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import fr.insa.gei.application.network.manager.ThreadManager;
 import org.junit.jupiter.api.Test;
 
-import fr.insa.gei.application.network.manager.ThreadManager;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
 
-class ThreadManagerTest {
+import static org.junit.jupiter.api.Assertions.*;
+
+class ThreadManagerTestSimple {
 
     @Test
-    void testStartThread() throws InterruptedException {
-        
-        AtomicBoolean verif = new AtomicBoolean(false);
-        
-        Runnable fausseTacheReseau = () -> {
-            verif.set(true); //changing the value of the boolean 
+    void testStartThreadNominal() throws InterruptedException {
+
+        AtomicBoolean taskDone = new AtomicBoolean(false);
+
+        Runnable simpleTask = () -> {
+            taskDone.set(true); //we set the boolean to true
         };
 
-        Thread thread = ThreadManager.startThread(fausseTacheReseau);
+        Thread thread = ThreadManager.startThread(simpleTask);
 
-        assertNotNull(thread, "Le thread ne doit pas être null");
-        assertTrue(thread.isAlive() || verif.get(), "Le thread doit avoir démarré");
+        thread.join(2000);
 
-        thread.join(1000);
-
-        assertTrue(verif.get(), "La tâche injectée aurait dû être exécutée"); //checking if the boolean is true or not
+        assertTrue(taskDone.get(), "La tâche aurait dû passer le booléen à true");
     }
 
     @Test
-    void testInterruptThread() {
-        // Création d'un thread qui dort
+    void testStartThreadException() throws InterruptedException {
+        AtomicReference<Throwable> errorCaught = new AtomicReference<>();
+
+        Runnable tacheKiPlante = () -> {
+            try {
+                Thread.sleep(500); //to let the UncaughtExceptionHandler get caught
+            } catch (InterruptedException e) {
+            }
+            throw new RuntimeException("Boum !");
+        };
+
+        Thread thread = ThreadManager.startThread(tacheKiPlante);
+
+        thread.setUncaughtExceptionHandler((t, e) -> errorCaught.set(e)); //we get there before the task because of the sleep
+
+        thread.join(1000); //we let the thread finish (should crash)
+
+        assertNotNull(errorCaught.get(), "L'exception aurait dû être récupérée");
+        assertEquals("Boum !", errorCaught.get().getMessage());
+    }
+
+    @Test
+    void testInterruptThread() throws InterruptedException {
+
         Thread thread = ThreadManager.startThread(() -> {
             try {
-                Thread.sleep(3000);
+                Thread.sleep(5000);
             } catch (InterruptedException e) {
-                // Interruption réussie
+                //we should get an interruption
             }
         });
 
-        // On l'interrompt
-        ThreadManager.interruptThread(thread);
+        Thread.sleep(50); 
+        assertTrue(thread.isAlive());
 
+        ThreadManager.interruptThread(thread); //interrupt the Thread
 
-        assertTrue(thread.isInterrupted() || !thread.isAlive()); //we verify both because isInterrupted can be false if the thread is dead
-        System.out.println("");
+        thread.join(1000);
+
+        assertFalse(thread.isAlive(), "Le thread aurait dû s'arrêter après l'interruption"); //should be dead
+    }
+
+    @Test
+    void testEdgeCasesNulls() {        
+        
+        assertDoesNotThrow(() -> {
+            Thread t = ThreadManager.startThread(null);
+            t.join();
+        });
+
+        assertDoesNotThrow(() -> {
+            ThreadManager.interruptThread(null);
+        });
     }
 }
