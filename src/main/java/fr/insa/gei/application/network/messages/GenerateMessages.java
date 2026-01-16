@@ -4,6 +4,7 @@ package fr.insa.gei.application.network.messages;
 import java.net.InetSocketAddress;
 import java.net.Socket;
 import java.time.LocalTime;
+import java.util.concurrent.ThreadLocalRandom;
 
 import fr.insa.gei.application.People_Manager.User_Manager.User;
 
@@ -63,7 +64,8 @@ public class GenerateMessages {
         String addresse = socket1.getLocalAddress().getHostAddress();
 
         // Obtain the TCP port where this user is listening (from the user object).
-        String port = User.INSTANCE.getTcpPort();
+        int randomPort = ThreadLocalRandom.current().nextInt(1024, 65001);
+        String port = Integer.toString(randomPort);
 
         // Store the resolved local address for other modules to consult.
         address = addresse;
