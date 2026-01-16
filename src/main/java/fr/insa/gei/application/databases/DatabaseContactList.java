@@ -115,26 +115,6 @@ public class DatabaseContactList {
     }
 
     /**
-     * Checks if a specific contact is currently marked as connected.
-     *
-     * @param contactId The unique identifier of the contact to check.
-     * @return {@code true} if the contact exists and is connected; {@code false} otherwise.
-     * @throws ContactNotFound If the contact ID does not exist in the database.
-     */
-    public boolean isContactConnected(long contactId) throws ContactNotFound{
-
-        for (Contact contact : contactList) {
-            if (contact.getContactId()==contactId && contact.getIsConnected()){
-                return true;
-            }else if (contact.getContactId()==contactId){
-                return false;
-            }
-        }
-
-        throw new ContactNotFound(contactId);
-    }
-
-    /**
      * Verifies if a contact exists in the database.
      *
      * @param contactId The unique identifier to search for.

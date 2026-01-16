@@ -41,11 +41,11 @@ public class Databasesql {
 
          stmt = c.createStatement();
          String sql = "CREATE TABLE IF NOT EXISTS chat_" + contactID + " (" + 
-             "id_contact INTEGER NOT NULL, " + // ID manuel (Ordre corrigé)
-             "sender VARCHAR(50) NOT NULL, " +
-             "content TEXT NOT NULL, " +
-             "timestamp TIMESTAMP PRIMARY KEY NOT NULL" + // Date manuelle (Plus de Default, plus de PK)
-             ");";
+            "idContact INTEGER NOT NULL, " + // ID manuel (Ordre corrigé)
+            "sender VARCHAR(50) NOT NULL, " +
+            "content TEXT NOT NULL, " +
+            "timestamp TIMESTAMP PRIMARY KEY NOT NULL" + // Date manuelle (Plus de Default, plus de PK)
+            ");";
          stmt.executeUpdate(sql);
          stmt.close();
          c.close();
@@ -77,7 +77,7 @@ public class Databasesql {
          c.setAutoCommit(false);
          LOGGER.info("Opened database successfully");
 
-         String sql = "INSERT INTO chat_" + ID +  " (id_contact, sender, content, timestamp) " +
+         String sql = "INSERT INTO chat_" + ID +  " (idContact, sender, content, timestamp) " +
                      "VALUES (?, ?, ?, ?)"; 
 
          pstmt = c.prepareStatement(sql);
@@ -107,11 +107,11 @@ public class Databasesql {
     * opening a chat window.
     * </p>
     *
-    * @param id_contact The unique identifier of the contact whose history is requested.
+    * @param idContact The unique identifier of the contact whose history is requested.
     * @return A {@link ResultSet} containing all messages exchanged with this contact, 
     * or null if an error occurs.
     */
-   public static ResultSet selectChat(Long id_contact) {
+   public static ResultSet selectChat(Long idContact) {
 
    Connection c = null;
    Statement stmt = null;
@@ -123,7 +123,7 @@ public class Databasesql {
       LOGGER.info("Opened database successfully");
 
       stmt = c.createStatement();
-      rs = stmt.executeQuery( "SELECT * FROM chat_" + id_contact + ";" );
+      rs = stmt.executeQuery( "SELECT * FROM chat_" + idContact + ";" );
       
 
    } catch ( Exception e ) {
@@ -140,10 +140,10 @@ public class Databasesql {
    * Identifies the message to be deleted based on its timestamp.
    * </p>
    *
-   * @param id_contact The unique identifier of the contact (identifies the table).
+   * @param idContact The unique identifier of the contact (identifies the table).
    * @param timestamp  The exact time of the message to be deleted.
    */
-  public static void deleteChat(String id_contact, LocalTime timestamp) {
+  public static void deleteChat(String idContact, LocalTime timestamp) {
       Connection c = null;
       PreparedStatement pstmt = null; 
       
@@ -153,7 +153,7 @@ public class Databasesql {
          c.setAutoCommit(false);
          LOGGER.info("Opened database successfully");
 
-         String sql = "DELETE from chat_" + id_contact + " where timestamp = ?";
+         String sql = "DELETE from chat_" + idContact + " where timestamp = ?";
          
          pstmt = c.prepareStatement(sql);
          
