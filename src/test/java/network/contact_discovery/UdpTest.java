@@ -7,7 +7,7 @@ import java.nio.charset.StandardCharsets;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.Test;
 
-import fr.insa.gei.application.network.Contact_Discovery.Udp;
+import fr.insa.gei.application.network.Contact_Discovery.UdpSender;
 
 class UdpTest {
 
@@ -39,7 +39,7 @@ class UdpTest {
 
         Thread.sleep(100);
 
-        Udp.sendMessage(messageEnvoye, "127.0.0.1");
+        UdpSender.sendMessage(messageEnvoye, "127.0.0.1");
 
         serverThread.join(1000);
 

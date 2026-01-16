@@ -35,8 +35,7 @@ public class Main {
             app = new mainFrame(User.INSTANCE);
             app.setVisible(true);
         });
-
-        //Thread serverThread = LaunchUdpListener.launchUdpListener();
+        
         UdpListener serverThread = null;
 
         try {

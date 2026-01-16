@@ -15,7 +15,7 @@ import org.apache.logging.log4j.Logger;
 import fr.insa.gei.application.GUI.WindowManager;
 import fr.insa.gei.application.People_Manager.User_Manager.ContactNotFound;
 import fr.insa.gei.application.databases.DatabaseContactList;
-import fr.insa.gei.application.network.Contact_Discovery.Udp;
+import fr.insa.gei.application.network.Contact_Discovery.UdpSender;
 import fr.insa.gei.application.network.messages.GenerateMessages;
 
 public class TcpManager {
@@ -75,7 +75,7 @@ public class TcpManager {
             try { 
 
                 String message = GenerateMessages.gen_message_for_tcp("tcpConnection", randomPort);
-                Udp.sendMessage(message, addressIp); //Envoi de la demande de connexion (UDP)
+                UdpSender.sendMessage(message, addressIp); //Envoi de la demande de connexion (UDP)
 
                 Thread.sleep(CLIENT_CONNECTION_DELAY_MS);//we let the time for the server to be ready for the tcp connection
 

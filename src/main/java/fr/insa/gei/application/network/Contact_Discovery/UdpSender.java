@@ -23,9 +23,9 @@ import org.apache.logging.log4j.Logger;
  *
  * @since 1.0
  */
-public class Udp {
+public class UdpSender {
 
-    private static final Logger LOGGER = LogManager.getLogger(Udp.class);
+    private static final Logger LOGGER = LogManager.getLogger(UdpSender.class);
 
 
     /**

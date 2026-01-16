@@ -8,7 +8,7 @@ import fr.insa.gei.application.People_Manager.User_Manager.Contact;
 import fr.insa.gei.application.People_Manager.User_Manager.ContactNotFound;
 import fr.insa.gei.application.People_Manager.User_Manager.User;
 import fr.insa.gei.application.databases.DatabaseContactList;
-import fr.insa.gei.application.network.Contact_Discovery.Udp;
+import fr.insa.gei.application.network.Contact_Discovery.UdpSender;
 import fr.insa.gei.application.network.messages.GenerateMessages;
 
 /**
@@ -115,7 +115,7 @@ public class Gestion_r {
             try {
                 String m = GenerateMessages.gen_message_udp("Reject");
                 // Send rejection to the sender IP (tab[2]).
-                Udp.sendMessage(m, tab[2]);
+                UdpSender.sendMessage(m, tab[2]);
             } catch (Exception e) {
                 // Intentionally silent: networking failures are not escalated here.
             }
@@ -125,13 +125,13 @@ public class Gestion_r {
 
                 if (DatabaseContactList.isContactIn(contact.getContactId())){
                     String m = GenerateMessages.gen_message_udp("Ack");
-                    Udp.sendMessage(m, tab[2]);
+                    UdpSender.sendMessage(m, tab[2]);
                     DatabaseContactList.changeNameOfContact(contact.getContactId(), tab[1]);
                 }else{
 
                     // Accept the connection and notify the sender with an Ack.
                     String m = GenerateMessages.gen_message_udp("Ack");
-                    Udp.sendMessage(m, tab[2]);
+                    UdpSender.sendMessage(m, tab[2]);
                     DatabaseContactList.addContact(new Contact(message)); // à changer avec un contact qui sera une variable de la classe
 
                     // Update local contact list wi

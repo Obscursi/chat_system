@@ -14,12 +14,12 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
-import fr.insa.gei.application.People_Manager.User_Manager.User;
-import fr.insa.gei.application.network.Contact_Discovery.Udp;
-import fr.insa.gei.application.network.messages.GenerateMessages;
-
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+
+import fr.insa.gei.application.People_Manager.User_Manager.User;
+import fr.insa.gei.application.network.Contact_Discovery.UdpSender;
+import fr.insa.gei.application.network.messages.GenerateMessages;
 
 public class popupId extends JDialog {
 
@@ -56,7 +56,7 @@ public class popupId extends JDialog {
                 user.setName(texteSaisi);
 
                 try {
-                    Udp.sendMessage(GenerateMessages.gen_message_udp("Connect"), "255.255.255.255");
+                    UdpSender.sendMessage(GenerateMessages.gen_message_udp("Connect"), "255.255.255.255");
                 } catch (Exception es) {
                 LOGGER.error("Error, sending connect message. Error code : {}", es.getMessage());
                 }

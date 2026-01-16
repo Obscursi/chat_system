@@ -31,7 +31,7 @@ import org.apache.logging.log4j.Logger;
 
 import fr.insa.gei.application.People_Manager.User_Manager.User;
 import fr.insa.gei.application.databases.Databasesql;
-import fr.insa.gei.application.network.Contact_Discovery.Udp;
+import fr.insa.gei.application.network.Contact_Discovery.UdpSender;
 import fr.insa.gei.application.network.messages.GenerateMessages;
 
 public class mainFrame extends JFrame {
@@ -202,7 +202,7 @@ public class mainFrame extends JFrame {
     public void quit() {
         LOGGER.info("Goodbye !!");
         try {
-            Udp.sendMessage(GenerateMessages.gen_message_udp("Disconnect"), "255.255.255.255");
+            UdpSender.sendMessage(GenerateMessages.gen_message_udp("Disconnect"), "255.255.255.255");
         } catch (Exception e) {
             LOGGER.error("Erreur déconnexion", e);
         }
