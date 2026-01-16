@@ -1,23 +1,38 @@
 package fr.insa.gei.application.GUI;
 
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.GridLayout;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.util.HashMap;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.util.HashMap;
 
-import javax.swing.*;
+import javax.swing.BorderFactory;
+import javax.swing.BoxLayout;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.ScrollPaneConstants;
+import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import fr.insa.gei.application.People_Manager.User_Manager.User;
 import fr.insa.gei.application.databases.Databasesql;
 import fr.insa.gei.application.network.Contact_Discovery.Udp;
 import fr.insa.gei.application.network.messages.GenerateMessages;
-
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 public class mainFrame extends JFrame {
 
@@ -96,7 +111,7 @@ public class mainFrame extends JFrame {
         footer.setBackground(BG_COLOR);
         
         JButton changeButton = createStyledButton("Changer de Pseudo");
-        changeButton.addActionListener(e -> change());
+        changeButton.addActionListener(e -> change("Nouveau Pseudo ?"));
         
         //Bouton de test notification
         JButton testNotifButton = createStyledButton("Test Notif");
@@ -193,13 +208,13 @@ public class mainFrame extends JFrame {
         this.dispose();
     }
 
-    public void change() {
+    public void change(String m) {
         contactsContainer.removeAll();
         mapContactPanels.clear();
         contactsContainer.revalidate();
         contactsContainer.repaint();
 
-        popupId auto = new popupId(this, "Nouveau pseudo ?", this::traiterDonneesRecues, this.user);
+        popupId auto = new popupId(this, m, this::traiterDonneesRecues, this.user);
         setEnabled(false);
         auto.setLocation(this.getX() + 50, this.getY() + 50);
         auto.setVisible(true);
@@ -274,7 +289,10 @@ public class mainFrame extends JFrame {
     }
 
     public void supprimerContact(Long contactID) {
+        LOGGER.info(mapContactPanels.toString());
+        LOGGER.info("test");
         if (mapContactPanels.containsKey(contactID)) {
+            LOGGER.info("Salut");
             JPanel p = mapContactPanels.get(contactID);
             contactsContainer.remove(p);
             mapContactPanels.remove(contactID);

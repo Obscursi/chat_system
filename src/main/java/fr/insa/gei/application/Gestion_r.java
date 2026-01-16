@@ -1,15 +1,15 @@
 package fr.insa.gei.application;
 
 //import fr.insa.gei.application.People_Manager.Contact_Manager.ContactManager;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import fr.insa.gei.application.People_Manager.User_Manager.Contact;
 import fr.insa.gei.application.People_Manager.User_Manager.ContactNotFound;
 import fr.insa.gei.application.People_Manager.User_Manager.User;
 import fr.insa.gei.application.databases.DatabaseContactList;
 import fr.insa.gei.application.network.Contact_Discovery.Udp;
 import fr.insa.gei.application.network.messages.GenerateMessages;
-
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 /**
  * Incoming message handler that parses and processes discovery/connection messages.
@@ -169,6 +169,7 @@ public class Gestion_r {
         // Clear contacts because the remote rejected our name: we will rebuild after reconnect.
         
         DatabaseContactList.emptyContactList();
+        Main.app.change("Votre pseudo est déjà pris, merci d'en prendre un autre.");
         
 
         // Mark as disconnected so UI/logic knows we are not connected.

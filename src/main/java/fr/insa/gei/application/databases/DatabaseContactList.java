@@ -50,12 +50,13 @@ public class DatabaseContactList {
 
             if (contact.getContactId() == contactId) {
                 contact.setIsConnected(false);
-                numberOfContactsConnected--;     
+                numberOfContactsConnected--;
+                Main.app.supprimerContact(contactId);  
                 return;                 //to avoid looking at the entire list
             }
         }
 
-        Main.app.supprimerContact(contactId);
+        
         throw new ContactNotFound(contactId);
     }
 
@@ -68,11 +69,12 @@ public class DatabaseContactList {
 
             if (contact.getContactId() == contactId) {
                 Long contact_id = contact.getContactId();
+                String oldName = contact.getName();
                 contact.setName(newName);
 
                 Main.app.supprimerContact(contact_id); //for the gui
                 Main.app.addContact(newName, contact_id); //for the gui
-                Main.app.addNotification("Attention changement de nom !! " + contact.getName() + " --> " + newName);
+                Main.app.addNotification("Attention changement de nom !! " + oldName + " --> " + newName);
                 Main.app.revalidate();
                 Main.app.repaint();
                 return;                 //to avoid looking at the entire list
