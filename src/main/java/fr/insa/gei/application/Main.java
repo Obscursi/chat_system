@@ -30,7 +30,27 @@ public class Main {
     private static final Logger LOGGER = LogManager.getLogger(Main.class);
 
     public static void main(String[] args) throws IOException {
-        UdpListener serverThread = new UdpListener();
+
+        javax.swing.SwingUtilities.invokeLater(() -> {
+            app = new mainFrame(User.INSTANCE);
+            app.setVisible(true);
+        });
+
+        //Thread serverThread = LaunchUdpListener.launchUdpListener();
+        UdpListener serverThread = null;
+
+        try {
+            serverThread = new UdpListener();
+            // Start the listener thread to receive discovery messages.
+            serverThread.start();
+        }catch (RuntimeException error){
+            LOGGER.error("CRASH parce que le port UDP n'a pas été ouvert");
+            Main.app.showError("UDP Socket Listener Error","Udp port 12345 failed to open");
+            //sleep(5000);
+            Main.app.quit();
+        }catch (Exception e) {
+            LOGGER.error("erreur dans UDP Listener"); //voir s'il n'y pas d'autres erreurs fatales
+        }
 
         serverThread.addObserver(new UdpListener.Observer() {
             @Override
@@ -42,13 +62,7 @@ public class Main {
             }
         });
         
-        // Start the listener thread to receive discovery messages.
-        serverThread.start(); // normally starts a new thread, not the current one
-
-        javax.swing.SwingUtilities.invokeLater(() -> {
-            app = new mainFrame(User.INSTANCE);
-            app.setVisible(true);
-        });
+        
 
     }
 }

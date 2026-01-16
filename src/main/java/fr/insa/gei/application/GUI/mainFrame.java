@@ -196,9 +196,10 @@ public class mainFrame extends JFrame {
         nameLabel.setText("Bonjour, " + texte);
         this.revalidate();
         this.repaint();
+        User.INSTANCE.setIsConnected(true);
     }
 
-    private void quit() {
+    public void quit() {
         LOGGER.info("Goodbye !!");
         try {
             Udp.sendMessage(GenerateMessages.gen_message_udp("Disconnect"), "255.255.255.255");

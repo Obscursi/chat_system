@@ -68,14 +68,14 @@ public class TcpManager {
             }
     }
 
-    public static void runClientTcp(String address, String messageToSend){
+    public static void runClientTcp(String addressIp, String messageToSend){
         LOGGER.info("Envoie du message udp de connexion..");
             int randomPort = ThreadLocalRandom.current().nextInt(1024, 65001);
 
             try { 
 
                 String message = GenerateMessages.gen_message_for_tcp("tcpConnection", randomPort);
-                Udp.sendMessage(message, address); //Envoi de la demande de connexion (UDP)
+                Udp.sendMessage(message, addressIp); //Envoi de la demande de connexion (UDP)
 
                 Thread.sleep(CLIENT_CONNECTION_DELAY_MS);//we let the time for the server to be ready for the tcp connection
 
@@ -87,7 +87,7 @@ public class TcpManager {
                 LOGGER.error("Erreur lors de l'initialisation UDP : " + e.getMessage());
             }
 
-            try (Socket socket = new Socket(address, randomPort)) {
+            try (Socket socket = new Socket(addressIp, randomPort)) {
                 
                 LOGGER.info("Connecté au serveur !");
 

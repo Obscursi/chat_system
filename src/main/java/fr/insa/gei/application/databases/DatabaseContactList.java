@@ -16,8 +16,6 @@ import fr.insa.gei.application.People_Manager.User_Manager.ContactNotFound;
 public class DatabaseContactList {
 
     private static final Logger LOGGER = LogManager.getLogger(DatabaseContactList.class);
-
-    private static int numberOfContactsConnected = 0;
     
     private static List<Contact> contactList = new CopyOnWriteArrayList<>(); //not an ArrayList for the ThreadSafety
 
@@ -32,7 +30,6 @@ public class DatabaseContactList {
     }
 
     public static void addContact(Contact contact){
-        numberOfContactsConnected++;
         contactList.add(contact);
         Main.app.addContact(contact.getName(), contact.getContactId());
         Main.app.addNotification("Ajout d'un nouveau contact : " + contact.getName());
@@ -124,7 +121,7 @@ public class DatabaseContactList {
     }
 
     public int getNumberOfContactsConnected(){
-        return numberOfContactsConnected;
+        return contactList.size();
     }
 
     public static void emptyContactList(){

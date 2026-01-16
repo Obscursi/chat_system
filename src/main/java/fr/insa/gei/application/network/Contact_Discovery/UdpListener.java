@@ -67,7 +67,8 @@ public class UdpListener extends Thread {
                     // Bind to UDP discovery port used by the application.
                     socket = new DatagramSocket(12345);
                 } catch (SocketException e) {
-                    LOGGER.error("SocketException catch ! Error code : {}", e.getMessage());
+                    LOGGER.error("SocketException catch ! ERREUR FATALE le port d'écoute UDP 12345 n'est pas ouvert", e.getMessage());
+                    throw new RuntimeException("port UDP 12345 n'a pas été ouvert", e);
                 }
 
             boolean running = true;

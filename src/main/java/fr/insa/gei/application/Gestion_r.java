@@ -78,7 +78,6 @@ public class Gestion_r {
 
             case "Ack" -> {
                 Ack();
-                User.INSTANCE.setIsConnected(true);
             }
 
             case "Reject" -> {
