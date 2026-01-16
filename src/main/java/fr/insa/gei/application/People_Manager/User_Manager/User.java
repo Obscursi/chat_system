@@ -2,7 +2,6 @@ package fr.insa.gei.application.People_Manager.User_Manager;
 
 import java.net.NetworkInterface;
 import java.util.Enumeration;
-import java.util.concurrent.ThreadLocalRandom;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -18,8 +17,7 @@ public enum User { //enum is threadsafe by nature
     /**
     * TCP listening port for this user, represented as a string for simplicity.
     */
-    int nombreAleatoire = ThreadLocalRandom.current().nextInt(1024, 65001);
-    private String tcpPort = Integer.toString(nombreAleatoire);
+    private String tcpPort; 
     
     /**
     * Connection state: true when the local user is considered connected.

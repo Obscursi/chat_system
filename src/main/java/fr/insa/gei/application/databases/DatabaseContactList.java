@@ -41,23 +41,11 @@ public class DatabaseContactList {
     }
 
 
-    public static void disconnectContact(long contactId) throws ContactNotFound {
+    public static void disconnectContact(long contactId) throws ContactNotFound{
 
         Iterator<Contact> iterator = contactList.iterator();
 
-        while (iterator.hasNext()) {
-            Contact contact = iterator.next();
-
-            if (contact.getContactId() == contactId) {
-                contact.setIsConnected(false);
-                numberOfContactsConnected--;
-                Main.app.supprimerContact(contactId);  
-                return;                 //to avoid looking at the entire list
-            }
-        }
-
-        
-        throw new ContactNotFound(contactId);
+        contactList.remove(getContact(contactId));
     }
 
     public static void changeNameOfContact(long contactId, String newName) throws ContactNotFound {

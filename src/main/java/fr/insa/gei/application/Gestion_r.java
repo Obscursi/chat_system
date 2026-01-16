@@ -71,11 +71,14 @@ public class Gestion_r {
         // Dispatch based on the command token.
         switch (tab[0]) {
             case "Connect" -> {
-                Connect();
+                if (User.INSTANCE.getIsConnected()){ //we are not concerned by those messages if we're not connected
+                    Connect();
+                }
             }
 
             case "Ack" -> {
                 Ack();
+                User.INSTANCE.setIsConnected(true);
             }
 
             case "Reject" -> {
@@ -83,7 +86,9 @@ public class Gestion_r {
             }
 
             case "Disconnect" -> {
-                Disconnect();
+                if (User.INSTANCE.getIsConnected()){ //we are not concerned by those messages if we're not connected
+                    Disconnect();
+                }
             }
 
             case "tcpConnection"-> {

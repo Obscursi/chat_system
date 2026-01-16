@@ -31,7 +31,7 @@ public class TcpManager {
 
                 LOGGER.info("[Serveur] En attente d'un client...");
 
-                // 2. accept() : C'est BLOQUANT. Le thread s'arrête ici jusqu'à ce qu'un client se connecte.
+                // accept() : C'est BLOQUANT. Le thread s'arrête ici jusqu'à ce qu'un client se connecte.
                 // Une fois connecté, il renvoie un socket dédié à ce client précis.
                 try (Socket socketClient = serverSocket.accept()) {
                     LOGGER.info("[Serveur] Client connecté : {}", socketClient.getInetAddress());

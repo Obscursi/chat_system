@@ -214,6 +214,8 @@ public class mainFrame extends JFrame {
         contactsContainer.revalidate();
         contactsContainer.repaint();
 
+        User.INSTANCE.setIsConnected(false);
+
         popupId auto = new popupId(this, m, this::traiterDonneesRecues, this.user);
         setEnabled(false);
         auto.setLocation(this.getX() + 50, this.getY() + 50);
