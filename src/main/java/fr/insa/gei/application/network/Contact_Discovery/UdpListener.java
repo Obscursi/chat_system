@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.net.DatagramPacket;
 import java.net.DatagramSocket;
 import java.net.InetAddress;
-import java.net.InetSocketAddress;
 import java.net.Socket;
 import java.net.SocketException;
 import java.util.ArrayList;
@@ -15,6 +14,7 @@ import org.apache.logging.log4j.Logger;
 
 import fr.insa.gei.application.Gestion_r;
 import fr.insa.gei.application.People_Manager.User_Manager.Contact;
+import fr.insa.gei.application.People_Manager.User_Manager.User;
 import fr.insa.gei.application.network.messages.GenerateMessages;
 import fr.insa.gei.application.network.messages.Message;
 
@@ -114,14 +114,8 @@ public class UdpListener extends Thread {
                 Socket socket1 = new Socket();
 
                 try {
-                    // Determine the local outgoing IP by connecting to an external host.
-                    socket1.connect(new InetSocketAddress("google.com", 80));
-                    String addresse = socket1.getLocalAddress().getHostAddress();
-                    socket1.close();
-
                     // Avoid processing messages that appear to come from ourselves.
-                    //if (!((senderAddress.toString()).equals("/" + addresse))){ // leading slash in senderAddress.toString()
-                    if (!(contact.getIpAddress().equals(addresse))){
+                    if (!(contact.getContactId()==(User.INSTANCE.getId()))){
                         if (receivedMessage.getType().equals("tcpConnection")){ //if the message has this type, then
                             for (Observer obs : this.observers){
                                 obs.handle(contact.getInetAddress(),contact.getTcpPortInt());
