@@ -1,10 +1,12 @@
-package fr.insa.gei.application.network.manager;
+package network.manager;
 
 import java.util.concurrent.TimeUnit;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
+
+import fr.insa.gei.application.network.manager.TcpManager;
 
 class TcpManagerTest {
 
@@ -17,7 +19,7 @@ class TcpManagerTest {
 
         Thread.sleep(500);//small pause so that the server is ready
 
-        TcpManager.runClientTcp("127.0.0.1", 54321, "Message de Test Unitaire\n");
+        TcpManager.runClientTcp("127.0.0.1", "Message de Test Unitaire\n");
     }
 
     /**
@@ -28,7 +30,7 @@ class TcpManagerTest {
         int portFerme = 54322; // a port where no one is listening
 
         assertDoesNotThrow(() -> {
-            TcpManager.runClientTcp("127.0.0.1", portFerme, "Message perdu\n");
+            TcpManager.runClientTcp("127.0.0.1", "Message perdu\n");
         });
     }
 

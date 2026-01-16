@@ -11,8 +11,8 @@ Hi !!! Welcome in this **wonderful** world, of a chat (cat in french) - system. 
  - [x] Contact discovery using UDP protocol broadcast
  - [x] Choose of a unique name across the network
  - [x] Change your name when you want
- - [ ] Private Message Sending to users of your choice using TCP protocol
- - [ ] History of all your message
+ - [x] Private Message Sending to users of your choice using TCP protocol
+ - [x] History of all your message
 
 
 # Installation

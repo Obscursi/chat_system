@@ -19,14 +19,14 @@ import javax.swing.text.SimpleAttributeSet;
 import javax.swing.text.StyleConstants;
 import javax.swing.text.StyledDocument;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import fr.insa.gei.application.People_Manager.User_Manager.Contact;
 import fr.insa.gei.application.databases.DatabaseContactList;
 import fr.insa.gei.application.databases.Databasesql;
 import fr.insa.gei.application.network.manager.TcpManager;
 import fr.insa.gei.application.network.manager.ThreadManager;
-
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 public class chatFrame extends JFrame implements updatableWindows{
 
@@ -117,7 +117,7 @@ public class chatFrame extends JFrame implements updatableWindows{
 
             Contact contact = DatabaseContactList.getContact(contactId);
 
-            ThreadManager.startThread(() -> TcpManager.runClientTcp(contact.getIpAddress(), contact.getTcpPortInt(), text));
+            ThreadManager.startThread(() -> TcpManager.runClientTcp(contact.getIpAddress(), text));
         } catch (Exception e) {
             LOGGER.error("Erreur pour récupèrer le contact. Error code : {} ", e.getMessage());
         }

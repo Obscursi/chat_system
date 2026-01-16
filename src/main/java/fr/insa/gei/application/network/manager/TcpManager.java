@@ -7,6 +7,7 @@ import java.io.PrintWriter;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.SocketTimeoutException;
+import java.util.concurrent.ThreadLocalRandom;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -24,7 +25,6 @@ public class TcpManager {
     private static final int CLIENT_CONNECTION_DELAY_MS = 500;
 
     public static void runServerTcp(int port){
-        // 1. ServerSocket : C'est l'objet qui "écoute" le réseau
             try (ServerSocket serverSocket = new ServerSocket(port)) {
                 
                 serverSocket.setSoTimeout(SERVER_TIMEOUT_MS); // throw SocketTimeoutException after 10s if the Client is still not connected
@@ -68,11 +68,13 @@ public class TcpManager {
             }
     }
 
-    public static void runClientTcp(String address, int port, String messageToSend){
+    public static void runClientTcp(String address, String messageToSend){
         LOGGER.info("Envoie du message udp de connexion..");
+            int randomPort = ThreadLocalRandom.current().nextInt(1024, 65001);
 
             try { 
-                String message = GenerateMessages.gen_message_for_tcp("tcpConnection", port);
+
+                String message = GenerateMessages.gen_message_for_tcp("tcpConnection", randomPort);
                 Udp.sendMessage(message, address); //Envoi de la demande de connexion (UDP)
 
                 Thread.sleep(CLIENT_CONNECTION_DELAY_MS);//we let the time for the server to be ready for the tcp connection
@@ -85,7 +87,7 @@ public class TcpManager {
                 LOGGER.error("Erreur lors de l'initialisation UDP : " + e.getMessage());
             }
 
-            try (Socket socket = new Socket(address, port)) {
+            try (Socket socket = new Socket(address, randomPort)) {
                 
                 LOGGER.info("Connecté au serveur !");
 
