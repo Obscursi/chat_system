@@ -30,7 +30,7 @@ import fr.insa.gei.application.network.messages.GenerateMessages;
  */
 public class popupId extends JDialog {
 
-    private mainFrame m;
+    private MainFrame mainFrame;
     private static final Logger LOGGER = LogManager.getLogger(popupId.class);
     
     /**
@@ -46,9 +46,9 @@ public class popupId extends JDialog {
      * @param callback A function to execute when a valid name is entered (UI update).
      * @param user     The user object to be updated with the new name.
      */
-    public popupId(mainFrame main, String title, Consumer<String> callback, User user){
+    public popupId(MainFrame main, String title, Consumer<String> callback, User user){
         super();
-        m = main;
+        mainFrame = main;
 
         setUndecorated(true);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
@@ -87,7 +87,7 @@ public class popupId extends JDialog {
                 }
 
                 dispose();
-                m.setEnabled(true);
+                mainFrame.setEnabled(true);
 
             } else {
                 JOptionPane.showMessageDialog(this, "Text field empty! You need to enter a name.");

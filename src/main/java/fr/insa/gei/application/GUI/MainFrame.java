@@ -42,9 +42,9 @@ import fr.insa.gei.application.network.messages.GenerateMessages;
  * and profile management.
  * </p>
  */
-public class mainFrame extends JFrame {
+public class MainFrame extends JFrame {
 
-    private static final Logger LOGGER = LogManager.getLogger(mainFrame.class);
+    private static final Logger LOGGER = LogManager.getLogger(MainFrame.class);
     private JPanel contactsContainer;
     private JPanel notificationsContainer;
     private JLabel nameLabel;
@@ -68,7 +68,7 @@ public class mainFrame extends JFrame {
      *
      * @param moi The object representing the current local user.
      */
-    public mainFrame(User moi) {
+    public MainFrame(User moi) {
         this.user = moi;
 
         setTitle("Chat-System - Dashboard");

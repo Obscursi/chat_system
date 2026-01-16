@@ -6,7 +6,7 @@ import java.net.InetAddress;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import fr.insa.gei.application.GUI.mainFrame;
+import fr.insa.gei.application.GUI.MainFrame;
 import fr.insa.gei.application.People_Manager.User_Manager.User;
 import fr.insa.gei.application.network.Contact_Discovery.UdpListener;
 import fr.insa.gei.application.network.manager.TcpManager;
@@ -14,7 +14,7 @@ import fr.insa.gei.application.network.manager.ThreadManager;
 
 public class Main {
 
-    public static mainFrame app;
+    public static MainFrame app;
 
     /**
      * Application main method.
@@ -32,7 +32,7 @@ public class Main {
     public static void main(String[] args) throws IOException {
 
         javax.swing.SwingUtilities.invokeLater(() -> {
-            app = new mainFrame(User.INSTANCE);
+            app = new MainFrame(User.INSTANCE);
             app.setVisible(true);
         });
         
