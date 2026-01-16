@@ -36,7 +36,7 @@ public class Gestion_r {
      * Indices used:
      * 0 = command, 1 = name, 2 = ip (or sender address), 3 = port (optional).
      */
-    private final String[] tab;
+    private final String[] splitMessage;
 
     private final Contact contact;
 
@@ -49,7 +49,7 @@ public class Gestion_r {
      */
     public Gestion_r(String m) {
         message = m;
-        tab = message.split(":");
+        splitMessage = message.split(":");
         contact=new Contact(m);
     }
 
@@ -57,19 +57,19 @@ public class Gestion_r {
      * Analyse the parsed message and perform the appropriate action for the given user.
      *
      * <p>If the message appears to originate from the local address (tools.address)
-     * it is ignored. Otherwise the command token at {@code tab[0]} is used to
+     * it is ignored. Otherwise the command token at {@code splitMessage[0]} is used to
      * dispatch to the Connect/Ack/Reject/Disconnect handlers.</p>
      * @throws AssertionError if an unknown command is received (indicates protocol mismatch)
      */
     public void analyse() {
 
         // Ignore messages that originate from this machine to avoid processing our own broadcasts.
-        if (tab[2].equals(GenerateMessages.address)) { //il faudra changer ça idéalement parce que c'est confus. Pourquoi GenerateMessages.adress ? c'est parce que c'est lui a notre adresse IP mais bon c'est bizarre
+        if (splitMessage[2].equals(GenerateMessages.address)) { //il faudra changer ça idéalement parce que c'est confus. Pourquoi GenerateMessages.adress ? c'est parce que c'est lui a notre adresse IP mais bon c'est bizarre
             return;
         }
 
         // Dispatch based on the command token.
-        switch (tab[0]) {
+        switch (splitMessage[0]) {
             case "Connect" -> {
                 if (User.INSTANCE.getIsConnected()){ //we are not concerned by those messages if we're not connected
                     Connect();
@@ -111,11 +111,11 @@ public class Gestion_r {
 
 
         // If the name is ours or already present in contacts, refuse the connection.
-        if (tab[1].equals(User.INSTANCE.getName()) || DatabaseContactList.isNameOfContactIn(contact.getName())) {
+        if (splitMessage[1].equals(User.INSTANCE.getName()) || DatabaseContactList.isNameOfContactIn(contact.getName())) {
             try {
                 String m = GenerateMessages.gen_message_udp("Reject");
-                // Send rejection to the sender IP (tab[2]).
-                UdpSender.sendMessage(m, tab[2]);
+                // Send rejection to the sender IP (splitMessage[2]).
+                UdpSender.sendMessage(m, splitMessage[2]);
             } catch (Exception e) {
                 // Intentionally silent: networking failures are not escalated here.
             }
@@ -125,13 +125,13 @@ public class Gestion_r {
 
                 if (DatabaseContactList.isContactIn(contact.getContactId())){
                     String m = GenerateMessages.gen_message_udp("Ack");
-                    UdpSender.sendMessage(m, tab[2]);
-                    DatabaseContactList.changeNameOfContact(contact.getContactId(), tab[1]);
+                    UdpSender.sendMessage(m, splitMessage[2]);
+                    DatabaseContactList.changeNameOfContact(contact.getContactId(), splitMessage[1]);
                 }else{
 
                     // Accept the connection and notify the sender with an Ack.
                     String m = GenerateMessages.gen_message_udp("Ack");
-                    UdpSender.sendMessage(m, tab[2]);
+                    UdpSender.sendMessage(m, splitMessage[2]);
                     DatabaseContactList.addContact(new Contact(message)); // à changer avec un contact qui sera une variable de la classe
 
                     // Update local contact list wi
@@ -189,7 +189,7 @@ public class Gestion_r {
     private void Disconnect() {
 
         try {
-            DatabaseContactList.disconnectContact(Long.parseLong(tab[4]));
+            DatabaseContactList.disconnectContact(Long.parseLong(splitMessage[4]));
         } catch (ContactNotFound | NumberFormatException e) {
         }
     }

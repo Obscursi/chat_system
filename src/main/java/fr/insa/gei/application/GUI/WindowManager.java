@@ -24,13 +24,13 @@ public class WindowManager {
     // Enregistrer une fenêtre à l'ouverture
     public static void register(updatableWindows window) {
         openWindows.put(window.getWindowId(), window);
-        LOGGER.info("Fenêtre enregistrée : " + window.getWindowId());
+        LOGGER.info("Window register : " + window.getWindowId());
     }
 
     // Retirer une fenêtre à la fermeture
     public static void unregister(String id) {
         openWindows.remove(id);
-        LOGGER.info("Fenêtre fermée : " + id);
+        LOGGER.info("Window closed : " + id);
     }
 
     // Méthode pour router le message vers la bonne fenêtre
@@ -43,11 +43,11 @@ public class WindowManager {
                 window.updateData(message);
             });
         } else {
-            LOGGER.warn("Aucune fenêtre trouvée pour l'ID " + targetId);
+            LOGGER.warn("No window found for the id : " + targetId);
             LocalTime timestamp = LocalTime.now();
-            Databasesql.insertDiscussion(Long.parseLong(targetId), "autre", message, timestamp);
+            Databasesql.insertChat(Long.parseLong(targetId), "other", message, timestamp);
             try {
-                Main.app.addNotification("Message reçu de " + DatabaseContactList.getContact(Long.parseLong(targetId)).getName());
+                Main.app.addNotification("Message received from " + DatabaseContactList.getContact(Long.parseLong(targetId)).getName());
             } catch (ContactNotFound e) {
                 LOGGER.error("Contact not found");
             }

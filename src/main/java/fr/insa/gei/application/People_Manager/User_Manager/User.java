@@ -93,10 +93,10 @@ public enum User { //enum is threadsafe by nature
                 }
             }
         } catch (Exception e) {
-            LOGGER.error("Erreur dans generateUserId() code : {}",e.getMessage());
+            LOGGER.error("Error in generateUserId() code : {}",e.getMessage());
         }
         
-        LOGGER.error("Aucune adresse MAC trouvée !!");
+        LOGGER.error("No MAC address found !!");
         return 0;
 
     }

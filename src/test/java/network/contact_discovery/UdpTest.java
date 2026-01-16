@@ -11,20 +11,18 @@ import fr.insa.gei.application.network.Contact_Discovery.UdpSender;
 
 class UdpTest {
 
-    static String messageRecu =null; //so that it can be used in 2 different threads
+    static String messageRecu =null;
     @Test
     void testEnvoiMessageSimple() throws Exception {
-        String messageEnvoye = "Salut !";
+        String messageEnvoye = "Hello !";
         
-
-        // 1. On lance un petit serveur "écouteur" dans un Thread à part
         Thread serverThread = new Thread(() -> {
             try (DatagramSocket socket = new DatagramSocket(12345)) {
                 byte[] buffer = new byte[1024];
                 DatagramPacket packet = new DatagramPacket(buffer, buffer.length);
                 
                 
-                socket.receive(packet); //bloquant
+                socket.receive(packet);
                 
                 
                 String msg = new String(packet.getData(), 0, packet.getLength(), StandardCharsets.UTF_8);
@@ -43,7 +41,7 @@ class UdpTest {
 
         serverThread.join(1000);
 
-        assertEquals("Salut !", messageRecu, "Le message reçu doit être identique à l'envoi");
+        assertEquals("Hello !", messageRecu, "The received message should match the sent message.");
         System.out.println("");
     }
 }

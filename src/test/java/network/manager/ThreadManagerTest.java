@@ -16,14 +16,14 @@ class ThreadManagerTestSimple {
         AtomicBoolean taskDone = new AtomicBoolean(false);
 
         Runnable simpleTask = () -> {
-            taskDone.set(true); //we set the boolean to true
+            taskDone.set(true);
         };
 
         Thread thread = ThreadManager.startThread(simpleTask);
 
         thread.join(2000);
 
-        assertTrue(taskDone.get(), "La tâche aurait dû passer le booléen à true");
+        assertTrue(taskDone.get(), "The task should have set the boolean to true");
     }
 
     @Test
@@ -32,7 +32,7 @@ class ThreadManagerTestSimple {
 
         Runnable tacheKiPlante = () -> {
             try {
-                Thread.sleep(500); //to let the UncaughtExceptionHandler get caught
+                Thread.sleep(500);
             } catch (InterruptedException e) {
             }
             throw new RuntimeException("Boum !");
@@ -40,11 +40,11 @@ class ThreadManagerTestSimple {
 
         Thread thread = ThreadManager.startThread(tacheKiPlante);
 
-        thread.setUncaughtExceptionHandler((t, e) -> errorCaught.set(e)); //we get there before the task because of the sleep
+        thread.setUncaughtExceptionHandler((t, e) -> errorCaught.set(e));
 
-        thread.join(1000); //we let the thread finish (should crash)
+        thread.join(1000);
 
-        assertNotNull(errorCaught.get(), "L'exception aurait dû être récupérée");
+        assertNotNull(errorCaught.get(), "The exception should have been caught");
         assertEquals("Boum !", errorCaught.get().getMessage());
     }
 
@@ -55,18 +55,18 @@ class ThreadManagerTestSimple {
             try {
                 Thread.sleep(5000);
             } catch (InterruptedException e) {
-                //we should get an interruption
+                // Exit the thread when interrupted
             }
         });
 
         Thread.sleep(50); 
         assertTrue(thread.isAlive());
 
-        ThreadManager.interruptThread(thread); //interrupt the Thread
+        ThreadManager.interruptThread(thread);
 
         thread.join(1000);
 
-        assertFalse(thread.isAlive(), "Le thread aurait dû s'arrêter après l'interruption"); //should be dead
+        assertFalse(thread.isAlive(), "The thread should have stopped after interruption");
     }
 
     @Test

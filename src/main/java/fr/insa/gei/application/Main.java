@@ -43,19 +43,19 @@ public class Main {
             // Start the listener thread to receive discovery messages.
             serverThread.start();
         }catch (RuntimeException error){
-            LOGGER.error("CRASH parce que le port UDP n'a pas été ouvert");
+            LOGGER.error("Error, UDP port not open");
             Main.app.showError("UDP Socket Listener Error","Udp port 12345 failed to open");
             //sleep(5000);
             Main.app.quit();
         }catch (Exception e) {
-            LOGGER.error("erreur dans UDP Listener"); //voir s'il n'y pas d'autres erreurs fatales
+            LOGGER.error("Error in the UDP Listener"); //voir s'il n'y pas d'autres erreurs fatales
         }
 
         serverThread.addObserver(new UdpListener.Observer() {
             @Override
             public void handle(InetAddress address, int numPort){ //on utilise pas l'@ IP pour l'instant
-                LOGGER.info("entrée dans l'observer : ");
-                Thread threadDiscussion = ThreadManager.startThread(() -> TcpManager.runServerTcp(numPort));//créer un nouveau thread avec l'aide de ThreadManager
+                LOGGER.info("Entry in the observer : ");
+                ThreadManager.startThread(() -> TcpManager.runServerTcp(numPort));//créer un nouveau thread avec l'aide de ThreadManager
                 //ce nouveau thread envoie un msg sur le port spécifié et l'adresse IP
                 //ils peuvent discutter trql, chacun a l'@ IP et le port de l'autre
             }

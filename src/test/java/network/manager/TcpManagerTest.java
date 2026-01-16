@@ -7,13 +7,11 @@ import java.net.Socket;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import fr.insa.gei.application.network.manager.TcpManager;
@@ -21,12 +19,7 @@ import fr.insa.gei.application.network.manager.TcpManager;
 public class TcpManagerTest {
 
     private static final int TEST_PORT = 55555;
-    privateThread serverThread;
-
-    @BeforeAll
-    public static void setUp() {
-        // Nettoyage avant chaque test si nécessaire
-    }
+    private Thread serverThread;
 
     @AfterEach
     public void tearDown() {
@@ -52,14 +45,14 @@ public class TcpManagerTest {
         try (Socket clientSocket = new Socket("localhost", TEST_PORT);
              PrintWriter out = new PrintWriter(clientSocket.getOutputStream(), true)) {
             
-            assertTrue( clientSocket.isConnected(),"Le socket client devrait être connecté");
+            assertTrue( clientSocket.isConnected(),"The client should connect to the server");
             
             out.println("Hello World Test");
         }
 
         serverThread.join(2000); 
 
-        assertFalse(serverThread.isAlive(), "Le thread serveur devrait s'être arrêté après avoir traité le client");
+        assertFalse(serverThread.isAlive(), "The server thread should have stopped after processing the client");
     }
 
     @Test
@@ -75,8 +68,8 @@ public class TcpManagerTest {
 
         long duration = System.currentTimeMillis() - startTime;
 
-        assertFalse(serverThread.isAlive(),"Le serveur aurait dû s'arrêter tout seul");
-        assertTrue(duration >= 5000,"Le timeout doit durer au moins 5000ms");
+        assertFalse(serverThread.isAlive(),"The server should have stopped by itself after timeout");
+        assertTrue(duration >= 5000,"The timeout must last at least 5000ms");
     }
 
     @Test
@@ -90,7 +83,7 @@ public class TcpManagerTest {
         }
 
         serverThread.join(2000);
-        assertFalse(serverThread.isAlive(), "Le serveur doit gérer la déconnexion abrupte sans rester bloqué");
+        assertFalse(serverThread.isAlive(), "The server must handle the abrupt disconnection without remaining blocked");
     }
 
     @Test
@@ -101,7 +94,7 @@ public class TcpManagerTest {
             serverThread.start();
             
             serverThread.join(1000);
-            assertFalse(serverThread.isAlive(),"Le thread serveur doit s'arrêter si le port est occupé");
+            assertFalse(serverThread.isAlive(),"The server thread should stop if the port is already in use");
         }
     }
 
@@ -111,7 +104,7 @@ public class TcpManagerTest {
         try {
             TcpManager.runClientTcp("127.0.0.1", "Message Test");
         } catch (Exception e) {
-            fail("La méthode runClientTcp ne devrait pas remonter d'exception, elle doit les logger.");
+            fail("The method runClientTcp should not throw an exception, it must log them.");
         }
     }
  

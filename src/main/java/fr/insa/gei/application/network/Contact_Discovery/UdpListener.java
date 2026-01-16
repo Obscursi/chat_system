@@ -67,8 +67,8 @@ public class UdpListener extends Thread {
                     // Bind to UDP discovery port used by the application.
                     socket = new DatagramSocket(12345);
                 } catch (SocketException e) {
-                    LOGGER.error("SocketException catch ! ERREUR FATALE le port d'écoute UDP 12345 n'est pas ouvert", e.getMessage());
-                    throw new RuntimeException("port UDP 12345 n'a pas été ouvert", e);
+                    LOGGER.error("SocketException catch ! FATAL error the port 12345 is not open", e.getMessage());
+                    throw new RuntimeException("port UDP 12345 is not open", e);
                 }
 
             boolean running = true;
@@ -103,21 +103,20 @@ public class UdpListener extends Thread {
                     // Avoid processing messages that appear to come from ourselves.
                     //if (!((senderAddress.toString()).equals("/" + addresse))){ // leading slash in senderAddress.toString()
                     if (!(contact.getIpAddress().equals(addresse))){
-                        if (receivedMessage.getType().equals("tcpConnection")){ //if the message has this type, then 
-                            LOGGER.info("adresse sender : " + senderAddress.toString() + " et mon adresse : /" + addresse + " et l'adresse dans le pqt : " + contact.getIpAddress());
+                        if (receivedMessage.getType().equals("tcpConnection")){ //if the message has this type, then
                             for (Observer obs : this.observers){
                                 obs.handle(contact.getInetAddress(),contact.getTcpPortInt());
                             }
                         }else {
-                            LOGGER.info("Nous sommes connectés avec l'utilsateur dont l'id est : " + receivedMessage.getAuthorId() + " le type de message est : " + receivedMessage.getType() + " à l'heure : " + receivedMessage.getTimestamp());
-                            LOGGER.info("son adresse IP est : " + senderAddress.toString());
+                            LOGGER.info("We are receive a message from the user with id : " + receivedMessage.getAuthorId() + " the message type is : " + receivedMessage.getType() + " at the time : " + receivedMessage.getTimestamp());
+                            LOGGER.info("his ip address is : " + senderAddress.toString());
                             // Delegate message parsing and handling.
                             Gestion_r message = new Gestion_r(received);
                             message.analyse();
                         }
                     }
                 } catch (Exception e){
-                    LOGGER.error("erreur lors de la reception d'un message udp. Error code: {}", e.getMessage());
+                    LOGGER.error("Error while receiving the UDP message. Error code: {}", e.getMessage());
                 }
 
             }

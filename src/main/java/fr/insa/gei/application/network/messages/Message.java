@@ -16,7 +16,7 @@ public class Message {
     }
 
 
-    public Message (String type,LocalTime timestamp){ // we don't need the id of the author when we store the message in a discussion
+    public Message (String type,LocalTime timestamp){
         this.type=type;
         this.timestamp=timestamp;
     }

@@ -32,7 +32,7 @@ public class DatabaseContactList {
     public static void addContact(Contact contact){
         contactList.add(contact);
         Main.app.addContact(contact.getName(), contact.getContactId());
-        Main.app.addNotification("Ajout d'un nouveau contact : " + contact.getName());
+        Main.app.addNotification("New contact added : " + contact.getName());
         Main.app.revalidate();
         Main.app.repaint();
     }
@@ -59,7 +59,7 @@ public class DatabaseContactList {
 
                 Main.app.supprimerContact(contact_id); //for the gui
                 Main.app.addContact(newName, contact_id); //for the gui
-                Main.app.addNotification("Attention changement de nom !! " + oldName + " --> " + newName);
+                Main.app.addNotification("Warning !! One contact is changing its name :  " + oldName + " --> " + newName);
                 Main.app.revalidate();
                 Main.app.repaint();
                 return;                 //to avoid looking at the entire list

@@ -29,11 +29,11 @@ class DatabasesqlTest {
 
     @BeforeEach
     void setUp() {
-        LOGGER.info("--- Début d'un test : Préparation de l'environnement ---");
+        LOGGER.info("--- Beginning of the test : Creation of the environment ---");
         try {
             dropTestTable();
         } catch (SQLException e) {
-            LOGGER.error("Erreur lors du nettoyage pré-test : {}", e.getMessage());
+            LOGGER.error("Erreur during cleaning : {}", e.getMessage());
         }
     }
 
@@ -41,66 +41,66 @@ class DatabasesqlTest {
     void tearDown() {
         try {
             dropTestTable();
-            LOGGER.info("Nettoyage post-test effectué.");
+            LOGGER.info("Cleaning after test successful.");
         } catch (SQLException e) {
-            LOGGER.error("Erreur lors du nettoyage post-test : {}", e.getMessage());
+            LOGGER.error("Error during cleaning : {}", e.getMessage());
         }
-        LOGGER.info("--- Fin du test ---\n");
+        LOGGER.info("--- end ---\n");
     }
 
     private void dropTestTable() throws SQLException {
         try (Connection conn = DriverManager.getConnection(DB_URL);
              Statement stmt = conn.createStatement()) {
-            stmt.execute("DROP TABLE IF EXISTS discussion_" + TEST_ID);
+            stmt.execute("DROP TABLE IF EXISTS Chat_" + TEST_ID);
         }
     }
 
     @Test
-    void testCreateDiscussionTable() {
-        LOGGER.info("Test : Création de la table de discussion");
+    void testCreateChatTable() {
+        LOGGER.info("Test : Creation of the chat table");
         
-        Databasesql.createDiscussionTable(TEST_ID);
+        Databasesql.createChatTable(TEST_ID);
 
         try (Connection conn = DriverManager.getConnection(DB_URL)) {
             DatabaseMetaData meta = conn.getMetaData();
-            try (ResultSet res = meta.getTables(null, null, "discussion_" + TEST_ID, null)) {
+            try (ResultSet res = meta.getTables(null, null, "chat_" + TEST_ID, null)) {
                 
                 boolean tableExists = res.next();
-                assertTrue(tableExists, "La table discussion_" + TEST_ID + " devrait exister.");
+                assertTrue(tableExists, "The table chat_" + TEST_ID + " should exist.");
                 
-                LOGGER.info("Succès : La table a bien été trouvée dans la BDD.");
+                LOGGER.info("Successful creation of the table chat_{}", TEST_ID);
             }
         } catch (SQLException e) {
-            LOGGER.error("Echec du test de création : Exception SQL levée", e);
-            fail("Erreur SQL : " + e.getMessage());
+            LOGGER.error("Error during table creation : {}", e.getMessage());
+            fail("Error SQL : " + e.getMessage());
         }
     }
 
     @Test
-    void testInsertAndSelectDiscussion() throws SQLException {
-        LOGGER.info("Test : Insertion et Lecture de messages");
+    void testInsertAndSelectChat() throws SQLException {
+        LOGGER.info("Test : Isertion and selection of messages in the Chat table");
 
-        String expediteur = "user_test_log4j";
-        String contenu = "Message de test avec Log4J";
+        String sender = "user_test_log4j";
+        String content = "Test with Log4J";
         LocalTime now = LocalTime.now().withNano(0);
 
-        Databasesql.createDiscussionTable(TEST_ID);
+        Databasesql.createChatTable(TEST_ID);
 
-        LOGGER.debug("Insertion du message : '{}' à {}", contenu, now);
-        Databasesql.insertDiscussion(TEST_ID, expediteur, contenu, now);
+        LOGGER.debug("Insertion du message : '{}' à {}", content, now);
+        Databasesql.insertChat(TEST_ID, sender, content, now);
 
-        ResultSet rs = Databasesql.selectDiscussion(TEST_ID);
-        assertNotNull(rs, "Le ResultSet ne doit pas être null");
+        ResultSet rs = Databasesql.selectChat(TEST_ID);
+        assertNotNull(rs, "The result set should not be null.");
 
         if (rs.next()) {
             LOGGER.info("Données récupérées avec succès.");
             assertEquals(TEST_ID, rs.getLong("id_contact"));
-            assertEquals(expediteur, rs.getString("expediteur"));
-            assertEquals(contenu, rs.getString("contenu"));
-            assertEquals(now.toString(), rs.getString("date_envoi"));
+            assertEquals(sender, rs.getString("sender"));
+            assertEquals(content, rs.getString("content"));
+            assertEquals(now.toString(), rs.getString("timestamp"));
         } else {
-            LOGGER.error("Aucune donnée trouvée après insertion !");
-            fail("Le ResultSet est vide.");
+            LOGGER.error("No data found after insertion !");
+            fail("The ResultSet is empty.");
         }
 
         Statement stmt = rs.getStatement();
@@ -111,30 +111,30 @@ class DatabasesqlTest {
     }
 
     @Test
-    void testDeleteDiscussion() throws SQLException {
-        LOGGER.info("Test : Suppression de messages spécifique");
+    void testDeleteChat() throws SQLException {
+        LOGGER.info("Test : Deletion of a message from the Chat table");
 
         LocalTime timeToDelete = LocalTime.of(10, 0, 0);
         LocalTime timeToKeep = LocalTime.of(11, 0, 0);
 
-        Databasesql.createDiscussionTable(TEST_ID);
+        Databasesql.createChatTable(TEST_ID);
 
-        Databasesql.insertDiscussion(TEST_ID, "user", "A supprimer", timeToDelete);
-        Databasesql.insertDiscussion(TEST_ID, "user", "A garder", timeToKeep);
+        Databasesql.insertChat(TEST_ID, "user", "to delete", timeToDelete);
+        Databasesql.insertChat(TEST_ID, "user", "to keep", timeToKeep);
 
-        LOGGER.info("Suppression du message de {}", timeToDelete);
-        Databasesql.deleteDiscussion(TEST_ID.toString(), timeToDelete);
+        LOGGER.info("Deletion of the message at {}", timeToDelete);
+        Databasesql.deleteChat(TEST_ID.toString(), timeToDelete);
 
-        ResultSet rs = Databasesql.selectDiscussion(TEST_ID);
+        ResultSet rs = Databasesql.selectChat(TEST_ID);
         
         int count = 0;
         while (rs.next()) {
             count++;
-            LOGGER.debug("Message restant en base : {} - {}", rs.getString("contenu"), rs.getString("date_envoi"));
-            assertEquals(timeToKeep.toString(), rs.getString("date_envoi"));
+            LOGGER.debug("Message keep at : {} - {}", rs.getString("content"), rs.getString("timestamp"));
+            assertEquals(timeToKeep.toString(), rs.getString("timestamp"));
         }
 
-        assertEquals(1, count, "Il ne devrait rester qu'un seul message.");
+        assertEquals(1, count, "Only one message should remain.");
         
         rs.getStatement().getConnection().close();
     }

@@ -25,29 +25,29 @@ class UserTest {
     }
 
     @Test
-    @DisplayName("Test: Vérification du Singleton (Instance unique)")
+    @DisplayName("Test: Check Singleton Instance")
     void testSingletonInstance() {
-        assertNotNull(User.INSTANCE, "L'instance User ne doit pas être null");
+        assertNotNull(User.INSTANCE, "The singleton instance should not be null");
         
         User ref1 = User.INSTANCE;
         User ref2 = User.valueOf("INSTANCE");
-        assertSame(ref1, ref2, "Les références doivent pointer vers le même objet");
+        assertSame(ref1, ref2, "The references should point to the same singleton instance");
     }
 
     @Test
-    @DisplayName("Test: Getters et Setters pour le Nom")
+    @DisplayName("Test: Getters and Setters for Name")
     void testNameAccessors() {
         String testName = "Alice";
         
         User.INSTANCE.setName(testName);
-        assertEquals("Alice", User.INSTANCE.getName(), "Le nom récupéré doit être celui défini");
+        assertEquals("Alice", User.INSTANCE.getName(), "The name retrieved should be the one defined");
 
         User.INSTANCE.setName("Bob");
-        assertEquals("Bob", User.INSTANCE.getName(), "Le nom doit avoir été mis à jour");
+        assertEquals("Bob", User.INSTANCE.getName(), "The name should have been updated to Bob");
     }
 
     @Test
-    @DisplayName("Test: Getters et Setters pour le Port TCP")
+    @DisplayName("Test: Getters and Setters for TCP Port")
     void testTcpPortAccessors() {
         String port = "12345";
         
@@ -59,43 +59,43 @@ class UserTest {
     }
 
     @Test
-    @DisplayName("Test: Gestion de l'état de connexion")
+    @DisplayName("Test:Handle Connection Status")
     void testConnectionStatus() {
 
         User.INSTANCE.setIsConnected(false);
-        assertFalse(User.INSTANCE.getIsConnected(), "Devrait être déconnecté initialement");
+        assertFalse(User.INSTANCE.getIsConnected(), "Should be disconnected by default");
 
         User.INSTANCE.setIsConnected(true);
-        assertTrue(User.INSTANCE.getIsConnected(), "Devrait être connecté après modification");
+        assertTrue(User.INSTANCE.getIsConnected(), "Should be connected after modification");
         
         User.INSTANCE.setIsConnected(false);
-        assertFalse(User.INSTANCE.getIsConnected(), "Devrait être repassé à déconnecté");
+        assertFalse(User.INSTANCE.getIsConnected(), "Should be disconnected after modification");
     }
 
     @Test
-    @DisplayName("Test: Génération et stabilité de l'ID Utilisateur (MAC Address)")
+    @DisplayName("Test: Generation and stability of User ID")
     void testUserIdGeneration() {
         long id = User.INSTANCE.getId();
 
-        assertEquals(id, User.INSTANCE.getId(), "L'ID utilisateur doit être stable");
+        assertEquals(id, User.INSTANCE.getId(), "The user ID should be stable");
         if (id == 0) {
-            System.out.println("ATTENTION : L'ID généré est 0. " +
-                               "Cela signifie qu'aucune adresse MAC n'a été trouvée " +
-                               "ou que `NetworkInterface.getNetworkInterfaces()` est vide.");
+            System.out.println("Warning : The ID generate is: 0. " +
+                               "This means no MAC address was found " +
+                               "or that `NetworkInterface.getNetworkInterfaces()` is empty.");
         } else {
-            assertNotEquals(0, id, "L'ID généré via l'adresse MAC ne devrait pas être 0 sur une machine standard");
+            assertNotEquals(0, id, "The ID generated via the MAC address should not be 0 on a standard machine");
         }
     }
     
     @Test
-    @DisplayName("Test: Cohérence globale des données")
+    @DisplayName("Test: Data consistency after multiple modifications")
     void testDataConsistency() {
 
         User.INSTANCE.setName("Charlie");
         User.INSTANCE.setTcpPort("5555");
         User.INSTANCE.setIsConnected(true);
         
-        assertAll("Vérification des propriétés de l'utilisateur",
+        assertAll("VVerification of user properties",
             () -> assertEquals("Charlie", User.INSTANCE.getName()),
             () -> assertEquals("5555", User.INSTANCE.getTcpPort()),
             () -> assertTrue(User.INSTANCE.getIsConnected()),

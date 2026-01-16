@@ -26,7 +26,7 @@ class GenerateMessagesTest {
     }
 
     @Test
-    @DisplayName("Test: Conversion String vers Message (getMessageFromString)")
+    @DisplayName("Test: Conversion String to Message (getMessageFromString)")
     void testGetMessageFromString() {
         
         long expectedId = 999888L;
@@ -34,7 +34,7 @@ class GenerateMessagesTest {
 
         Message msg = GenerateMessages.getMessageFromString(rawMessage);
 
-        assertNotNull(msg, "L'objet Message créé ne doit pas être null");
+        assertNotNull(msg, "The Message object created should not be null");
         assertEquals("HELLO", msg.getType());
         assertEquals(expectedId, msg.getAuthorId());
 
@@ -45,7 +45,7 @@ class GenerateMessagesTest {
     }
 
     @Test
-    @DisplayName("Test: Génération message UDP (Nécessite Internet)")
+    @DisplayName("Test: Generate message UDP (Needs internet connection)")
     void testGenMessageUdp() {
         try {
             String msgType = "Discovery";
@@ -56,7 +56,7 @@ class GenerateMessagesTest {
             
             String[] parts = result.split(":");
 
-            assertEquals(8, parts.length, "Le message généré doit avoir 8 segments");
+            assertEquals(8, parts.length, "The generated message must have 8 segments");
             
 
             assertEquals(msgType, parts[0]);
@@ -71,12 +71,12 @@ class GenerateMessagesTest {
             assertEquals(String.valueOf(User.INSTANCE.getId()), parts[4]);
             
         } catch (Exception e) {
-            fail("Le test UDP a échoué (Vérifiez votre connexion internet) : " + e.getMessage());
+            fail("The UDP test failed (Check your internet connection): " + e.getMessage());
         }
     }
 
     @Test
-    @DisplayName("Test: Génération message TCP avec port spécifique")
+    @DisplayName("Test: Generate message TCP with specific port")
     void testGenMessageForTcp() {
         try {
             String msgType = "Chat";
@@ -87,14 +87,14 @@ class GenerateMessagesTest {
             String[] parts = result.split(":");
 
             assertEquals(String.valueOf(specificTcpPort), parts[3], 
-                "Le port dans le message TCP doit correspondre à l'argument fourni");
+                "The port in the TCP message must correspond to the provided argument");
             
             assertEquals(msgType, parts[0]);
             assertEquals(TEST_USER_NAME, parts[1]);
             assertEquals(String.valueOf(User.INSTANCE.getId()), parts[4]);
 
         } catch (Exception e) {
-            fail("Le test TCP a échoué : " + e.getMessage());
+            fail("The TCP test failed: " + e.getMessage());
         }
     }
 }

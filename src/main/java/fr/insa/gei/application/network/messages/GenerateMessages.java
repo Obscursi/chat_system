@@ -112,15 +112,15 @@ public class GenerateMessages {
 
     public static Message getMessageFromString(String unparsedMessage){
 
-        String[] tab = unparsedMessage.split(":");
+        String[] splitMessage = unparsedMessage.split(":");
 
-        String type = tab[0];
+        String type = splitMessage[0];
 
-        int h = Integer.parseInt(tab[5]);
-        int m = Integer.parseInt(tab[6]);
-        int s = Integer.parseInt(tab[7]);
+        int h = Integer.parseInt(splitMessage[5]);
+        int m = Integer.parseInt(splitMessage[6]);
+        int s = Integer.parseInt(splitMessage[7]);
 
-        long authorId = Long.parseLong(tab[4]);
+        long authorId = Long.parseLong(splitMessage[4]);
         
         return new Message(type,authorId,LocalTime.of(h,m,s));
     }

@@ -15,7 +15,7 @@ public class Databasesql {
    private static final Logger LOGGER = LogManager.getLogger(Databasesql.class);
 
 
-   public static void createDiscussionTable(Long contactID) {
+   public static void createChatTable(Long contactID) {
       Connection c = null;
       Statement stmt = null;
       
@@ -25,11 +25,11 @@ public class Databasesql {
          LOGGER.info("Opened database successfully");
 
          stmt = c.createStatement();
-         String sql = "CREATE TABLE IF NOT EXISTS discussion_" + contactID + " (" + 
+         String sql = "CREATE TABLE IF NOT EXISTS chat_" + contactID + " (" + 
              "id_contact INTEGER NOT NULL, " + // ID manuel (Ordre corrigé)
-             "expediteur VARCHAR(50) NOT NULL, " +
-             "contenu TEXT NOT NULL, " +
-             "date_envoi TIMESTAMP PRIMARY KEY NOT NULL" + // Date manuelle (Plus de Default, plus de PK)
+             "sender VARCHAR(50) NOT NULL, " +
+             "content TEXT NOT NULL, " +
+             "timestamp TIMESTAMP PRIMARY KEY NOT NULL" + // Date manuelle (Plus de Default, plus de PK)
              ");";
          stmt.executeUpdate(sql);
          stmt.close();
@@ -40,9 +40,8 @@ public class Databasesql {
       LOGGER.info("Table created successfully");
    }
 
-   public static void insertDiscussion(Long ID, String expediteur, String Message, LocalTime timestamp) {
+   public static void insertChat(Long ID, String expediteur, String Message, LocalTime timestamp) {
       Connection c = null;
-      // On utilise PreparedStatement au lieu de Statement
       PreparedStatement pstmt = null; 
    
       try {
@@ -51,18 +50,15 @@ public class Databasesql {
          c.setAutoCommit(false);
          LOGGER.info("Opened database successfully");
 
-         // 1. Correction du nom de colonne : id_contact (et non is_contact)
-         // 2. Utilisation de '?' pour les variables (plus sûr)
-         String sql = "INSERT INTO discussion_" + ID +  " (id_contact, expediteur, contenu, date_envoi) " +
+         String sql = "INSERT INTO chat_" + ID +  " (id_contact, sender, content, timestamp) " +
                      "VALUES (?, ?, ?, ?)"; 
 
          pstmt = c.prepareStatement(sql);
          
-         // 3. On remplit les trous '?'
          pstmt.setLong(1, ID);
          pstmt.setString(2, expediteur);
          pstmt.setString(3, Message);
-         pstmt.setString(4, timestamp.toString()); // Passez le timestamp en String
+         pstmt.setString(4, timestamp.toString());
 
          pstmt.executeUpdate();
 
@@ -71,14 +67,13 @@ public class Databasesql {
          c.close();
       } catch ( Exception e ) {
          LOGGER.error( e.getClass().getName() + ": " + e.getMessage() );
-         // Evitez System.exit(0) ici, sinon toute l'interface se ferme à la moindre erreur SQL
          e.printStackTrace(); 
       }
       LOGGER.info("Records created successfully");
    }
 
 
-   public static ResultSet selectDiscussion(Long id_contact) {
+   public static ResultSet selectChat(Long id_contact) {
 
    Connection c = null;
    Statement stmt = null;
@@ -90,7 +85,7 @@ public class Databasesql {
       LOGGER.info("Opened database successfully");
 
       stmt = c.createStatement();
-      rs = stmt.executeQuery( "SELECT * FROM discussion_" + id_contact + ";" );
+      rs = stmt.executeQuery( "SELECT * FROM chat_" + id_contact + ";" );
       
 
    } catch ( Exception e ) {
@@ -101,7 +96,7 @@ public class Databasesql {
    return rs;
   }
 
-  public static void deleteDiscussion(String id_contact, LocalTime timestamp) {
+  public static void deleteChat(String id_contact, LocalTime timestamp) {
       Connection c = null;
       PreparedStatement pstmt = null; 
       
@@ -111,14 +106,14 @@ public class Databasesql {
          c.setAutoCommit(false);
          LOGGER.info("Opened database successfully");
 
-         String sql = "DELETE from discussion_" + id_contact + " where date_envoi = ?";
+         String sql = "DELETE from chat_" + id_contact + " where timestampe = ?";
          
          pstmt = c.prepareStatement(sql);
          
          pstmt.setString(1, timestamp.toString()); 
 
          int rowAffected = pstmt.executeUpdate();
-         LOGGER.debug("Nombre de messages supprimés : " + rowAffected);
+         LOGGER.debug("Number of messages deleted : " + rowAffected);
 
          c.commit();
          

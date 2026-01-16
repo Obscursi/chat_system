@@ -27,80 +27,77 @@ public class TcpManager {
     public static void runServerTcp(int port){
             try (ServerSocket serverSocket = new ServerSocket(port)) {
                 
-                serverSocket.setSoTimeout(SERVER_TIMEOUT_MS); // throw SocketTimeoutException after 10s if the Client is still not connected
+                serverSocket.setSoTimeout(SERVER_TIMEOUT_MS);
 
-                LOGGER.info("[Serveur] En attente d'un client...");
+                LOGGER.info("[Server] Waiting for a client");
 
-                // accept() : C'est BLOQUANT. Le thread s'arrête ici jusqu'à ce qu'un client se connecte.
-                // Une fois connecté, il renvoie un socket dédié à ce client précis.
                 try (Socket socketClient = serverSocket.accept()) {
-                    LOGGER.info("[Serveur] Client connecté : {}", socketClient.getInetAddress());
+                    LOGGER.info("[Server] Client connected : {}", socketClient.getInetAddress());
 
-                    // 3. Préparation pour LIRE (InputStream)
                     BufferedReader in= new BufferedReader(new InputStreamReader(socketClient.getInputStream()));
 
-                    String messageRecu=in.readLine(); // in.readLine() bloque jusqu'à recevoir une ligne (\n)
+                    String messageRecu=in.readLine();
 
                     if (messageRecu != null) {
-                        LOGGER.info("[Serveur] Message reçu : {}", messageRecu);
+                        LOGGER.info("[Server] Message received : {}", messageRecu);
                         
                         try {
                             Long contactId = DatabaseContactList.getIdViaIp(socketClient.getInetAddress());
                             WindowManager.dispatchMessage(contactId.toString(), messageRecu);
                         }catch (ContactNotFound e){
-                            LOGGER.error("Aucun contact avec cette adresse IP n'a été trouvé. Error code : {}", e.getMessage());
+                            LOGGER.error("No contact found with this ip address. Error code : {}", e.getMessage());
                         }
                     }else {
-                        LOGGER.info("Le client s'est déconnecté sans envoyer de message");
+                        LOGGER.info("The client disconnected without sending a message");
                     }
 
-                    LOGGER.info("[Serveur] Le client s'est déconnecté.");
-                    // Le try-with-resources fermera le ServerSocket à la fin du bloc
+                    LOGGER.info("[Server] The client has disconnected.");
+
                 }catch (SocketTimeoutException e) {
-                    LOGGER.info("[Serveur TCP] Timeout : Personne ne s'est connecté après 5s.");
+                    LOGGER.info("[Server TCP] Timeout : No one connected after 5 sec.");
                 }catch (IOException r){
-                    LOGGER.error("[Serveur TCP] Erreur. Error code : {}", r.getMessage());
+                    LOGGER.error("[Server TCP] Error. Error code : {}", r.getMessage());
                 }
                 
 
             } catch (IOException r) {
-                LOGGER.error("[Serveur TCP] Erreur. Error code : {}", r.getMessage());
+                LOGGER.error("[Serveur TCP] Error. Error code : {}", r.getMessage());
             }
     }
 
     public static void runClientTcp(String addressIp, String messageToSend){
-        LOGGER.info("Envoie du message udp de connexion..");
+        LOGGER.info("Sending Udp connection message");
             int randomPort = ThreadLocalRandom.current().nextInt(1024, 65001);
 
             try { 
 
                 String message = GenerateMessages.gen_message_for_tcp("tcpConnection", randomPort);
-                UdpSender.sendMessage(message, addressIp); //Envoi de la demande de connexion (UDP)
+                UdpSender.sendMessage(message, addressIp);
 
-                Thread.sleep(CLIENT_CONNECTION_DELAY_MS);//we let the time for the server to be ready for the tcp connection
+                Thread.sleep(CLIENT_CONNECTION_DELAY_MS);
 
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
-                LOGGER.error("L'attente de connexion a été interrompue. Error code : {}", e.getMessage());
+                LOGGER.error("The waiting of connectiong has been interrupt. Error code : {}", e.getMessage());
                 return;
             } catch (Exception e) {
-                LOGGER.error("Erreur lors de l'initialisation UDP : " + e.getMessage());
+                LOGGER.error("Error while initializing UDP : " + e.getMessage());
             }
 
             try (Socket socket = new Socket(addressIp, randomPort)) {
                 
-                LOGGER.info("Connecté au serveur !");
+                LOGGER.info("Connected to the Server !");
 
                 
-                PrintWriter out = new PrintWriter(socket.getOutputStream(), true); //to send text properly in TCP
+                PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
                     
-                out.println(messageToSend); //send the message
-                out.flush(); //security so that it sends the message (even "")
-                LOGGER.info("Message envoyé : " + messageToSend);
+                out.println(messageToSend);
+                out.flush();
+                LOGGER.info("Message send : " + messageToSend);
 
 
             } catch (IOException e) {
-                LOGGER.error("Erreur dans le thread de discussion client. Error code : {}", e.getMessage());
+                LOGGER.error("Error in the chat client Thread. Error code : {}", e.getMessage());
             }
     }
     

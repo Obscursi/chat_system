@@ -42,7 +42,7 @@ public class popupId extends JDialog {
         JPanel panelCentre = new JPanel(new FlowLayout());
         JLabel label = new JLabel(title);
         JTextField textField = new JTextField(15);
-        JButton btnValider = new JButton("Valider");
+        JButton btnValider = new JButton("Enter");
 
         panelCentre.add(textField);
         panelCentre.add(btnValider);
@@ -51,8 +51,8 @@ public class popupId extends JDialog {
             String texteSaisi = textField.getText();
             
             if (texteSaisi.length() >= 24){
-                main.showError("Erreur de nom", "Votre nom est trop long ! Merci de prendre un nom de moins de 24 charactères.");
-                textField.setText("");;
+                main.showError("Naming Error", "Your name is too long !! It needs to be under 24 characters.");
+                textField.setText("");
                 return;
             }
             
@@ -70,7 +70,7 @@ public class popupId extends JDialog {
                 m.setEnabled(true);
 
             } else {
-                JOptionPane.showMessageDialog(this, "Le champ est vide !");
+                JOptionPane.showMessageDialog(this, "Text field empty! You need to enter a name.");
             }
         });
 
@@ -80,8 +80,5 @@ public class popupId extends JDialog {
 
         pack();
         setLocationRelativeTo(main);
-        // setVisible(true);
-
     }
-
 }
