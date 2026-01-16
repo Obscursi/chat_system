@@ -336,24 +336,62 @@ public class mainFrame extends JFrame {
 
     public void showError(String title, String message) {
         SwingUtilities.invokeLater(() -> {
+            javax.swing.JDialog errorDialog = new javax.swing.JDialog(this, title, true);
+            errorDialog.setLayout(new BorderLayout());
+            errorDialog.getContentPane().setBackground(BG_COLOR);
+            errorDialog.setResizable(false);
+
+            JPanel headerPanel = new JPanel(new BorderLayout());
+            headerPanel.setBackground(Color.WHITE);
+            headerPanel.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, new Color(220, 220, 220)));
+            
+            JLabel titleLabel = new JLabel(title);
+            titleLabel.setFont(new Font("SansSerif", Font.BOLD, 16));
+            titleLabel.setForeground(new Color(220, 50, 50)); 
+            titleLabel.setBorder(new EmptyBorder(15, 20, 15, 10));
+            
+            headerPanel.add(titleLabel, BorderLayout.CENTER);
+            errorDialog.add(headerPanel, BorderLayout.NORTH);
+
+
+            JPanel contentPanel = new JPanel(new BorderLayout());
+            contentPanel.setBackground(BG_COLOR);
+            contentPanel.setBorder(new EmptyBorder(20, 20, 20, 20));
+
             javax.swing.JTextArea textArea = new javax.swing.JTextArea(message);
-            textArea.setFont(new Font("SansSerif", Font.PLAIN, 14));
+            textArea.setFont(new Font("SansSerif", Font.PLAIN, 13));
+            textArea.setForeground(TEXT_COLOR);
             textArea.setLineWrap(true);
             textArea.setWrapStyleWord(true);
             textArea.setEditable(false);
-            textArea.setBackground(new Color(250, 250, 250));
-            textArea.setBorder(new EmptyBorder(10, 10, 10, 10));
+            textArea.setBackground(Color.WHITE);
+
+            textArea.setBorder(BorderFactory.createCompoundBorder(
+                new LineBorder(new Color(220, 220, 220), 1, true),
+                new EmptyBorder(10, 10, 10, 10)
+            ));
 
             JScrollPane scrollPane = new JScrollPane(textArea);
-            scrollPane.setPreferredSize(new Dimension(600, 300));
-            scrollPane.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY));
+            scrollPane.setBorder(null);
+            scrollPane.setPreferredSize(new Dimension(450, 150));
+            
+            contentPanel.add(scrollPane, BorderLayout.CENTER);
+            errorDialog.add(contentPanel, BorderLayout.CENTER);
 
-            javax.swing.JOptionPane.showMessageDialog(
-                this, 
-                scrollPane, 
-                title, 
-                javax.swing.JOptionPane.ERROR_MESSAGE
-            );
+            JPanel footerPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+            footerPanel.setBackground(BG_COLOR);
+            footerPanel.setBorder(new EmptyBorder(0, 10, 15, 15));
+
+            JButton closeButton = createStyledButton("Fermer");
+            closeButton.addActionListener(e -> errorDialog.dispose());
+
+            footerPanel.add(closeButton);
+            errorDialog.add(footerPanel, BorderLayout.SOUTH);
+
+
+            errorDialog.pack();
+            errorDialog.setLocationRelativeTo(this);
+            errorDialog.setVisible(true);
         });
     }
 }

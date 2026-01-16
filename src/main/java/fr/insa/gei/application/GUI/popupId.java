@@ -50,6 +50,11 @@ public class popupId extends JDialog {
         btnValider.addActionListener(e -> {
             String texteSaisi = textField.getText();
             
+            if (texteSaisi.length() >= 24){
+                main.showError("Erreur de nom", "Votre nom est trop long ! Merci de prendre un nom de moins de 24 charactères.");
+                textField.setText("");;
+                return;
+            }
             
             if (!texteSaisi.isEmpty()) {
                 callback.accept(texteSaisi);
