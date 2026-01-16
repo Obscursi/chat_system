@@ -12,16 +12,11 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 /**
- * Utility class for sending UDP discovery messages.
- *
- * <p>This class provides a simple helper to send the provided message as a UDP payload
- * to a given IP address. The current implementation:
- * - binds the local socket to port 12346,
- * - sends the packet to destination port 12345,
- * - encodes the payload using UTF-8,
- * - logs errors to standard output but does not throw exceptions.</p>
- *
- * @since 1.0
+ * Handles the transmission of UDP packets for contact discovery and status updates.
+ * <p>
+ * This utility class provides a standardized way to broadcast messages (like "Hello" 
+ * or "Disconnect") or send targeted UDP packets to specific IP addresses on the network.
+ * </p>
  */
 public class UdpSender {
 
@@ -29,14 +24,15 @@ public class UdpSender {
 
 
     /**
-     * Send a UDP message containing the specified message to the given IP address.
+     * Transmits a text-based payload to a specified network destination.
+     * <p>
+     * This method handles the creation of the socket, the encoding of the message
+     * into bytes, and the packet transmission logic. It ensures the message reaches
+     * the standard discovery port used by the application ecosystem.
+     * </p>
      *
-     * <p>The method creates a DatagramSocket bound to local port 12346, constructs a
-     * DatagramPacket containing the UTF-8 bytes of {@code message}, and sends it to the
-     * destination {@code IP} on port 12345. Any network errors are caught and logged.</p>
-     *
-     * @param message the text payload to send (the contact message). Should not be null.
-     * @param IP the destination IP address as a string (e.g. "192.168.1.255").
+     * @param message The content to be sent (e.g., a JSON string or status code).
+     * @param IP      The target IP address (can be a specific IP or a broadcast address).
      */
     public static void sendMessage(String message, String IP) {
         DatagramSocket socket = null;

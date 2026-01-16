@@ -10,11 +10,26 @@ import java.time.LocalTime;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+/**
+ * Handles persistent storage of chat history using a SQLite database.
+ * <p>
+ * This class manages the creation of tables for each conversation and provides
+ * methods to insert, retrieve, and delete messages associated with specific contacts.
+ * </p>
+ */
 public class Databasesql {
 
    private static final Logger LOGGER = LogManager.getLogger(Databasesql.class);
 
-
+   /**
+    * Initializes a dedicated storage table for a specific contact's conversation.
+    * <p>
+    * If the table already exists, no action is taken. This ensures that a structure
+    * is ready to store messages before any exchange begins.
+    * </p>
+    *
+    * @param contactID The unique identifier of the contact, used to name the specific table.
+    */
    public static void createChatTable(Long contactID) {
       Connection c = null;
       Statement stmt = null;
@@ -40,6 +55,18 @@ public class Databasesql {
       LOGGER.info("Table created successfully");
    }
 
+   /**
+    * Persists a new message into the database history.
+    * <p>
+    * This method saves the sender, the content, and the precise time of the message
+    * into the table dedicated to the specified contact.
+    * </p>
+    *
+    * @param ID         The unique identifier of the contact (conversation owner).
+    * @param expediteur The name of the person who sent the message.
+    * @param Message    The actual text content of the message.
+    * @param timestamp  The time at which the message was sent or received.
+    */
    public static void insertChat(Long ID, String expediteur, String Message, LocalTime timestamp) {
       Connection c = null;
       PreparedStatement pstmt = null; 
@@ -73,6 +100,17 @@ public class Databasesql {
    }
 
 
+   /**
+    * Retrieves the entire conversation history for a specific contact.
+    * <p>
+    * This allows the application to reload and display past messages when
+    * opening a chat window.
+    * </p>
+    *
+    * @param id_contact The unique identifier of the contact whose history is requested.
+    * @return A {@link ResultSet} containing all messages exchanged with this contact, 
+    * or null if an error occurs.
+    */
    public static ResultSet selectChat(Long id_contact) {
 
    Connection c = null;
@@ -96,6 +134,15 @@ public class Databasesql {
    return rs;
   }
 
+  /**
+   * Removes a specific message from the conversation history.
+   * <p>
+   * Identifies the message to be deleted based on its timestamp.
+   * </p>
+   *
+   * @param id_contact The unique identifier of the contact (identifies the table).
+   * @param timestamp  The exact time of the message to be deleted.
+   */
   public static void deleteChat(String id_contact, LocalTime timestamp) {
       Connection c = null;
       PreparedStatement pstmt = null; 

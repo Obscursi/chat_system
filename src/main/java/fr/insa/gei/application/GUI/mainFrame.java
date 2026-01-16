@@ -34,6 +34,14 @@ import fr.insa.gei.application.databases.Databasesql;
 import fr.insa.gei.application.network.Contact_Discovery.UdpSender;
 import fr.insa.gei.application.network.messages.GenerateMessages;
 
+/**
+ * The main dashboard of the application.
+ * <p>
+ * This class serves as the central hub for the user, displaying the list of
+ * online contacts, system notifications, and providing access to chat sessions
+ * and profile management.
+ * </p>
+ */
 public class mainFrame extends JFrame {
 
     private static final Logger LOGGER = LogManager.getLogger(mainFrame.class);
@@ -51,6 +59,15 @@ public class mainFrame extends JFrame {
     private final Color TEXT_COLOR = new Color(30, 30, 30);
     private final Color HOVER_COLOR = new Color(230, 235, 245);
 
+    /**
+     * Initializes the main application window.
+     * <p>
+     * Sets up the layout including the contact list, notification area, and header.
+     * It also triggers the initial username prompt upon startup.
+     * </p>
+     *
+     * @param moi The object representing the current local user.
+     */
     public mainFrame(User moi) {
         this.user = moi;
 
@@ -163,7 +180,11 @@ public class mainFrame extends JFrame {
         return btn;
     }
 
-    
+    /**
+     * Updates the UI and internal state when the user selects a new nickname.
+     *
+     * @param texte The new nickname entered by the user.
+     */
     private void nameParse(String texte) {
         LOGGER.info("Nickname chosen : " + texte);
         nameLabel.setText("Welcome, " + texte);
@@ -172,6 +193,13 @@ public class mainFrame extends JFrame {
         User.INSTANCE.setIsConnected(true);
     }
 
+    /**
+     * Handles the application shutdown process.
+     * <p>
+     * Sends a disconnection signal to the network before closing the window
+     * to ensure the user is removed from other users' contact lists.
+     * </p>
+     */
     public void quit() {
         LOGGER.info("Goodbye !!");
         try {
@@ -182,6 +210,14 @@ public class mainFrame extends JFrame {
         this.dispose();
     }
 
+    /**
+     * Initiates the workflow to change the user's nickname.
+     * <p>
+     * Clears current contacts (to force a refresh) and opens the identification popup.
+     * </p>
+     *
+     * @param m The title message for the popup dialog.
+     */
     public void change(String m) {
         contactsContainer.removeAll();
         mapContactPanels.clear();
@@ -196,7 +232,17 @@ public class mainFrame extends JFrame {
         auto.setVisible(true);
     }
 
-    
+    /**
+     * Adds a newly discovered contact to the visual list.
+     * <p>
+     * Creates a clickable card for the contact. Clicking the card opens
+     * a chat session (via {@link chatFrame}) and initializes the message database
+     * for this user.
+     * </p>
+     *
+     * @param contactName The display name of the contact.
+     * @param contactID   The unique identifier of the contact.
+     */
     public void addContact(String contactName, Long contactID) {
         if (mapContactPanels.containsKey(contactID)) {
             return;
@@ -264,6 +310,14 @@ public class mainFrame extends JFrame {
         frame.setVisible(true);
     }
 
+    /**
+     * Removes a contact from the dashboard list.
+     * <p>
+     * Typically called when a "Disconnect" signal is received from a peer.
+     * </p>
+     *
+     * @param contactID The unique identifier of the contact to remove.
+     */
     public void supprimerContact(Long contactID) {
         LOGGER.info(mapContactPanels.toString());
         if (mapContactPanels.containsKey(contactID)) {
@@ -275,7 +329,15 @@ public class mainFrame extends JFrame {
         }
     }
 
-    
+    /**
+     * Displays a system notification on the dashboard.
+     * <p>
+     * Used to inform the user about events like incoming messages from closed windows
+     * or contact updates.
+     * </p>
+     *
+     * @param message The content of the notification.
+     */
     public void addNotification(String message) {
         SwingUtilities.invokeLater(() -> {
             JPanel notifCard = new JPanel(new BorderLayout());
@@ -305,6 +367,12 @@ public class mainFrame extends JFrame {
         });
     }
 
+    /**
+     * Displays a modal error dialog to the user.
+     *
+     * @param title   The title of the error window.
+     * @param message The detailed error message to display.
+     */
     public void showError(String title, String message) {
         SwingUtilities.invokeLater(() -> {
             javax.swing.JDialog errorDialog = new javax.swing.JDialog(this, title, true);
@@ -366,4 +434,3 @@ public class mainFrame extends JFrame {
         });
     }
 }
-

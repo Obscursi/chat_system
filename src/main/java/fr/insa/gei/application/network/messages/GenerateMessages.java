@@ -9,107 +9,86 @@ import java.util.concurrent.ThreadLocalRandom;
 import fr.insa.gei.application.People_Manager.User_Manager.User;
 
 /**
- * General-purpose networking utilities used by the application.
- *
- * <p>This class currently provides a helper to generate the protocol message
- * used for discovery (type:name:address:port). It determines the local
- * outbound IP address by opening a short-lived socket to an external host
- * (here "google.com") and reading the local socket address.</p>
- *
- * <p>Note: the class stores the last-resolved local address in the public
- * static field {@link #address} for other modules to consult.</p>
- *
- * @since 1.0
+ * Utility class responsible for constructing and parsing network protocol messages.
+ * <p>
+ * This class formats data into the colon-separated string format required by the
+ * application's communication protocol and parses incoming raw strings back into objects.
+ * </p>
  */
 public class GenerateMessages {
 
     /**
-     * Last resolved local IPv4 address used for outgoing connections.
-     *
-     * <p>Set by {@link #gen_message_udp(String, user)} when it computes the local
-     * address. May be null until {@code gen_message_udp} has been called.</p>
+     * Stores the last resolved local IP address for external access.
      */
     public static String address;
     
     /**
-     * Generate a protocol message string for the given message type and user.
+     * Generates a standard protocol string for UDP broadcasts.
+     * <p>
+     * The message includes the local user's identity, the resolved local IP address,
+     * a randomly assigned port, and the current timestamp.
+     * </p>
      *
-     * <p>The produced string uses the colon-separated format expected by the
-     * application's discovery protocol:
-     * {@code type:name:localAddress:tcpPort}.</p>
-     *
-     * <p>To determine the local outbound address, this method temporarily
-     * connects a socket to an external host and reads the socket's local
-     * address. The socket is closed before returning.</p>
-     *
-     * @param type message type (e.g. "Connect", "Ack", "Reject")
-     * @return a colon-separated protocol message ready to be sent over UDP
-     * @throws Exception if the temporary socket connection fails or the user
-     *                   object does not provide required information
-     * @since 1.0
+     * @param type The message type (e.g., "Connect").
+     * @return A formatted string: {@code type:name:ip:port:id:timestamp}.
+     * @throws Exception If the local IP address cannot be resolved.
      */
     public static String gen_message_udp(String type) throws Exception{
 
-        // Base message starts with the type token.
         String res = type;
 
-        // Create a short-lived socket to determine the local outbound IP address.
         Socket socket1 = new Socket();
-
-        // Connect to a well-known external host: this does not send application data,
-        // it's only used to let the OS choose the outgoing interface/address.
         socket1.connect(new InetSocketAddress("google.com", 80));
-
-        // Read the local address chosen by the OS for that outbound connection.
         String addresse = socket1.getLocalAddress().getHostAddress();
 
-        // Obtain the TCP port where this user is listening (from the user object).
         int randomPort = ThreadLocalRandom.current().nextInt(1024, 65001);
         String port = Integer.toString(randomPort);
 
-        // Store the resolved local address for other modules to consult.
         address = addresse;
-
-        // Close the helper socket to free resources.
         socket1.close();
 
-        LocalTime timestamp = LocalTime.now(); // computers in the network need to be on the same time zone
+        LocalTime timestamp = LocalTime.now(); 
 
-        // Return the protocol message in the expected format.
-        return res + ":"+ User.INSTANCE.getName() + ":" + addresse + ":" + port + ":" + User.INSTANCE.getId() + ":" + timestamp.getHour() + ":" + timestamp.getMinute() + ":" + timestamp.getSecond(); //eventually add nano seconds to differiate 2 time stamps more easily
+        return res + ":"+ User.INSTANCE.getName() + ":" + addresse + ":" + port + ":" + User.INSTANCE.getId() + ":" + timestamp.getHour() + ":" + timestamp.getMinute() + ":" + timestamp.getSecond(); 
     }
 
+    /**
+     * Generates a protocol string specifically for TCP connection negotiation.
+     * <p>
+     * Unlike the UDP method, this embeds a specific port number required for
+     * the TCP handshake process.
+     * </p>
+     *
+     * @param type        The message type (e.g., "tcpConnection").
+     * @param portMessage The specific port number to be shared with the remote peer.
+     * @return A formatted string including the specified port.
+     * @throws Exception If the local IP address cannot be resolved.
+     */
     public static String gen_message_for_tcp(String type, int portMessage) throws Exception{
 
-        // Base message starts with the type token.
         String res = type;
 
-        // Create a short-lived socket to determine the local outbound IP address.
         Socket socket1 = new Socket();
-
-        // Connect to a well-known external host: this does not send application data,
-        // it's only used to let the OS choose the outgoing interface/address.
         socket1.connect(new InetSocketAddress("google.com", 80));
-
-        // Read the local address chosen by the OS for that outbound connection.
         String addresse = socket1.getLocalAddress().getHostAddress();
 
-        // Obtain the TCP port where this user is listening (from the user object).
         String port = Integer.toString(portMessage);
 
-        // Store the resolved local address for other modules to consult.
         address = addresse;
-
-        // Close the helper socket to free resources.
         socket1.close();
 
-        LocalTime timestamp = LocalTime.now(); // computers in the network need to be on the same time zone
+        LocalTime timestamp = LocalTime.now();
 
-        // Return the protocol message in the expected format.
-        return res + ":"+ User.INSTANCE.getName() + ":" + addresse + ":" + port + ":" + User.INSTANCE.getId() + ":" + timestamp.getHour() + ":" + timestamp.getMinute() + ":" + timestamp.getSecond(); //eventually add nano seconds to differiate 2 time stamps more easily
+        return res + ":"+ User.INSTANCE.getName() + ":" + addresse + ":" + port + ":" + User.INSTANCE.getId() + ":" + timestamp.getHour() + ":" + timestamp.getMinute() + ":" + timestamp.getSecond(); 
     }
 
 
+    /**
+     * Parses a raw protocol string into a structured {@link Message} object.
+     *
+     * @param unparsedMessage The colon-separated string received from the network.
+     * @return A {@link Message} object containing the extracted type, author ID, and timestamp.
+     */
     public static Message getMessageFromString(String unparsedMessage){
 
         String[] splitMessage = unparsedMessage.split(":");

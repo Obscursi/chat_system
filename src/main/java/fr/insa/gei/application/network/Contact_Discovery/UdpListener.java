@@ -18,34 +18,49 @@ import fr.insa.gei.application.People_Manager.User_Manager.Contact;
 import fr.insa.gei.application.network.messages.GenerateMessages;
 import fr.insa.gei.application.network.messages.Message;
 
-    /**
-     * Background UDP listener running in its own thread.
-     *
-     * <p>The listener binds a DatagramSocket to port 12345 and waits for incoming
-     * packets. For each received packet it builds a {@code gestion_r} instance
-     * and delegates analysis. The listener attempts to avoid processing messages
-     * that appear to originate from the local host.</p>
-     */
-
-
+/**
+ * Monitors the network for incoming UDP discovery packets.
+ * <p>
+ * This component runs in the background to detect presence broadcasts and
+ * status updates from other users on the network. It filters out self-generated
+ * traffic and dispatches valid messages to the appropriate handlers.
+ * </p>
+ */
 public class UdpListener extends Thread {
 
         private static final Logger LOGGER = LogManager.getLogger(UdpListener.class);
 
-
+        /**
+         * Initializes the UDP listening thread.
+         */
         public UdpListener (){
         }
 
-
-        /** Interface that observers of the UdpListener must implement. */
+        /**
+         * Defines the contract for components that need to react to network events.
+         * <p>
+         * Implement this interface to receive notifications when a specific
+         * network event (like a TCP connection request) is detected by the listener.
+         * </p>
+         */
         public interface Observer {
-            /** Method that is called each time a message is received */
+            /** * Triggered when a relevant network message is received. 
+             * * @param address The IP address of the sender.
+             * @param numPort The port number associated with the request.
+             */
             void handle(InetAddress address, int numPort);
         }
 
         private final List<Observer> observers = new ArrayList<>();
 
-        /** Adds a new observer to the class, for which the handle method will be called for each incoming message. */
+        /**
+         * Registers a new observer to receive network event notifications.
+         * <p>
+         * Allows external components (like the TCP Manager) to subscribe to
+         * incoming connection requests detected by this listener.
+         * </p>
+         * * @param obs The observer instance to register.
+         */
         public void addObserver(Observer obs) {
             synchronized (this.observers) {
                 this.observers.add(obs);
@@ -53,12 +68,16 @@ public class UdpListener extends Thread {
         }
 
         /**
-         * Main loop of the listener thread.
-         *
-         * <p>Opens a DatagramSocket on port 12345 and continuously receives packets.
-         * For each packet it extracts the sender address and payload, avoids
-         * processing self-originated messages and forwards the payload to the
-         * {@link gestion_r} analyser.</p>
+         * Executes the continuous listening process.
+         * <p>
+         * This is the main lifecycle of the thread. It continuously monitors the
+         * specific UDP port for incoming packets. When a packet is received, it:
+         * 1. Identifies the sender.
+         * 2. Ignores messages sent by the local user (loopback filtering).
+         * 3. Routes TCP connection requests to registered observers.
+         * 4. Delegates general status messages (like name changes or disconnects) 
+         * to the logic manager.
+         * </p>
          */
         @Override
         public void run(){

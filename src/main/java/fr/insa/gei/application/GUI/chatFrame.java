@@ -37,6 +37,13 @@ import fr.insa.gei.application.databases.Databasesql;
 import fr.insa.gei.application.network.manager.TcpManager;
 import fr.insa.gei.application.network.manager.ThreadManager;
 
+/**
+ * Represents the graphical user interface for a one-on-one chat session.
+ * <p>
+ * This window manages the display of conversation history, captures user input
+ * for sending messages, and handles real-time updates when new messages are received.
+ * </p>
+ */
 public class chatFrame extends JFrame implements updatableWindows{
 
     private static final Logger LOGGER = LogManager.getLogger(chatFrame.class);
@@ -53,6 +60,16 @@ public class chatFrame extends JFrame implements updatableWindows{
     private final Color OTHER_BG_COLOR = new Color(229, 229, 234); // Grey
     private final Color OTHER_TEXT_COLOR = Color.BLACK;
 
+    /**
+     * Initializes a new chat window for a specific contact.
+     * <p>
+     * Sets up the window layout, input controls, and registers this instance
+     * with the window manager to handle incoming events.
+     * </p>
+     *
+     * @param Name The display name of the contact.
+     * @param Id   The unique identifier of the contact.
+     */
     public chatFrame(String Name, Long Id) {
         this.contactName = Name;
         this.contactId = Id;
@@ -111,6 +128,13 @@ public class chatFrame extends JFrame implements updatableWindows{
         pack();
     }
 
+    /**
+     * Retrieves and displays the conversation history from the local database.
+     * <p>
+     * This ensures that when the user opens the window, previous exchanges
+     * are visible and correctly formatted.
+     * </p>
+     */
     private void loadHistory() {
         ResultSet rs = Databasesql.selectChat(contactId);
         try {
@@ -131,6 +155,17 @@ public class chatFrame extends JFrame implements updatableWindows{
         }
     }
 
+    /**
+     * Processes a user's outgoing message.
+     * <p>
+     * This method performs three actions:
+     * 1. Persists the message to the local database.
+     * 2. Updates the UI to show the sent message immediately.
+     * 3. Initiates the network transmission to the recipient.
+     * </p>
+     *
+     * @param message The text content to be sent.
+     */
     private void sendMessage(String message) {
         LocalTime time = LocalTime.now();
 
@@ -147,6 +182,15 @@ public class chatFrame extends JFrame implements updatableWindows{
         }
     }
 
+    /**
+     * Handles incoming messages from the remote contact.
+     * <p>
+     * This method is triggered by the network layer. It updates the UI to display
+     * the received message and saves it to the local history.
+     * </p>
+     *
+     * @param message The content of the received message.
+     */
     @Override
     public void updateData(String message) {
         SwingUtilities.invokeLater(() -> {
@@ -157,6 +201,13 @@ public class chatFrame extends JFrame implements updatableWindows{
         Databasesql.insertChat(contactId, "autre", message, timestamp);
     }
 
+    /**
+     * Visually appends a new message bubble to the chat conversation view.
+     *
+     * @param message The text to display.
+     * @param time    The timestamp of the message.
+     * @param isMe    {@code true} if the message was sent by the user; {@code false} if received.
+     */
     private void addBubble(String message, LocalTime time, boolean isMe) {
         JPanel rowPanel = new JPanel();
         rowPanel.setLayout(new BoxLayout(rowPanel, BoxLayout.X_AXIS));
@@ -180,6 +231,9 @@ public class chatFrame extends JFrame implements updatableWindows{
         scrollToBottom();
     }
 
+    /**
+     * Automatically scrolls the chat view to the most recent message.
+     */
     private void scrollToBottom() {
         SwingUtilities.invokeLater(() -> {
             JScrollBar vertical = scrollPane.getVerticalScrollBar();
@@ -187,11 +241,22 @@ public class chatFrame extends JFrame implements updatableWindows{
         });
     }
 
+    /**
+     * Uniquely identifies this chat window instance based on the contact's ID.
+     *
+     * @return The contact ID associated with this window.
+     */
     @Override
     public String getWindowId() {
         return this.contactId.toString();
     }
 
+    /**
+     * A custom graphical component representing a single message bubble.
+     * <p>
+     * Handles the rendering of the rounded background, text wrapping, and timestamp display.
+     * </p>
+     */
     private class BubblePanel extends JPanel {
         private final boolean isMe;
 

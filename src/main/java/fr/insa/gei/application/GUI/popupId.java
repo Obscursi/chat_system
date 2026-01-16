@@ -21,11 +21,31 @@ import fr.insa.gei.application.People_Manager.User_Manager.User;
 import fr.insa.gei.application.network.Contact_Discovery.UdpSender;
 import fr.insa.gei.application.network.messages.GenerateMessages;
 
+/**
+ * A modal dialog used to prompt the user for their username.
+ * <p>
+ * This component handles user input validation, updates the user's identity,
+ * and triggers the network discovery process upon successful entry.
+ * </p>
+ */
 public class popupId extends JDialog {
 
     private mainFrame m;
     private static final Logger LOGGER = LogManager.getLogger(popupId.class);
     
+    /**
+     * Constructs and displays the identification popup.
+     * <p>
+     * Validates that the input is not empty and does not exceed length limits.
+     * On success, it executes the callback, updates the user object, and broadcasts
+     * a connection message to the network.
+     * </p>
+     *
+     * @param main     The parent frame (main application window).
+     * @param title    The text query displayed to the user (e.g., "Choose a name").
+     * @param callback A function to execute when a valid name is entered (UI update).
+     * @param user     The user object to be updated with the new name.
+     */
     public popupId(mainFrame main, String title, Consumer<String> callback, User user){
         super();
         m = main;

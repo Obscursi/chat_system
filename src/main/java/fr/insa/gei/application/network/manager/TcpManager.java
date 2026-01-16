@@ -18,12 +18,31 @@ import fr.insa.gei.application.databases.DatabaseContactList;
 import fr.insa.gei.application.network.Contact_Discovery.UdpSender;
 import fr.insa.gei.application.network.messages.GenerateMessages;
 
+/**
+ * Manages the TCP network operations for reliable message exchange.
+ * <p>
+ * This class handles the dual role of the application in a peer-to-peer context:
+ * acting as a temporary server to receive incoming messages and acting as a client
+ * to initiate connections and send messages to remote peers.
+ * </p>
+ */
 public class TcpManager {
 
     private static final Logger LOGGER = LogManager.getLogger(TcpManager.class);
     private static final int SERVER_TIMEOUT_MS = 5000;
     private static final int CLIENT_CONNECTION_DELAY_MS = 500;
 
+    /**
+     * Starts a temporary TCP server to listen for an incoming message.
+     * <p>
+     * This method opens a specific port and waits for a remote peer to connect.
+     * Once connected, it receives the text message, identifies the sender based on
+     * their IP address, and dispatches the content to the appropriate chat window.
+     * The server shuts down automatically after handling the message or upon timeout.
+     * </p>
+     *
+     * @param port The port number on which to listen for the incoming connection.
+     */
     public static void runServerTcp(int port){
             try (ServerSocket serverSocket = new ServerSocket(port)) {
                 
@@ -65,6 +84,19 @@ public class TcpManager {
             }
     }
 
+    /**
+     * Initiates a reliable transmission of a message to a remote user.
+     * <p>
+     * This method orchestrates a handshake protocol:
+     * 1. It selects a random port.
+     * 2. It sends a UDP signal to the target, instructing them to open that port (acting as a server).
+     * 3. It waits briefly for the target to prepare.
+     * 4. It establishes a TCP connection to the target and transmits the message payload.
+     * </p>
+     *
+     * @param addressIp    The IP address of the recipient.
+     * @param messageToSend The actual text content to be delivered.
+     */
     public static void runClientTcp(String addressIp, String messageToSend){
         LOGGER.info("Sending Udp connection message");
             int randomPort = ThreadLocalRandom.current().nextInt(1024, 65001);
