@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.net.DatagramPacket;
 import java.net.DatagramSocket;
 import java.net.InetAddress;
-import java.net.Socket;
 import java.net.SocketException;
 import java.util.ArrayList;
 import java.util.List;
@@ -110,8 +109,6 @@ public class UdpListener extends Thread {
                 Message receivedMessage = GenerateMessages.getMessageFromString(received);
 
                 Contact contact = new Contact(received); //contact formed by the message received. Only purpose of him is the clarity (we can use getter to get the IpAddress of the contact for example)
-
-                Socket socket1 = new Socket();
 
                 try {
                     // Avoid processing messages that appear to come from ourselves.
