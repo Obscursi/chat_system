@@ -36,7 +36,6 @@ public class Databasesql {
          c.close();
       } catch ( Exception e ) {
          LOGGER.error( e.getClass().getName() + ": " + e.getMessage() );
-         System.exit(0);
       }
       LOGGER.info("Table created successfully");
    }
@@ -96,15 +95,15 @@ public class Databasesql {
 
    } catch ( Exception e ) {
       LOGGER.error( e.getClass().getName() + ": " + e.getMessage() );
-      System.exit(0);
+
    }
    LOGGER.info("Operation done successfully");
    return rs;
   }
 
-  public static void deleteDiscussion( String id_contact, LocalTime timestamp) {
+  public static void deleteDiscussion(String id_contact, LocalTime timestamp) {
       Connection c = null;
-      Statement stmt = null;
+      PreparedStatement pstmt = null; 
       
       try {
          Class.forName("org.sqlite.JDBC");
@@ -112,15 +111,23 @@ public class Databasesql {
          c.setAutoCommit(false);
          LOGGER.info("Opened database successfully");
 
-         stmt = c.createStatement();
-         String sql = "DELETE from discussion_" + id_contact + " where date_envoi=" + timestamp +";";
-         stmt.executeUpdate(sql);
+         String sql = "DELETE from discussion_" + id_contact + " where date_envoi = ?";
+         
+         pstmt = c.prepareStatement(sql);
+         
+         pstmt.setString(1, timestamp.toString()); 
+
+         int rowAffected = pstmt.executeUpdate();
+         LOGGER.debug("Nombre de messages supprimés : " + rowAffected);
+
          c.commit();
-         stmt.close();
+         
+         pstmt.close();
          c.close();
+         
       } catch ( Exception e ) {
-         LOGGER.error( e.getClass().getName() + ": " + e.getMessage() );
-         System.exit(0);
+         LOGGER.error(e.getClass().getName() + ": " + e.getMessage());
+         throw new RuntimeException(e);
       }
       LOGGER.info("Operation done successfully");
    }
