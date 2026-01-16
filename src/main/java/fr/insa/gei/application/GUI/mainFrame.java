@@ -332,4 +332,28 @@ public class mainFrame extends JFrame {
             notificationsContainer.repaint();
         });
     }
+
+    public void showError(String title, String message) {
+        SwingUtilities.invokeLater(() -> {
+            javax.swing.JTextArea textArea = new javax.swing.JTextArea(message);
+            textArea.setFont(new Font("SansSerif", Font.PLAIN, 14));
+            textArea.setLineWrap(true);
+            textArea.setWrapStyleWord(true);
+            textArea.setEditable(false);
+            textArea.setBackground(new Color(250, 250, 250));
+            textArea.setBorder(new EmptyBorder(10, 10, 10, 10));
+
+            JScrollPane scrollPane = new JScrollPane(textArea);
+            scrollPane.setPreferredSize(new Dimension(600, 300));
+            scrollPane.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY));
+
+            javax.swing.JOptionPane.showMessageDialog(
+                this, 
+                scrollPane, 
+                title, 
+                javax.swing.JOptionPane.ERROR_MESSAGE
+            );
+        });
+    }
 }
+
