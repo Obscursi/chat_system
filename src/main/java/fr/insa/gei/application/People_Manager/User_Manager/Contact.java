@@ -41,7 +41,7 @@ public class Contact {
             InetAddress ipInetAddress = InetAddress.getByName(ipAddress);
             return ipInetAddress;
         } catch (UnknownHostException e) {
-            throw new RuntimeException("Impossible to convert the IP: " + ipAddress, e);
+            throw new RuntimeException("Impossible to convert the IP");
         }
     }
 

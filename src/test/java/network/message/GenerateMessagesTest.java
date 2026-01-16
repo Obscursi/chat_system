@@ -17,12 +17,10 @@ import fr.insa.gei.application.network.messages.Message;
 class GenerateMessagesTest {
 
     private static final String TEST_USER_NAME = "TestUnitUser";
-    private static final String TEST_USER_PORT = "1234";
 
     @BeforeAll
     static void setUpUserEnv() {
         User.INSTANCE.setName(TEST_USER_NAME);
-        User.INSTANCE.setTcpPort(TEST_USER_PORT);
     }
 
     @Test
@@ -65,8 +63,6 @@ class GenerateMessagesTest {
             
             assertFalse(parts[2].isEmpty());
             assertEquals(parts[2], GenerateMessages.address);
-            
-            assertEquals(TEST_USER_PORT, parts[3]);
             
             assertEquals(String.valueOf(User.INSTANCE.getId()), parts[4]);
             

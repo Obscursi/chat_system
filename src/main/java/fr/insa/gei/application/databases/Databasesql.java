@@ -106,7 +106,7 @@ public class Databasesql {
          c.setAutoCommit(false);
          LOGGER.info("Opened database successfully");
 
-         String sql = "DELETE from chat_" + id_contact + " where timestampe = ?";
+         String sql = "DELETE from chat_" + id_contact + " where timestamp = ?";
          
          pstmt = c.prepareStatement(sql);
          

@@ -94,6 +94,6 @@ class ContactTest {
         });
 
         LOGGER.info("Exception catch like wanted : " + exception.getMessage());
-        assertTrue(exception.getMessage().contains("Imporsible to convert the IP"));
+        assertTrue(exception.getMessage().contains("Impossible to convert the IP"));
     }
 }
