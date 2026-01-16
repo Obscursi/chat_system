@@ -1,17 +1,15 @@
 package fr.insa.gei.application.GUI;
 
-import java.awt.BorderLayout;
-import java.awt.Dimension;
-import java.awt.FlowLayout;
-import java.awt.GridLayout;
+import java.awt.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.util.HashMap;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 
-import javax.swing.JButton;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.SwingUtilities;
+import javax.swing.*;
+import javax.swing.border.EmptyBorder;
+import javax.swing.border.LineBorder;
 
 import fr.insa.gei.application.People_Manager.User_Manager.User;
 import fr.insa.gei.application.databases.Databasesql;
@@ -21,141 +19,297 @@ import fr.insa.gei.application.network.messages.GenerateMessages;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-
-public class mainFrame extends JFrame{
-    /**
-     * Create the GUI and show it.  For thread safety,
-     * this method should be invoked from the
-     * event-dispatching thread.
-     */
-    private static JPanel contactPanel;
-    private final JLabel name = new JLabel();
-    private final HashMap<Long, JButton> mapBoutons = new HashMap<>();
-    private final User user;
+public class mainFrame extends JFrame {
 
     private static final Logger LOGGER = LogManager.getLogger(mainFrame.class);
+    private JPanel contactsContainer;
+    private JPanel notificationsContainer;
+    private JLabel nameLabel;
+    
+    private final User user;
+    private final HashMap<Long, JPanel> mapContactPanels = new HashMap<>();
 
+    // --- Couleurs Modernes ---
+    private final Color ACCENT_COLOR = new Color(0, 122, 255);
+    private final Color BG_COLOR = new Color(245, 245, 247);
+    private final Color CARD_BG = Color.WHITE;
+    private final Color TEXT_COLOR = new Color(30, 30, 30);
+    private final Color HOVER_COLOR = new Color(230, 235, 245);
 
-    public  mainFrame(User moi){
-        // Create and set up the window.
+    public mainFrame(User moi) {
+        this.user = moi;
 
-        user = moi;
-
-        setTitle("Chat-System");
+        setTitle("Chat-System - Dashboard");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
-        setPreferredSize(new Dimension(800,500));
+        setPreferredSize(new Dimension(950, 600)); // Un peu plus large pour les boutons
         setLayout(new BorderLayout());
+        getContentPane().setBackground(BG_COLOR);
 
 
-        contactPanel = new JPanel(new GridLayout(0,1));
-        JScrollPane contact = new JScrollPane(contactPanel);
-        getContentPane().add(contact, BorderLayout.CENTER);
+        JPanel headerPanel = new JPanel(new BorderLayout());
+        headerPanel.setBackground(Color.WHITE);
+        headerPanel.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, new Color(200, 200, 200)));
+        headerPanel.setPreferredSize(new Dimension(getWidth(), 60));
 
+        nameLabel = new JLabel("Bienvenue", SwingConstants.CENTER);
+        nameLabel.setFont(new Font("SansSerif", Font.BOLD, 18));
+        nameLabel.setForeground(TEXT_COLOR);
+        
+        headerPanel.add(nameLabel, BorderLayout.CENTER);
+        getContentPane().add(headerPanel, BorderLayout.NORTH);
+
+
+        JPanel mainContent = new JPanel(new GridLayout(1, 2, 20, 0));
+        mainContent.setBackground(BG_COLOR);
+        mainContent.setBorder(new EmptyBorder(20, 20, 20, 20));
+
+
+        JPanel leftPanel = createSectionPanel("Contacts");
+        contactsContainer = new JPanel();
+        contactsContainer.setLayout(new BoxLayout(contactsContainer, BoxLayout.Y_AXIS));
+        contactsContainer.setBackground(Color.WHITE);
+        
+        JScrollPane scrollContacts = new JScrollPane(contactsContainer);
+        scrollContacts.setBorder(null);
+        scrollContacts.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        leftPanel.add(scrollContacts, BorderLayout.CENTER);
+
+
+        JPanel rightPanel = createSectionPanel("Notifications");
+        notificationsContainer = new JPanel();
+        notificationsContainer.setLayout(new BoxLayout(notificationsContainer, BoxLayout.Y_AXIS));
+        notificationsContainer.setBackground(Color.WHITE);
+
+        JScrollPane scrollNotifs = new JScrollPane(notificationsContainer);
+        scrollNotifs.setBorder(null);
+        scrollNotifs.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        rightPanel.add(scrollNotifs, BorderLayout.CENTER);
+
+        mainContent.add(leftPanel);
+        mainContent.add(rightPanel);
+        
+        getContentPane().add(mainContent, BorderLayout.CENTER);
+
+
+        JPanel footer = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        footer.setBackground(BG_COLOR);
+        
+        JButton changeButton = createStyledButton("Changer de Pseudo");
+        changeButton.addActionListener(e -> change());
+        
+        //Bouton de test notification
+        JButton testNotifButton = createStyledButton("Test Notif");
+        testNotifButton.addActionListener(e -> addNotification("Ceci est une notification de test système."));
+
+        //Bouton de test
+        JButton testContactButton = createStyledButton("Simuler Contact");
+        testContactButton.addActionListener(e -> {
+            
+            long fakeId = System.currentTimeMillis(); 
+            String fakeName = "Bot Test " + (fakeId % 100);
+
+            
+            addContact(fakeName, fakeId);
+            addNotification("Nouveau contact ajouté : " + fakeName);
+
+           
+            JPanel panel = mapContactPanels.get(fakeId);
+            
+            
+            if (panel != null) {
+                panel.setEnabled(false); // On grise le panel
+                openChatWindow(fakeName, fakeId, panel);
+            }
+        });
+
+        footer.add(testContactButton);
+        footer.add(testNotifButton);
+        footer.add(changeButton);
+        getContentPane().add(footer, BorderLayout.PAGE_END);
+
+       
+        this.addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent e) {
+                quit();
+            }
+        });
+
+       
         SwingUtilities.invokeLater(() -> {
-            // On décale un peu la position pour ne pas être pile au centre
             popupId auto = new popupId(this, "Qui êtes-vous ?", this::traiterDonneesRecues, user);
             setEnabled(false);
             auto.setLocation(this.getX() + 50, this.getY() + 50);
             auto.setVisible(true);
         });
-        
-        JButton changeButton = new JButton("Changer de Pseudo");
 
-        changeButton.addActionListener(e -> change());
-
-        
-        JPanel footer = new JPanel(new FlowLayout());
-
-        footer.add(changeButton);
-
-        getContentPane().add(footer, BorderLayout.PAGE_END);
-
-        this.addWindowListener(new java.awt.event.WindowAdapter() {
-            @Override
-            public void windowClosing(java.awt.event.WindowEvent e) {
-                quit();
-                // C'est ici que vous feriez vos sauvegardes si besoin
-            }
-        });
-
-                
         pack();
     }
 
-    private void traiterDonneesRecues(String texte){
-        LOGGER.info("Donnée reçue : " + texte);
-        name.setText(texte);
+    
+    private JPanel createSectionPanel(String title) {
+        JPanel panel = new JPanel(new BorderLayout());
+        panel.setBackground(Color.WHITE);
+        panel.setBorder(BorderFactory.createCompoundBorder(
+            new LineBorder(new Color(220, 220, 220), 1, true),
+            new EmptyBorder(10, 10, 10, 10)
+        ));
 
-        JPanel headerPanel = new JPanel();
+        JLabel titleLabel = new JLabel(title);
+        titleLabel.setFont(new Font("SansSerif", Font.BOLD, 14));
+        titleLabel.setForeground(Color.GRAY);
+        titleLabel.setBorder(new EmptyBorder(0, 5, 10, 0));
 
-        headerPanel.add(name);
+        panel.add(titleLabel, BorderLayout.NORTH);
+        return panel;
+    }
 
-        getContentPane().add(headerPanel, BorderLayout.NORTH);
+    private JButton createStyledButton(String text) {
+        JButton btn = new JButton(text);
+        btn.setFont(new Font("SansSerif", Font.PLAIN, 12));
+        btn.setBackground(ACCENT_COLOR);
+        btn.setForeground(Color.WHITE);
+        btn.setFocusPainted(false);
+        btn.setBorder(BorderFactory.createEmptyBorder(8, 15, 8, 15));
+        return btn;
+    }
+
+    
+    private void traiterDonneesRecues(String texte) {
+        LOGGER.info("Pseudo défini : " + texte);
+        nameLabel.setText("Bonjour, " + texte);
         this.revalidate();
         this.repaint();
     }
 
-    private void quit(){
+    private void quit() {
         LOGGER.info("Goodbye !!");
-        try{
+        try {
             Udp.sendMessage(GenerateMessages.gen_message_udp("Disconnect"), "255.255.255.255");
-        }catch(Exception e){}
+        } catch (Exception e) {
+            LOGGER.error("Erreur déconnexion", e);
+        }
         this.dispose();
     }
 
-    public void change(){
-        contactPanel.removeAll();
-        popupId auto = new popupId(this, "Comment voulez-vous vous appeler ?", this::traiterDonneesRecues, this.user);
+    public void change() {
+        contactsContainer.removeAll();
+        mapContactPanels.clear();
+        contactsContainer.revalidate();
+        contactsContainer.repaint();
+
+        popupId auto = new popupId(this, "Nouveau pseudo ?", this::traiterDonneesRecues, this.user);
         setEnabled(false);
         auto.setLocation(this.getX() + 50, this.getY() + 50);
         auto.setVisible(true);
     }
 
-    public void addContact(String contactName, Long contactID){ //On pourra utiliser setname avec les ID quand tous sera fini.
-
-        if (mapBoutons.containsKey(contactID)){
-            JButton b = mapBoutons.get(contactID);
-            contactPanel.remove(b);
-            mapBoutons.remove(contactID);
-        }
-
-        
-        JButton btn = new JButton("Ouvrir la discussion avec " + contactName);
-        Databasesql.createDiscussionTable(contactID);
     
-        btn.addActionListener(e -> {
-            // 1. Griser le bouton immédiatement
-            btn.setEnabled(false);
+    public void addContact(String contactName, Long contactID) {
+        if (mapContactPanels.containsKey(contactID)) {
+            return;
+        }
+        Databasesql.createDiscussionTable(contactID);
 
-            JFrame frame = new chatFrame(contactName, contactID);
+        JPanel contactCard = new JPanel(new BorderLayout());
+        contactCard.setMaximumSize(new Dimension(Integer.MAX_VALUE, 60));
+        contactCard.setBackground(CARD_BG);
+        contactCard.setBorder(BorderFactory.createCompoundBorder(
+            new EmptyBorder(5, 5, 5, 5),
+            BorderFactory.createMatteBorder(0, 0, 1, 0, new Color(240, 240, 240))
+        ));
+        contactCard.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 
-            
-            
-            // 3. Ajouter l'écouteur pour réactiver le bouton à la fermeture
-            frame.addWindowListener(new java.awt.event.WindowAdapter() {
-                @Override
-                public void windowClosed(java.awt.event.WindowEvent e) {
-                    // Se déclenche quand la fenêtre est détruite
-                    btn.setEnabled(true);
-                    WindowManager.unregister(contactID.toString());
+        JLabel lblName = new JLabel(contactName);
+        
+        lblName.setBorder(new EmptyBorder(0, 10, 0, 0));
+        
+        JLabel lblHint = new JLabel("Discuter >");
+        lblHint.setFont(new Font("SansSerif", Font.PLAIN, 11));
+        lblHint.setForeground(Color.LIGHT_GRAY);
+
+        contactCard.add(lblName, BorderLayout.CENTER);
+        contactCard.add(lblHint, BorderLayout.EAST);
+
+        contactCard.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                if (contactCard.isEnabled()) contactCard.setBackground(HOVER_COLOR);
+            }
+
+            @Override
+            public void mouseExited(MouseEvent e) {
+                if (contactCard.isEnabled()) contactCard.setBackground(CARD_BG);
+            }
+
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                if (contactCard.isEnabled()) {
+                    contactCard.setEnabled(false); 
+                    openChatWindow(contactName, contactID, contactCard);
                 }
-
-            });
-
-            frame.setVisible(true);
+            }
         });
-        contactPanel.add(btn);
-        mapBoutons.put(contactID, btn); 
-        contactPanel.revalidate();
-        contactPanel.repaint();
+
+        contactsContainer.add(contactCard);
+        mapContactPanels.put(contactID, contactCard);
+        
+        contactsContainer.revalidate();
+        contactsContainer.repaint();
+    }
+
+    private void openChatWindow(String contactName, Long contactID, JPanel sourcePanel) {
+        JFrame frame = new chatFrame(contactName, contactID);
+        
+        frame.addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosed(java.awt.event.WindowEvent e) {
+                sourcePanel.setEnabled(true);
+                sourcePanel.setBackground(CARD_BG); // Reset couleur
+                WindowManager.unregister(contactID.toString());
+            }
+        });
+        frame.setVisible(true);
     }
 
     public void supprimerContact(Long contactID) {
-        JButton btn = mapBoutons.get(contactID);
-        contactPanel.remove(btn);
-        mapBoutons.remove(contactID);
-        contactPanel.revalidate();
-        contactPanel.repaint();
+        if (mapContactPanels.containsKey(contactID)) {
+            JPanel p = mapContactPanels.get(contactID);
+            contactsContainer.remove(p);
+            mapContactPanels.remove(contactID);
+            contactsContainer.revalidate();
+            contactsContainer.repaint();
+        }
+    }
+
+    
+    public void addNotification(String message) {
+        SwingUtilities.invokeLater(() -> {
+            JPanel notifCard = new JPanel(new BorderLayout());
+            notifCard.setMaximumSize(new Dimension(Integer.MAX_VALUE, 70));
+            notifCard.setBackground(new Color(255, 250, 240));
+            notifCard.setBorder(BorderFactory.createCompoundBorder(
+                new EmptyBorder(5, 5, 5, 5),
+                BorderFactory.createLineBorder(new Color(240, 230, 200), 1, true)
+            ));
+
+            JLabel msgLabel = new JLabel("<html>" + message + "</html>");
+            msgLabel.setFont(new Font("SansSerif", Font.PLAIN, 12));
+            msgLabel.setBorder(new EmptyBorder(5, 5, 5, 5));
+
+            JLabel timeLabel = new JLabel(LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm")));
+            timeLabel.setFont(new Font("SansSerif", Font.ITALIC, 10));
+            timeLabel.setForeground(Color.GRAY);
+            timeLabel.setHorizontalAlignment(SwingConstants.RIGHT);
+
+            notifCard.add(msgLabel, BorderLayout.CENTER);
+            notifCard.add(timeLabel, BorderLayout.SOUTH);
+
+            notificationsContainer.add(notifCard, 0); 
+            
+            notificationsContainer.revalidate();
+            notificationsContainer.repaint();
+        });
     }
 }
