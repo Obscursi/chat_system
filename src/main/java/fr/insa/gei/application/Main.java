@@ -7,6 +7,7 @@ import org.apache.logging.log4j.Logger;
 
 import static fr.insa.UdpListenerLauncher.launchUdpListener;
 import fr.insa.gei.application.GUI.MainFrame;
+import fr.insa.gei.application.People_Manager.User_Manager.User;
 
 public class Main {
 
@@ -27,10 +28,20 @@ public class Main {
 
     public static void main(String[] args) throws IOException {
 
+        
+
         javax.swing.SwingUtilities.invokeLater(() -> {
             app = new MainFrame();
             app.setVisible(true);
         });
+
+        try {
+            User.INSTANCE.init();
+        } catch (Exception e) {
+            LOGGER.fatal("Failed to initialize local user: {}", e.getMessage());
+            app.showError("Fatal Error", "Could not initialize local user. The application will exit.");
+            return; // Exit application if user initialization fails
+        }
         
         launchUdpListener();
 

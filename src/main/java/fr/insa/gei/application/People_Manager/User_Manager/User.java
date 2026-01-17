@@ -25,21 +25,29 @@ public enum User { //enum is threadsafe by nature
     * TCP listening port for this user, represented as a string for simplicity.
     */
     private String tcpPort; 
+
+    private boolean isInitialized = false;
     
     /**
     * Connection state: true when the local user is considered connected.
     */
     private boolean isConnected = false;
 
+    private long userId;
+
+    public synchronized void init() throws Exception {
+        if (isInitialized) {
+            return; // Déjà fait, on ne fait rien
+        }
+        // Le calcul se fait ici, l'exception remontera si ça échoue
+        this.userId = generateUserId();
+        this.isInitialized = true;
+    }
+
     /**
     * The display name of the user. Non-empty string once constructed.
     */
     private String name;
-    
-    /**
-    * Unique id based on the MAC address
-    */
-    private final long userId = generateUserId();
 
     private static final Logger LOGGER = LogManager.getLogger(User.class);
 
@@ -145,7 +153,7 @@ public enum User { //enum is threadsafe by nature
      *
      * @return A long value derived from the MAC address, or 0 if no address is found.
      */
-    private long generateUserId(){
+    private long generateUserId() throws RuntimeException{
         try {
             Enumeration<NetworkInterface> interfaces =
                     NetworkInterface.getNetworkInterfaces();
@@ -160,6 +168,7 @@ public enum User { //enum is threadsafe by nature
             }
         } catch (Exception e) {
             LOGGER.error("Error in generateUserId() code : {}",e.getMessage());
+            throw new RuntimeException(e);
         }
         
         LOGGER.error("No MAC address found !!");
