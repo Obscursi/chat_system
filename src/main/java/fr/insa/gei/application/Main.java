@@ -35,14 +35,6 @@ public class Main {
             app = new MainFrame();
             app.setVisible(true);
         });
-
-        try {
-            User.INSTANCE.init();
-        } catch (Exception e) {
-            LOGGER.fatal("Failed to initialize local user: {}", e.getMessage());
-            app.showError("Fatal Error", "Could not initialize local user. The application will exit.");
-            return; // Exit application if user initialization fails
-        }
         
         launchUdpListener();
 

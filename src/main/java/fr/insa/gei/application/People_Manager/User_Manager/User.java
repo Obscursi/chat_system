@@ -25,24 +25,13 @@ public enum User { //enum is threadsafe by nature
     * TCP listening port for this user, represented as a string for simplicity.
     */
     private String tcpPort; 
-
-    private boolean isInitialized = false;
     
     /**
     * Connection state: true when the local user is considered connected.
     */
     private boolean isConnected = false;
 
-    private long userId;
-
-    public synchronized void init() throws Exception {
-        if (isInitialized) {
-            return; // Déjà fait, on ne fait rien
-        }
-        // Le calcul se fait ici, l'exception remontera si ça échoue
-        this.userId = generateUserId();
-        this.isInitialized = true;
-    }
+    private final long userId = generateUserId();
 
     /**
     * The display name of the user. Non-empty string once constructed.
@@ -155,24 +144,29 @@ public enum User { //enum is threadsafe by nature
      */
     private long generateUserId() throws RuntimeException{
         try {
-            Enumeration<NetworkInterface> interfaces =
-                    NetworkInterface.getNetworkInterfaces();
-
-            if (interfaces.hasMoreElements()) {
+            Enumeration<NetworkInterface> interfaces = NetworkInterface.getNetworkInterfaces();
+            while (interfaces.hasMoreElements()) { // On boucle pour trouver la BONNE interfac
                 NetworkInterface ni = interfaces.nextElement();
-                byte[] mac = ni.getHardwareAddress();
+                
+                
+                if (ni.isLoopback() || !ni.isUp() || ni.isVirtual()) continue; //if not interesting for us (loopback, virtual...)
 
-                if (mac != null || macToLong(mac)!=0) {
+                byte[] mac = ni.getHardwareAddress();
+                if (mac != null && mac.length > 0) {
                     return macToLong(mac);
                 }
             }
         } catch (Exception e) {
             LOGGER.error("Error in generateUserId() code : {}",e.getMessage());
-            throw new RuntimeException(e);
+            LOGGER.fatal("Failed to initialize local user: {}", e.getMessage());
+            System.exit(1);
         }
         
-        LOGGER.error("No MAC address found !!");
-        return 0;
+        //if we are here, no interface was found
+        LOGGER.error("Adresse MAC introuvable. Un Id aléatoire va être attribué, rendant inutile la sauvegarde des messages après la déconnexion.");
+        long randomId = new java.security.SecureRandom().nextLong();
+        
+        return randomId; // Nécessaire pour compiler, mais jamais atteint à cause du System.exit
 
     }
 }
