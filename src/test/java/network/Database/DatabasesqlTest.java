@@ -94,7 +94,7 @@ class DatabasesqlTest {
 
         if (rs.next()) {
             LOGGER.info("Données récupérées avec succès.");
-            assertEquals(TEST_ID, rs.getLong("id_contact"));
+            assertEquals(TEST_ID, rs.getLong("idContact"));
             assertEquals(sender, rs.getString("sender"));
             assertEquals(content, rs.getString("content"));
             assertEquals(now.toString(), rs.getString("timestamp"));
