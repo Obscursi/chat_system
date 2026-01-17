@@ -46,12 +46,12 @@ public class Gestion_r {
     /**
      * Construct a handler for the given raw message.
      *
-     * @param m the raw colon-separated message (must not be null)
+     * @param rawMessage the raw colon-separated message (must not be null)
      */
-    public Gestion_r(String m) {
-        message = m;
+    public Gestion_r(String rawMessage) {
+        message = rawMessage;
         splitMessage = message.split(":");
-        contact=new Contact(m); //we generate a contact based on the received message
+        contact=new Contact(rawMessage); //we generate a contact based on the received message
     }
 
     /**
@@ -118,9 +118,9 @@ public class Gestion_r {
         // If the name is ours or already present in contacts, refuse the connection.
         if (splitMessage[1].equals(User.INSTANCE.getName()) || DatabaseContactList.isNameOfContactIn(contact.getName())) {
             try {
-                String m = GenerateMessages.gen_message_udp("Reject");
+                String messageToSend = GenerateMessages.gen_message_udp("Reject");
                 // Send rejection to the sender IP (splitMessage[2]).
-                UdpSender.sendMessage(m, splitMessage[2]);
+                UdpSender.sendMessage(messageToSend, splitMessage[2]);
             } catch (Exception e) {
                 // Intentionally silent: networking failures are not escalated here.
             }
@@ -129,14 +129,14 @@ public class Gestion_r {
             try {
 
                 if (DatabaseContactList.isContactIn(contact.getContactId())){
-                    String m = GenerateMessages.gen_message_udp("Ack");
-                    UdpSender.sendMessage(m, splitMessage[2]);
+                    String messageToSend = GenerateMessages.gen_message_udp("Ack");
+                    UdpSender.sendMessage(messageToSend, splitMessage[2]);
                     DatabaseContactList.changeNameOfContact(contact.getContactId(), splitMessage[1]);
                 }else{
 
                     // Accept the connection and notify the sender with an Ack.
-                    String m = GenerateMessages.gen_message_udp("Ack");
-                    UdpSender.sendMessage(m, splitMessage[2]);
+                    String messageToSend = GenerateMessages.gen_message_udp("Ack");
+                    UdpSender.sendMessage(messageToSend, splitMessage[2]);
                     DatabaseContactList.addContact(new Contact(message)); // à changer avec un contact qui sera une variable de la classe
 
                     // Update local contact list wi
