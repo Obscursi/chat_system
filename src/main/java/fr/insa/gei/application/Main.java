@@ -29,7 +29,7 @@ public class Main {
     public static void main(String[] args) throws IOException {
 
         javax.swing.SwingUtilities.invokeLater(() -> {
-            app = new MainFrame(User.INSTANCE);
+            app = new MainFrame();
             app.setVisible(true);
         });
         

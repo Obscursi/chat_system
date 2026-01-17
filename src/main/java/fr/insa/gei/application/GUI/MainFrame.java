@@ -49,7 +49,7 @@ public class MainFrame extends JFrame {
     private JPanel notificationsContainer;
     private JLabel nameLabel;
     
-    private final User user;
+    private User user = User.INSTANCE;
     private final HashMap<Long, JPanel> mapContactPanels = new HashMap<>();
 
     // --- Couleurs Modernes ---
@@ -68,8 +68,7 @@ public class MainFrame extends JFrame {
      *
      * @param moi The object representing the current local user.
      */
-    public MainFrame(User moi) {
-        this.user = moi;
+    public MainFrame() {
 
         setTitle("Chat-System - Dashboard");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
