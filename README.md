@@ -31,7 +31,12 @@ mvn clean compile
 mvn exec:java -Dexec.mainClass="fr.insa.gei.application.Main"
 ```
 
+# Testing
 
+If you want to run the test implemented you can do :
+```bash
+mvn test
+```
 
 # Packaging
 
@@ -52,14 +57,33 @@ java -jar target/projet_chatsystem-1.0-SNAPSHOT.jar
 # Project structure
 
  - `src/`
-    - `main/java/fr/insa/gei`
-      - `changeName.java`
-      - `Contact.java`
-      - `gestion_r.java`
-      - `Server.java`
-      - `tools.java`
-      - `udp.java`
-      - `User.java`
+    - `main/java/fr/insa/gei/application`
+      - `databases`
+        - `DatabaseContactList.java`
+        - `Databasesql.java`
+      - `GUI`
+        - `chatFrame.java`
+        - `MainFrame.java`
+        - `popupId.java`
+        - `updatableWindows.java`
+        - `WindowManager.java`
+      - `network`
+        - `Contact_Discovery`
+          - `UdpListener.java`
+          - `UdpSender.java`
+        - `manager`
+          - `TcpManager.java`
+          - `ThreadManager.java`
+        - `messages`
+          - `GenerateMessages.java`
+          - `Message.java`
+      - `People_Manager/User_Manager`
+        - `Contact.java`
+        - `ContactNotFound.java`
+        - `User.java`
+      - `Gestion_r.java`
+      - `Main.java`
+      - `UdpListenerLauncher.java`
  
 
 

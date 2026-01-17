@@ -1,10 +1,8 @@
-package fr.insa;
+package fr.insa.gei.application;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import fr.insa.gei.application.Gestion_r;
-import fr.insa.gei.application.Main;
 import fr.insa.gei.application.network.Contact_Discovery.UdpListener;
 import fr.insa.gei.application.network.manager.TcpManager;
 import fr.insa.gei.application.network.manager.ThreadManager;

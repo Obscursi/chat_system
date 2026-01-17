@@ -1,11 +1,12 @@
 package fr.insa.gei.application;
 
+import static fr.insa.gei.application.UdpListenerLauncher.launchUdpListener;
+
 import java.io.IOException;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import static fr.insa.UdpListenerLauncher.launchUdpListener;
 import fr.insa.gei.application.GUI.MainFrame;
 import fr.insa.gei.application.People_Manager.User_Manager.User;
 
