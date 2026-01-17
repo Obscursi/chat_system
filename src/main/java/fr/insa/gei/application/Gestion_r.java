@@ -10,6 +10,7 @@ import fr.insa.gei.application.People_Manager.User_Manager.User;
 import fr.insa.gei.application.databases.DatabaseContactList;
 import fr.insa.gei.application.network.Contact_Discovery.UdpSender;
 import fr.insa.gei.application.network.messages.GenerateMessages;
+import fr.insa.gei.application.network.messages.Message;
 
 /**
  * Incoming message handler that parses and processes discovery/connection messages.
@@ -50,7 +51,7 @@ public class Gestion_r {
     public Gestion_r(String m) {
         message = m;
         splitMessage = message.split(":");
-        contact=new Contact(m);
+        contact=new Contact(m); //we generate a contact based on the received message
     }
 
     /**
@@ -63,10 +64,13 @@ public class Gestion_r {
      */
     public void analyse() {
 
+        Message receivedMessage = GenerateMessages.getMessageFromString(message);
+        LOGGER.info("We are receive a message from the user with id : " + receivedMessage.getAuthorId() + " the message type is : " + receivedMessage.getType() + " at the time : " + receivedMessage.getTimestamp() + " and his ip address is : " + contact.getIpAddress());
+
         // Ignore messages that originate from this machine to avoid processing our own broadcasts.
-        if (splitMessage[2].equals(GenerateMessages.address)) { //il faudra changer ça idéalement parce que c'est confus. Pourquoi GenerateMessages.adress ? c'est parce que c'est lui a notre adresse IP mais bon c'est bizarre
+        /*if (splitMessage[2].equals(GenerateMessages.address)) { //il faudra changer ça idéalement parce que c'est confus. Pourquoi GenerateMessages.adress ? c'est parce que c'est lui a notre adresse IP mais bon c'est bizarre
             return;
-        }
+        }*/
 
         // Dispatch based on the command token.
         switch (splitMessage[0]) {
@@ -91,7 +95,8 @@ public class Gestion_r {
             }
 
             case "tcpConnection"-> {
-                //message type "tcpConnection" handled by Observers
+                //message type "tcpConnection" handled by runServerTcp. So if we are here => error
+                LOGGER.error("Error: received a tcpConnection message in UDP listener analyse function");
             }
 
             default -> LOGGER.error("Wrong Type for the last receive message");

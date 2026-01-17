@@ -11,7 +11,6 @@ import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import fr.insa.gei.application.Gestion_r;
 import fr.insa.gei.application.People_Manager.User_Manager.Contact;
 import fr.insa.gei.application.People_Manager.User_Manager.User;
 import fr.insa.gei.application.network.messages.GenerateMessages;
@@ -47,7 +46,7 @@ public class UdpListener extends Thread {
              * * @param address The IP address of the sender.
              * @param numPort The port number associated with the request.
              */
-            void handle(InetAddress address, int numPort);
+            void handle(String messageReceived, int numPort);
         }
 
         private final List<Observer> observers = new ArrayList<>();
@@ -107,23 +106,20 @@ public class UdpListener extends Thread {
 
             
                 Message receivedMessage = GenerateMessages.getMessageFromString(received);
-
                 Contact contact = new Contact(received); //contact formed by the message received. Only purpose of him is the clarity (we can use getter to get the IpAddress of the contact for example)
 
                 try {
                     // Avoid processing messages that appear to come from ourselves.
                     if (!(contact.getContactId()==(User.INSTANCE.getId()))){
-                        if (receivedMessage.getType().equals("tcpConnection")){ //if the message has this type, then
+                        //if (receivedMessage.getType().equals("tcpConnection")){ //if the message has this type, then
                             for (Observer obs : this.observers){
-                                obs.handle(contact.getInetAddress(),contact.getTcpPortInt());
+                                obs.handle(received,contact.getTcpPortInt());
                             }
-                        }else {
-                            LOGGER.info("We are receive a message from the user with id : " + receivedMessage.getAuthorId() + " the message type is : " + receivedMessage.getType() + " at the time : " + receivedMessage.getTimestamp());
-                            LOGGER.info("his ip address is : " + senderAddress.toString());
+                        //}else {
                             // Delegate message parsing and handling.
-                            Gestion_r message = new Gestion_r(received);
-                            message.analyse();
-                        }
+                        //    Gestion_r message = new Gestion_r(received);
+                        //    message.analyse();
+                        //}
                     }
                 } catch (Exception e){
                     LOGGER.error("Error while receiving the UDP message. Error code: {}", e.getMessage());

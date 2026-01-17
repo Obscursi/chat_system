@@ -1,16 +1,13 @@
 package fr.insa.gei.application;
 
 import java.io.IOException;
-import java.net.InetAddress;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import static fr.insa.UdpListenerLauncher.launchUdpListener;
 import fr.insa.gei.application.GUI.MainFrame;
 import fr.insa.gei.application.People_Manager.User_Manager.User;
-import fr.insa.gei.application.network.Contact_Discovery.UdpListener;
-import fr.insa.gei.application.network.manager.TcpManager;
-import fr.insa.gei.application.network.manager.ThreadManager;
 
 public class Main {
 
@@ -36,7 +33,9 @@ public class Main {
             app.setVisible(true);
         });
         
-        UdpListener serverThread = null;
+        launchUdpListener();
+
+        /*UdpListener serverThread = null;
 
         try {
             serverThread = new UdpListener();
@@ -53,13 +52,20 @@ public class Main {
 
         serverThread.addObserver(new UdpListener.Observer() {
             @Override
-            public void handle(InetAddress address, int numPort){ //on utilise pas l'@ IP pour l'instant
+            public void handle(String messageReceived, int numPort){ //on utilise pas l'@ IP pour l'instant
                 LOGGER.info("Entry in the observer : ");
-                ThreadManager.startThread(() -> TcpManager.runServerTcp(numPort));//créer un nouveau thread avec l'aide de ThreadManager
-                //ce nouveau thread envoie un msg sur le port spécifié et l'adresse IP
-                //ils peuvent discutter trql, chacun a l'@ IP et le port de l'autre
+
+                Message receivedMessage = GenerateMessages.getMessageFromString(messageReceived);
+
+                if (receivedMessage.getType().equals("tcpConnection")){ //if the message has this type, then
+                    ThreadManager.startThread(() -> TcpManager.runServerTcp(numPort));//créer un nouveau thread avec l'aide de ThreadManager
+                }else{
+                    //Delegate message parsing and handling.
+                    Gestion_r message = new Gestion_r(messageReceived);
+                    message.analyse();
+                }
             }
-        });
+        });*/
         
         
 
