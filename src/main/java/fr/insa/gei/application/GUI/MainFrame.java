@@ -49,7 +49,6 @@ public class MainFrame extends JFrame {
     private JPanel notificationsContainer;
     private JLabel nameLabel;
     
-    private User user = User.INSTANCE;
     private final HashMap<Long, JPanel> mapContactPanels = new HashMap<>();
 
     // --- Couleurs Modernes ---
@@ -142,7 +141,7 @@ public class MainFrame extends JFrame {
 
        
         SwingUtilities.invokeLater(() -> {
-            popupId auto = new popupId(this, "What is your name ?", this::nameParse, user);
+            popupId auto = new popupId(this, "What is your name ?", this::nameParse);
             setEnabled(false);
             auto.setLocation(this.getX() + 50, this.getY() + 50);
             auto.setVisible(true);
@@ -225,7 +224,7 @@ public class MainFrame extends JFrame {
 
         User.INSTANCE.setIsConnected(false);
 
-        popupId auto = new popupId(this, m, this::nameParse, this.user);
+        popupId auto = new popupId(this, m, this::nameParse);
         setEnabled(false);
         auto.setLocation(this.getX() + 50, this.getY() + 50);
         auto.setVisible(true);

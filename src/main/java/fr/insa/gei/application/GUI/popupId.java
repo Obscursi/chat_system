@@ -44,9 +44,8 @@ public class popupId extends JDialog {
      * @param main     The parent frame (main application window).
      * @param title    The text query displayed to the user (e.g., "Choose a name").
      * @param callback A function to execute when a valid name is entered (UI update).
-     * @param user     The user object to be updated with the new name.
      */
-    public popupId(MainFrame main, String title, Consumer<String> callback, User user){
+    public popupId(MainFrame main, String title, Consumer<String> callback){
         super();
         mainFrame = main;
 
@@ -78,7 +77,7 @@ public class popupId extends JDialog {
             
             if (!texteSaisi.isEmpty()) {
                 callback.accept(texteSaisi);
-                user.setName(texteSaisi);
+                User.INSTANCE.setName(texteSaisi);
 
                 try {
                     UdpSender.sendMessage(GenerateMessages.gen_message_udp("Connect"), "255.255.255.255");
