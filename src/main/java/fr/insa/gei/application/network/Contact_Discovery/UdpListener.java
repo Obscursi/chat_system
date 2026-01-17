@@ -111,15 +111,11 @@ public class UdpListener extends Thread {
                 try {
                     // Avoid processing messages that appear to come from ourselves.
                     if (!(contact.getContactId()==(User.INSTANCE.getId()))){
-                        //if (receivedMessage.getType().equals("tcpConnection")){ //if the message has this type, then
-                            for (Observer obs : this.observers){
-                                obs.handle(received,contact.getTcpPortInt());
-                            }
-                        //}else {
-                            // Delegate message parsing and handling.
-                        //    Gestion_r message = new Gestion_r(received);
-                        //    message.analyse();
-                        //}
+                        
+                        for (Observer obs : this.observers){
+                            obs.handle(received,contact.getTcpPortInt());
+                        }
+
                     }
                 } catch (Exception e){
                     LOGGER.error("Error while receiving the UDP message. Error code: {}", e.getMessage());
