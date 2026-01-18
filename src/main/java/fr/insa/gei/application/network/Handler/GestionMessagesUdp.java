@@ -119,7 +119,7 @@ public class GestionMessagesUdp {
         // If the name is ours or already present in contacts, refuse the connection.
         if (splitMessage[1].equals(User.INSTANCE.getName()) || DatabaseContactList.isNameOfContactIn(contact.getName())) {
             try {
-                if (!DatabaseContactList.isContactIn(contact.getContactId())){
+                if (DatabaseContactList.isContactIn(contact.getContactId()) == false){
                     String messageToSend = GenerateMessages.gen_message_udp("Reject");
                     // Send rejection to the sender IP (splitMessage[2]).
                     UdpSender.sendMessage(messageToSend, splitMessage[2]);
