@@ -126,7 +126,7 @@ public class MainFrame extends JFrame {
         footer.setBackground(BG_COLOR);
         
         JButton changeButton = createStyledButton("To change nickname");
-        changeButton.addActionListener(e -> change("New Nickname ?"));
+        changeButton.addActionListener(e -> changeName("New Nickname ?"));
 
         footer.add(changeButton);
         getContentPane().add(footer, BorderLayout.PAGE_END);
@@ -209,16 +209,15 @@ public class MainFrame extends JFrame {
     }
 
     /**
-     * Initiates the workflow to change the user's nickname.
+     * Initiates the workflow to change the user's nickname as his requests.
      * <p>
-     * Clears current contacts (to force a refresh) and opens the identification popup.
+     * opens the identification popup.
      * </p>
      *
      * @param m The title message for the popup dialog.
      */
-    public void change(String m) {
-        contactsContainer.removeAll();
-        mapContactPanels.clear();
+    public void changeName(String m) {
+        nameLabel.setText("What is your name ?");
         contactsContainer.revalidate();
         contactsContainer.repaint();
 
@@ -228,6 +227,33 @@ public class MainFrame extends JFrame {
         setEnabled(false);
         auto.setLocation(this.getX() + 50, this.getY() + 50);
         auto.setVisible(true);
+    }
+
+    /**
+     * Initiates the workflow to change the user's nickname if his previous nickname was refused.
+     * <p>
+     * Clear all contacts and opens the identification popup.
+     * </p>
+     *
+     * @param m The title message for the popup dialog.
+     */
+
+    public void changeRefuse(String m) {
+        contactsContainer.removeAll();
+        mapContactPanels.clear();
+        notificationsContainer.removeAll();
+        nameLabel.setText("Welcome");
+        contactsContainer.revalidate();
+        contactsContainer.repaint();
+
+        User.INSTANCE.setIsConnected(false);
+
+        SwingUtilities.invokeLater(() -> {
+            popupId auto = new popupId(this, "What is your name ?", this::nameParse);
+            setEnabled(false);
+            auto.setLocation(this.getX() + 50, this.getY() + 50);
+            auto.setVisible(true);
+        });
     }
 
     /**

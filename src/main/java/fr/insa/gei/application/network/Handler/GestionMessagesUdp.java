@@ -178,7 +178,7 @@ public class GestionMessagesUdp {
         // Clear contacts because the remote rejected our name: we will rebuild after reconnect.
         
         DatabaseContactList.emptyContactList();
-        Main.app.change("Votre pseudo est déjà pris, merci d'en prendre un autre.");
+        Main.app.changeRefuse("Votre pseudo est déjà pris, merci d'en prendre un autre.");
         
 
         // Mark as disconnected so UI/logic knows we are not connected.
