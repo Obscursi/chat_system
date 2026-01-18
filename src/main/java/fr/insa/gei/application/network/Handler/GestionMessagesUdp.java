@@ -119,9 +119,18 @@ public class GestionMessagesUdp {
         // If the name is ours or already present in contacts, refuse the connection.
         if (splitMessage[1].equals(User.INSTANCE.getName()) || DatabaseContactList.isNameOfContactIn(contact.getName())) {
             try {
-                String messageToSend = GenerateMessages.gen_message_udp("Reject");
-                // Send rejection to the sender IP (splitMessage[2]).
-                UdpSender.sendMessage(messageToSend, splitMessage[2]);
+                if (!DatabaseContactList.isContactIn(contact.getContactId())){
+                    String messageToSend = GenerateMessages.gen_message_udp("Reject");
+                    // Send rejection to the sender IP (splitMessage[2]).
+                    UdpSender.sendMessage(messageToSend, splitMessage[2]);
+                }else{
+                    LOGGER.info("The contact " + contact.getName() + "didn't change his name");
+                    // He didn't change his name, we just tell him it's ok.
+                    String messageToSend = GenerateMessages.gen_message_udp("Ack");
+                    UdpSender.sendMessage(messageToSend, splitMessage[2]);
+                }
+
+                
             } catch (Exception e) {
                 // Intentionally silent: networking failures are not escalated here.
             }
