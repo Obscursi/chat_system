@@ -24,7 +24,7 @@ import fr.insa.gei.application.network.messages.Message;
  *
  * @since 1.0
  */
-public class Gestion_r {
+public class GestionMessagesUdp {
     /**
      * Raw message received from the network.
      *
@@ -41,14 +41,14 @@ public class Gestion_r {
 
     private final Contact contact;
 
-    private static final Logger LOGGER = LogManager.getLogger(Gestion_r.class);
+    private static final Logger LOGGER = LogManager.getLogger(GestionMessagesUdp.class);
 
     /**
      * Construct a handler for the given raw message.
      *
      * @param rawMessage the raw colon-separated message (must not be null)
      */
-    public Gestion_r(String rawMessage) {
+    public GestionMessagesUdp(String rawMessage) {
         message = rawMessage;
         splitMessage = message.split(":");
         contact=new Contact(rawMessage); //we generate a contact based on the received message

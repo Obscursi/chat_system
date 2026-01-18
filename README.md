@@ -81,7 +81,7 @@ java -jar target/projet_chatsystem-1.0-SNAPSHOT.jar
         - `Contact.java`
         - `ContactNotFound.java`
         - `User.java`
-      - `Gestion_r.java`
+      - `GestionMessagesUdp.java`
       - `Main.java`
       - `UdpListenerLauncher.java`
  

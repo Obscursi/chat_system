@@ -42,7 +42,7 @@ public class UdpListenerLauncher {
                 }else{ //if it's not a tcpConnection then we just need to analyse the message (and eventually respond to it but in udp)
                     //Delegate message parsing and handling.
                     LOGGER.info("Entry in UDP type message: ");
-                    Gestion_r message = new Gestion_r(messageReceived);
+                    GestionMessagesUdp message = new GestionMessagesUdp(messageReceived);
                     message.analyse();
                 }
             }
