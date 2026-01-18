@@ -52,7 +52,7 @@ mvn clean package
 ```bash
 java -jar target/projet_chatsystem-1.0-SNAPSHOT.jar
 ```
-# Acknowledgment
+# UML
 
 There are UML diagrams and the UML report (both in .md and .pdf ) in the repositery `uml`.
 
