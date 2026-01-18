@@ -15,13 +15,10 @@
 
 ### 1. Acteur Primaire
 
-Il s'agit de l'entité qui initie les cas d'utilisation. Dans votre système, c'est l'opérateur humain interagissant avec l'interface graphique.
-
 -   **Nom :** L'utilisateur (User)
--   **Rôle :** Il pilote l'application pour communiquer avec d'autres personnes.
--   **Capacités :**
+-   **Interactions avec le système :**
     -   **Configuration de l'identité :** Il lance l'application et choisit son pseudonyme unique via la fenêtre de démarrage.
-    -   **Gestion des contacts :** Il consulte la liste des utilisateurs connectés mise à jour dynamiquement par le module réseau.
+    -   **Gestion des contacts :** Il consulte la liste des utilisateurs connectés.
     -   **Communication :** Il sélectionne un contact et initie l'envoi de messages textuels via une session de chat.
     -   **Navigation dans l'historique :** Il demande l'affichage des conversations passées.
     -   **Arrêt du système :** Il déclenche la fermeture de l'application, entraînant la notification de déconnexion au réseau.
@@ -30,11 +27,10 @@ Il s'agit de l'entité qui initie les cas d'utilisation. Dans votre système, c'
 
 #### A. L'utilisateur distant (un Contact par rapport à l’User)
 
--   **Rôle :** Il reçoit les sollicitations réseau et interagit avec le protocole de communication.
 -   **Interactions avec le système :**
     -   **Réponse à la découverte (UDP) :** Il reçoit les messages "Connect" broadcastés par l'acteur primaire et renvoie une réponse ("Ack" ou "Reject").
     -   **Réception de message (TCP) :** Il accepte les demandes de connexion TCP entrantes pour recevoir les messages de chat.
-    -   **Signalement de présence :** Il notifie le système lorsqu'il se déconnecte ("Disconnect"), permettant la mise à jour de l'interface locale.
+    -   **Signalement de présence :** Il notifie le système lorsqu'il se déconnecte ("Disconnect").
 
 #### B. Le Système de Base de Données (SQLite)
 
