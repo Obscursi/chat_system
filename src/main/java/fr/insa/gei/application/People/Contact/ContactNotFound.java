@@ -1,4 +1,4 @@
-package fr.insa.gei.application.People_Manager.Contact;
+package fr.insa.gei.application.People.Contact;
 
 /**
  * Exception thrown when an operation targets a contact that does not exist.

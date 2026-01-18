@@ -1,4 +1,4 @@
-package fr.insa.gei.application.People_Manager.Contact;
+package fr.insa.gei.application.People.Contact;
 
 import java.net.InetAddress;
 import java.net.UnknownHostException;

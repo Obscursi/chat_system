@@ -1,4 +1,4 @@
-package fr.insa.gei.application.network.Contact_Discovery;
+package fr.insa.gei.application.network.Udp;
 
 import java.io.IOException;
 import java.net.DatagramPacket;

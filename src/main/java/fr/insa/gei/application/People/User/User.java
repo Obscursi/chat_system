@@ -1,4 +1,4 @@
-package fr.insa.gei.application.People_Manager.User;
+package fr.insa.gei.application.People.User;
 
 import java.net.NetworkInterface;
 import java.util.Enumeration;
