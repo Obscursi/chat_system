@@ -128,16 +128,15 @@ public class Gestion_r {
         } else {
             try {
 
-                if (DatabaseContactList.isContactIn(contact.getContactId())){
+                if (DatabaseContactList.isContactIn(contact.getContactId())){ // we know the contact and we juste haave to tell him he can change his name
                     String messageToSend = GenerateMessages.gen_message_udp("Ack");
                     UdpSender.sendMessage(messageToSend, splitMessage[2]);
-                    DatabaseContactList.changeNameOfContact(contact.getContactId(), splitMessage[1]);
+                    DatabaseContactList.changeNameOfContact(contact.getContactId(), splitMessage[1]); // and change his name in our database
                 }else{
-
                     // Accept the connection and notify the sender with an Ack.
                     String messageToSend = GenerateMessages.gen_message_udp("Ack");
                     UdpSender.sendMessage(messageToSend, splitMessage[2]);
-                    DatabaseContactList.addContact(new Contact(message)); // à changer avec un contact qui sera une variable de la classe
+                    DatabaseContactList.addContact(contact);
 
                     // Update local contact list wi
                     DatabaseContactList.viewContact();
