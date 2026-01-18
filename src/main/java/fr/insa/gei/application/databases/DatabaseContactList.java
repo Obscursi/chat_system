@@ -76,6 +76,8 @@ public class DatabaseContactList {
         Iterator<Contact> iterator = contactList.iterator();
 
         contactList.remove(getContact(contactId));
+        Main.app.supprimerContact(contactId);
+        Main.app.addNotification("The user " + getContact(contactId).getName() + " just disconnected");
     }
 
     /**
