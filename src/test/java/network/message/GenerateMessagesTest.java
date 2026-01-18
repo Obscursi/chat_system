@@ -10,7 +10,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import fr.insa.gei.application.People_Manager.User.User;
+import fr.insa.gei.application.People.User.User;
 import fr.insa.gei.application.network.messages.GenerateMessages;
 import fr.insa.gei.application.network.messages.Message;
 

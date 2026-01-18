@@ -13,9 +13,9 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import fr.insa.gei.application.GUI.WindowManager;
-import fr.insa.gei.application.People_Manager.Contact.ContactNotFound;
+import fr.insa.gei.application.People.Contact.ContactNotFound;
 import fr.insa.gei.application.databases.DatabaseContactList;
-import fr.insa.gei.application.network.Contact_Discovery.UdpSender;
+import fr.insa.gei.application.network.Udp.UdpSender;
 import fr.insa.gei.application.network.messages.GenerateMessages;
 
 /**

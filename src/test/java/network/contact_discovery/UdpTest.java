@@ -7,7 +7,7 @@ import java.nio.charset.StandardCharsets;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.Test;
 
-import fr.insa.gei.application.network.Contact_Discovery.UdpSender;
+import fr.insa.gei.application.network.Udp.UdpSender;
 
 class UdpTest {
 

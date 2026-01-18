@@ -31,7 +31,7 @@ import javax.swing.border.EmptyBorder;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import fr.insa.gei.application.People_Manager.Contact.Contact;
+import fr.insa.gei.application.People.Contact.Contact;
 import fr.insa.gei.application.databases.DatabaseContactList;
 import fr.insa.gei.application.databases.Databasesql;
 import fr.insa.gei.application.network.manager.TcpManager;

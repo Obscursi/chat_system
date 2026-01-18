@@ -3,12 +3,12 @@ package fr.insa.gei.application.network;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import fr.insa.gei.application.network.Contact_Discovery.UdpListener;
+import fr.insa.gei.application.network.Handler.GestionMessagesUdp;
+import fr.insa.gei.application.network.Udp.UdpListener;
 import fr.insa.gei.application.network.manager.TcpManager;
 import fr.insa.gei.application.network.manager.ThreadManager;
 import fr.insa.gei.application.network.messages.GenerateMessages;
 import fr.insa.gei.application.network.messages.Message;
-import fr.insa.gei.application.GestionMessagesUdp;
 import fr.insa.gei.application.Main;
 
 public class UdpListenerLauncher {
