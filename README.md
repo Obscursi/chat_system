@@ -68,6 +68,7 @@ java -jar target/projet_chatsystem-1.0-SNAPSHOT.jar
         - `updatableWindows.java`
         - `WindowManager.java`
       - `network`
+        - `UdpListenerLauncher.java`
         - `Handler`
           - `GestionMessagesUdp.java`
         - `manager`
@@ -79,11 +80,9 @@ java -jar target/projet_chatsystem-1.0-SNAPSHOT.jar
         - `Udp`
           - `UdpListener.java`
           - `UdpSender.java`
-          - `UdpListenerLauncher.java`
-      - `People_Manager`
+      - `People`
         - `User`
           - `User.java`
-      - `People_Manager`
         - `Contact`
           - `Contact.java`
           - `ContactNotFound.java`
