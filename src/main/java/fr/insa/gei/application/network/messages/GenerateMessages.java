@@ -6,7 +6,7 @@ import java.net.Socket;
 import java.time.LocalTime;
 import java.util.concurrent.ThreadLocalRandom;
 
-import fr.insa.gei.application.People_Manager.User_Manager.User;
+import fr.insa.gei.application.People_Manager.User.User;
 
 /**
  * Utility class responsible for constructing and parsing network protocol messages.

@@ -17,7 +17,7 @@ import javax.swing.JTextField;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import fr.insa.gei.application.People_Manager.User_Manager.User;
+import fr.insa.gei.application.People_Manager.User.User;
 import fr.insa.gei.application.network.Contact_Discovery.UdpSender;
 import fr.insa.gei.application.network.messages.GenerateMessages;
 

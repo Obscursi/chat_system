@@ -77,10 +77,11 @@ java -jar target/projet_chatsystem-1.0-SNAPSHOT.jar
         - `messages`
           - `GenerateMessages.java`
           - `Message.java`
-      - `People_Manager/User_Manager`
-        - `Contact.java`
-        - `ContactNotFound.java`
+      - `People_Manager/User`
         - `User.java`
+      - `People_Manager/Contact`
+        `Contact.java`
+        `ContactNotFound.java`
       - `GestionMessagesUdp.java`
       - `Main.java`
       - `UdpListenerLauncher.java`

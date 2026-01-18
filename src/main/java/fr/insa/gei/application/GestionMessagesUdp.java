@@ -4,9 +4,9 @@ package fr.insa.gei.application;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import fr.insa.gei.application.People_Manager.User_Manager.Contact;
-import fr.insa.gei.application.People_Manager.User_Manager.ContactNotFound;
-import fr.insa.gei.application.People_Manager.User_Manager.User;
+import fr.insa.gei.application.People_Manager.Contact.Contact;
+import fr.insa.gei.application.People_Manager.Contact.ContactNotFound;
+import fr.insa.gei.application.People_Manager.User.User;
 import fr.insa.gei.application.databases.DatabaseContactList;
 import fr.insa.gei.application.network.Contact_Discovery.UdpSender;
 import fr.insa.gei.application.network.messages.GenerateMessages;

@@ -11,8 +11,8 @@ import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import fr.insa.gei.application.People_Manager.User_Manager.Contact;
-import fr.insa.gei.application.People_Manager.User_Manager.User;
+import fr.insa.gei.application.People_Manager.Contact.Contact;
+import fr.insa.gei.application.People_Manager.User.User;
 import fr.insa.gei.application.network.messages.GenerateMessages;
 import fr.insa.gei.application.network.messages.Message;
 

@@ -8,7 +8,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import fr.insa.gei.application.GUI.MainFrame;
-import fr.insa.gei.application.People_Manager.User_Manager.User;
+import fr.insa.gei.application.People_Manager.User.User;
 
 public class Main {
 

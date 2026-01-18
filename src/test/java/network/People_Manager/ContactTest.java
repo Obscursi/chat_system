@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import fr.insa.gei.application.People_Manager.User_Manager.Contact;
+import fr.insa.gei.application.People_Manager.Contact.Contact;
 
 class ContactTest {
 

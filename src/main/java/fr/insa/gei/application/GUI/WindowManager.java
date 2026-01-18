@@ -7,7 +7,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import javax.swing.SwingUtilities;
 
 import fr.insa.gei.application.Main;
-import fr.insa.gei.application.People_Manager.User_Manager.ContactNotFound;
+import fr.insa.gei.application.People_Manager.Contact.ContactNotFound;
 import fr.insa.gei.application.databases.DatabaseContactList;
 import fr.insa.gei.application.databases.Databasesql;
 
