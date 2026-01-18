@@ -54,7 +54,7 @@ java -jar target/projet_chatsystem-1.0-SNAPSHOT.jar
 ```
 # Acknowledgment
 
-There are UML diagrams and the UML report (both in .md and .pdf ) in the repositery 'uml'.
+There are UML diagrams and the UML report (both in .md and .pdf ) in the repositery `uml`.
 
 # Project structure
 
